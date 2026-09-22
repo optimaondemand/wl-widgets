@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjugation Drill</title>
+<style>
+  :root{
+    --navy:#0E1C42; --ink:#1a2340; --muted:#41506b; --line:#D0D9E8; --faint:#E3E9F2;
+    --paper:#FFFFFF; --wash:#F4F6FA; --gold:#C7922C; --cyan:#55C8E8;
+    --accent:#AA1E2D; --accent-soft:#FBEDEE;
+    --ok:#127758; --ok-soft:#E8F5EF; --warn:#8A5E06; --warn-soft:#FDF4E2;
+    --no:#AA1E2D; --no-soft:#FBEDEE;
+  }
+  html[data-lang="la"]{ --accent:#8A5A18; --accent-soft:#FAF1E2; }
+  *{box-sizing:border-box}
+  body{margin:0;padding:14px;background:var(--wash);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+  .shell{max-width:940px;margin:0 auto;background:var(--paper);border:1px solid var(--line);
+    border-top:3px solid var(--navy);border-radius:10px;overflow:hidden}
+
+  /* ---------- header ---------- */
+  .hd{padding:16px 20px 14px;border-bottom:1px solid var(--faint)}
+  .kicker{font-size:11px;letter-spacing:.09em;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+  .verbline{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
+  .verb{font-size:29px;color:var(--navy);font-weight:600}
+  .gloss{font-size:16px;color:var(--muted);font-style:italic}
+  .tag{font-size:12px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);
+    border-radius:20px;padding:2px 11px;white-space:nowrap}
+  .tenseline{font-size:15px;color:var(--muted);margin-top:6px}
+  .tenseline b{color:var(--ink)}
+
+  /* ---------- controls ---------- */
+  .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;
+    padding:13px 20px;background:var(--wash);border-bottom:1px solid var(--faint)}
+  .fld{display:flex;flex-direction:column;gap:4px}
+  .fld label{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  select{font:inherit;font-size:15px;padding:8px 10px;min-height:44px;border:1px solid var(--line);
+    border-radius:7px;background:var(--paper);color:var(--ink);max-width:220px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--paper)}
+  .seg button{font:inherit;font-size:15px;padding:9px 15px;min-height:44px;border:0;background:transparent;
+    color:var(--muted);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .chk{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);min-height:44px;cursor:pointer}
+  .chk input{width:18px;height:18px;accent-color:var(--navy)}
+
+  /* ---------- accent bank ---------- */
+  .bank{padding:12px 20px 14px;border-bottom:1px solid var(--faint);background:var(--paper)}
+  .bank .hint{font-size:14px;color:var(--muted);margin-bottom:9px;line-height:1.5}
+  .bank .hint b{color:var(--ink)}
+  .keys{display:flex;flex-wrap:wrap;gap:8px}
+  .keys button{font:inherit;font-size:22px;line-height:1;min-width:48px;min-height:48px;padding:0 6px;
+    border:1.5px dashed var(--navy);border-radius:8px;background:var(--paper);color:var(--navy);cursor:pointer}
+  .keys button:active{background:var(--navy);color:#fff}
+  .strip{margin-top:10px;font-size:20px;color:var(--navy);letter-spacing:.10em;word-spacing:.58em;
+    line-height:2;user-select:text;-webkit-user-select:text}
+  .strip .lbl{display:block;font-size:12px;letter-spacing:.03em;word-spacing:normal;color:var(--muted);
+    margin-bottom:2px;line-height:1.4}
+
+  /* ---------- paradigm grid ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 20px 6px}
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;gap:14px;padding:16px 14px 6px} }
+  .col{border:1px solid var(--faint);border-radius:9px;overflow:hidden}
+  .band{background:var(--navy);color:#fff;font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+    padding:8px 13px}
+  .band span{color:var(--cyan)}
+  .cell{padding:11px 13px;border-top:1px solid var(--faint)}
+  .col .cell:first-of-type{border-top:0}
+  .plabel{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .pnum{font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--muted);
+    border-radius:4px;padding:2px 7px;white-space:nowrap}
+  .pron{font-size:16px;color:var(--navy);font-weight:600}
+  .peng{font-size:13px;color:var(--muted)}
+  .cell.off{opacity:.45}
+  .cell.off .pnum{background:#9aa7bd}
+
+  /* fill-in */
+  .row{display:flex;gap:8px}
+  input[type=text]{flex:1 1 auto;min-width:0;font:inherit;font-size:18px;padding:10px 12px;min-height:46px;
+    border:1.5px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink)}
+  input[type=text]:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px rgba(14,28,66,.10)}
+  input.ok{border-color:var(--ok);background:var(--ok-soft)}
+  input.warn{border-color:var(--warn);background:var(--warn-soft)}
+  input.no{border-color:var(--no);background:var(--no-soft)}
+  .fb{font-size:14px;line-height:1.5;margin-top:8px;padding:8px 11px;border-radius:6px;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--ok-soft);color:var(--ok)}
+  .fb.warn{background:var(--warn-soft);color:var(--warn)}
+  .fb.no{background:var(--no-soft);color:var(--no)}
+
+  /* flip card */
+  .card{perspective:900px;cursor:pointer}
+  .inner{position:relative;height:64px;transition:transform .45s cubic-bezier(.4,.1,.2,1);
+    transform-style:preserve-3d}
+  .card.flipped .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7px;padding:8px 10px}
+  .front{background:var(--wash);border:1.5px solid var(--line);color:var(--muted);font-size:15px}
+  .back{background:var(--navy);color:#fff;font-size:25px;font-weight:600;transform:rotateY(180deg)}
+
+  /* ---------- footer ---------- */
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px 16px}
+  .btn{font:inherit;font-size:15px;padding:10px 16px;min-height:44px;border-radius:7px;cursor:pointer;
+    border:1.5px solid var(--navy);background:var(--navy);color:#fff}
+  .btn.sec{background:var(--paper);color:var(--navy)}
+  .score{margin-left:auto;font-size:15px;color:var(--muted)}
+  .score b{font-size:19px;color:var(--navy)}
+  .endings{margin:0 20px 18px;padding:12px 15px;background:var(--wash);border:1px solid var(--faint);
+    border-left:3px solid var(--gold);border-radius:7px;font-size:15px;color:var(--ink);display:none;line-height:1.9}
+  .endings.show{display:block}
+  .endings .t{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;
+    line-height:1.4}
+  /* the stem is a word of the language, so it must not inherit the label's caps */
+  .endings .t code{text-transform:none;letter-spacing:normal;font-size:15px}
+  .endings code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;
+    color:var(--accent);background:var(--paper);border:1px solid var(--faint);border-radius:4px;padding:2px 7px}
+  .note{padding:0 20px 18px;font-size:13px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="hd">
+    <div class="kicker">Conjugation Practice &middot; nothing here is recorded</div>
+    <div class="verbline">
+      <span class="verb" id="verb"></span>
+      <span class="gloss" id="gloss"></span>
+      <span class="tag" id="tag"></span>
+    </div>
+    <div class="tenseline" id="tenseline"></div>
+  </div>
+
+  <div class="ctl" id="pickers">
+    <div class="fld"><label for="selLang">Language</label><select id="selLang"></select></div>
+    <div class="fld"><label for="selVerb">Verb</label><select id="selVerb"></select></div>
+    <div class="fld"><label for="selTense">Tense</label><select id="selTense"></select></div>
+    <div class="fld"><label>Mode</label>
+      <div class="seg" role="group" aria-label="Mode">
+        <button id="mFill" aria-pressed="true">Type it</button>
+        <button id="mFlip" aria-pressed="false">Flip cards</button>
+      </div></div>
+    <label class="chk" id="vosWrap"><input type="checkbox" id="vos" checked> Include <i>vosotros</i> (Spain)</label>
+  </div>
+
+  <div class="bank" id="bank">
+    <div class="hint" id="bankHint"></div>
+    <div class="keys" id="keys"></div>
+    <div class="strip"><span class="lbl">Or select and copy from here &mdash; this works anywhere, including inside a Canvas quiz:</span><span id="stripChars"></span></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="endings" id="endings"></div>
+
+  <div class="bar">
+    <button class="btn" id="check">Check all</button>
+    <button class="btn sec" id="endBtn">Show the endings</button>
+    <button class="btn sec" id="reveal">Reveal answers</button>
+    <button class="btn sec" id="reset">Clear</button>
+    <div class="score" id="score"></div>
+  </div>
+
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ============================================================
+   VERB DATA
+   Forms are always listed in paradigm order:
+     [ 1sg, 2sg, 3sg, 1pl, 2pl, 3pl ]
+   To add a verb, add an entry. Nothing else needs to change.
+   ============================================================ */
+var DATA = {
+  es: {
+    name: "Spanish",
+    persons: [
+      { pron: "yo",                  eng: "I" },
+      { pron: "tú",             eng: "you" },
+      { pron: "él / ella / Ud.", eng: "he, she, you (formal)" },
+      { pron: "nosotros / -as",      eng: "we" },
+      { pron: "vosotros / -as",      eng: "you all (Spain)", optional: true },
+      { pron: "ellos / ellas / Uds.", eng: "they, you all" }
+    ],
+    tenses: { present: "Present", preterite: "Preterite", imperfect: "Imperfect" },
+    // markDecides: may a missing mark be marked WRONG?
+    // Spanish: yes. The accent is standard orthography and it carries the
+    // person and the tense -- hablo and hablo-with-an-accent are two different
+    // answers, so letting the unaccented form stand would teach the wrong thing.
+    markDecides: true,
+    keys:  ["á","é","í","ó","ú","ü","ñ","¿","¡"],
+    strip: "á é í ó ú ü ñ ¿ ¡ Á É Í Ó Ú Ü Ñ",
+    markName: "accent mark",
+    bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box you are typing in — in Spanish the mark can change the whole word, so it is worth getting right.",
+    verbs: [
+      { inf:"hablar", gloss:"to speak", tag:"regular -ar", forms:{
+        present:   ["hablo","hablas","habla","hablamos","habláis","hablan"],
+        preterite: ["hablé","hablaste","habló","hablamos","hablasteis","hablaron"],
+        imperfect: ["hablaba","hablabas","hablaba","hablábamos","hablabais","hablaban"] } },
+      { inf:"comer", gloss:"to eat", tag:"regular -er", forms:{
+        present:   ["como","comes","come","comemos","coméis","comen"],
+        preterite: ["comí","comiste","comió","comimos","comisteis","comieron"],
+        imperfect: ["comía","comías","comía","comíamos","comíais","comían"] } },
+      { inf:"vivir", gloss:"to live", tag:"regular -ir", forms:{
+        present:   ["vivo","vives","vive","vivimos","vivís","viven"],
+        preterite: ["viví","viviste","vivió","vivimos","vivisteis","vivieron"],
+        imperfect: ["vivía","vivías","vivía","vivíamos","vivíais","vivían"] } },
+      { inf:"ser", gloss:"to be (identity)", tag:"irregular", forms:{
+        present:   ["soy","eres","es","somos","sois","son"],
+        preterite: ["fui","fuiste","fue","fuimos","fuisteis","fueron"],
+        imperfect: ["era","eras","era","éramos","erais","eran"] } },
+      { inf:"estar", gloss:"to be (state, place)", tag:"irregular", forms:{
+        present:   ["estoy","estás","está","estamos","estáis","están"],
+        preterite: ["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"],
+        imperfect: ["estaba","estabas","estaba","estábamos","estabais","estaban"] } },
+      { inf:"tener", gloss:"to have", tag:"stem-changing e&rarr;ie", forms:{
+        present:   ["tengo","tienes","tiene","tenemos","tenéis","tienen"],
+        preterite: ["tuve","tuviste","tuvo","tuvimos","tuvisteis","tuvieron"],
+        imperfect: ["tenía","tenías","tenía","teníamos","teníais","tenían"] } },
+      { inf:"ir", gloss:"to go", tag:"irregular", forms:{
+        present:   ["voy","vas","va","vamos","vais","van"],
+        preterite: ["fui","fuiste","fue","fuimos","fuisteis","fueron"],
+        imperfect: ["iba","ibas","iba","íbamos","ibais","iban"] } }
+    ]
+  },
+
+  la: {
+    name: "Latin",
+    persons: [
+      { pron: "ego",        eng: "I" },
+      { pron: "tū",    eng: "you" },
+      { pron: "is / ea / id", eng: "he, she, it" },
+      { pron: "nōs",   eng: "we" },
+      { pron: "vōs",   eng: "you all" },
+      { pron: "eī / eae / ea", eng: "they" }
+    ],
+    tenses: { present:"Present", imperfect:"Imperfect", future:"Future", perfect:"Perfect" },
+    // Latin: no. David's call, 2026-09-22. A macron is an editorial aid our
+    // texts print, not something a Roman wrote, so it is never the thing that
+    // makes an answer wrong. It is still always explained -- when the macron is
+    // the only difference between two forms the feedback says exactly that.
+    markDecides: false,
+    keys:  ["ā","ē","ī","ō","ū"],
+    strip: "ā ē ī ō ū Ā Ē Ī Ō Ū",
+    markName: "macron",
+    bankHint: "<b>The macron shows a long vowel.</b> Tap a character to drop it into the box you are typing in. In Latin the length of a vowel can be the only thing separating two different tenses.",
+    verbs: [
+      { inf:"amō, amāre", gloss:"to love", tag:"1st conjugation", forms:{
+        present:   ["amō","amās","amat","amāmus","amātis","amant"],
+        imperfect: ["amābam","amābās","amābat","amābāmus","amābātis","amābant"],
+        future:    ["amābō","amābis","amābit","amābimus","amābitis","amābunt"],
+        perfect:   ["amāvī","amāvistī","amāvit","amāvimus","amāvistis","amāvērunt"] } },
+      { inf:"moneō, monēre", gloss:"to warn, advise", tag:"2nd conjugation", forms:{
+        present:   ["moneō","monēs","monet","monēmus","monētis","monent"],
+        imperfect: ["monēbam","monēbās","monēbat","monēbāmus","monēbātis","monēbant"],
+        future:    ["monēbō","monēbis","monēbit","monēbimus","monēbitis","monēbunt"],
+        perfect:   ["monuī","monuistī","monuit","monuimus","monuistis","monuērunt"] } },
+      { inf:"regō, regere", gloss:"to rule", tag:"3rd conjugation", forms:{
+        present:   ["regō","regis","regit","regimus","regitis","regunt"],
+        imperfect: ["regēbam","regēbās","regēbat","regēbāmus","regēbātis","regēbant"],
+        future:    ["regam","regēs","reget","regēmus","regētis","regent"],
+        perfect:   ["rēxī","rēxistī","rēxit","rēximus","rēxistis","rēxērunt"] } },
+      { inf:"capiō, capere", gloss:"to take, seize", tag:"3rd -iō", forms:{
+        present:   ["capiō","capis","capit","capimus","capitis","capiunt"],
+        imperfect: ["capiēbam","capiēbās","capiēbat","capiēbāmus","capiēbātis","capiēbant"],
+        future:    ["capiam","capiēs","capiet","capiēmus","capiētis","capient"],
+        perfect:   ["cēpī","cēpistī","cēpit","cēpimus","cēpistis","cēpērunt"] } },
+      { inf:"audiō, audīre", gloss:"to hear", tag:"4th conjugation", forms:{
+        present:   ["audiō","audīs","audit","audīmus","audītis","audiunt"],
+        imperfect: ["audiēbam","audiēbās","audiēbat","audiēbāmus","audiēbātis","audiēbant"],
+        future:    ["audiam","audiēs","audiet","audiēmus","audiētis","audient"],
+        perfect:   ["audīvī","audīvistī","audīvit","audīvimus","audīvistis","audīvērunt"] } },
+      { inf:"veniō, venīre", gloss:"to come", tag:"4th conjugation", forms:{
+        present:   ["veniō","venīs","venit","venīmus","venītis","veniunt"],
+        imperfect: ["veniēbam","veniēbās","veniēbat","veniēbāmus","veniēbātis","veniēbant"],
+        future:    ["veniam","veniēs","veniet","veniēmus","veniētis","venient"],
+        perfect:   ["vēnī","vēnistī","vēnit","vēnimus","vēnistis","vēnērunt"] } },
+      { inf:"sum, esse", gloss:"to be", tag:"irregular", forms:{
+        present:   ["sum","es","est","sumus","estis","sunt"],
+        imperfect: ["eram","erās","erat","erāmus","erātis","erant"],
+        future:    ["erō","eris","erit","erimus","eritis","erunt"],
+        perfect:   ["fuī","fuistī","fuit","fuimus","fuistis","fuērunt"] } }
+    ]
+  }
+};
+
+/* ============================================================
+   TEXT HELPERS
+   ============================================================ */
+// Lower-case, trim, normalise. Keeps every diacritic.
+function norm(s){
+  return (s || "").normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
+}
+// Strip accents and macrons, but NOT the Spanish n-tilde: n-tilde is a
+// letter of the alphabet, not a mark on one. ano and año are different words.
+function bare(s){
+  return norm(s).replace(/ñ/g, "\u0001")
+                .normalize("NFD").replace(/[̀-ͯ]/g, "")
+                .replace(/\u0001/g, "ñ");
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+var PNAME = ["1st person singular","2nd person singular","3rd person singular",
+             "1st person plural","2nd person plural","3rd person plural"];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var S = { lang:"es", verb:0, tense:"present", mode:"fill", vos:true, tries:[0,0,0,0,0,0] };
+
+function L(){ return DATA[S.lang]; }
+function V(){ return L().verbs[S.verb]; }
+function F(){ return V().forms[S.tense]; }
+function tenseLabel(t){ return L().tenses[t] || t; }
+// A cell is "live" if it is being drilled. The vosotros slot can be switched off.
+function live(i){
+  var p = L().persons[i];
+  return !(p.optional && !S.vos);
+}
+
+/* ============================================================
+   THE MARKING ENGINE
+
+   The interesting judgement is what a *near* answer means. Four cases
+   carry real teaching value, so each gets its own message:
+
+     1. The mark is missing and nothing else is  ->  accepted, with a note.
+        (Tolerance, matching how the graded quizzes mark.)
+
+     2. The mark is missing AND what the student typed is itself a real
+        form of this verb  ->  marked wrong. In Spanish "hablo" and
+        "hablo-with-an-accent" are two different people in two different
+        tenses; in Latin "venit" and "venit-with-a-long-e" are present and
+        perfect. Here the mark is the whole answer, so accepting it would
+        teach the wrong thing.
+
+     3. The answer is a real form of this verb, in the right tense, but
+        in the wrong slot  ->  the student knows the verb and missed the
+        person. Say exactly that.
+
+     4. The answer is the right person in the wrong tense  ->  say that.
+   ============================================================ */
+
+// Index every form of the current verb: exact spelling -> where it belongs.
+function indexVerb(){
+  var map = {}, bmap = {}, f = V().forms;
+  Object.keys(f).forEach(function(t){
+    f[t].forEach(function(form, i){
+      (map[norm(form)]  = map[norm(form)]  || []).push({ tense:t, i:i });
+      (bmap[bare(form)] = bmap[bare(form)] || []).push({ tense:t, i:i });
+    });
+  });
+  return { exact:map, bare:bmap };
+}
+
+function judge(got, idx, ix){
+  var want = F()[idx];
+  if (!got) return { k:"empty" };
+  if (norm(got) === norm(want)) return { k:"perfect" };
+
+  // A spelling can sit in more than one slot (Spanish "hablamos" is present and
+  // preterite at once). Report the one closest to where the student actually is,
+  // so the feedback names the mistake they made rather than a distant cousin.
+  var hits = ix.exact[norm(got)] || null;
+  if (hits) {
+    hits = hits.slice().sort(function(a, b){
+      return (score(b) - score(a));
+      function score(h){ return (h.tense === S.tense ? 2 : 0) + (h.i === idx ? 1 : 0); }
+    });
+  }
+
+  if (bare(got) === bare(want)) {
+    // Only the mark differs. Three quite different situations hide in here.
+    // What they typed is itself a real, different form. Whether that costs them
+    // the answer is a per-language decision -- see markDecides above.
+    if (hits) return { k: L().markDecides ? "clash" : "clashSoft", at:hits[0] };
+    // Strip the marks and does this spelling still point at only one form? Latin
+    // "venimus" does not: it is venimus-with-a-long-i (present) or with a long e
+    // (perfect). The mark is carrying the whole distinction.
+    var same = (ix.bare[bare(got)] || []).filter(function(h){
+      return norm(V().forms[h.tense][h.i]) !== norm(want);
+    });
+    if (same.length) return { k:"ambiguous", at:same[0] };
+    return { k:"mark" };                           // harmless slip, nothing rides on it
+  }
+  if (hits) {
+    var h = hits[0];
+    if (h.tense === S.tense) return { k:"person", at:h };
+    if (h.i === idx)         return { k:"tense",  at:h };
+    return { k:"elsewhere", at:h };
+  }
+  if (bare(got) === bare(V().inf.split(",")[0])) return { k:"infinitive" };
+  return { k:"no" };
+}
+
+function message(v, idx){
+  var want = esc(F()[idx]), mark = L().markName, out;
+  switch (v.k) {
+    case "empty":
+      return { cls:"warn", html:"Type something first." };
+    case "perfect":
+      return { cls:"ok", html:"<b>" + want + "</b> &mdash; exactly right." };
+    case "mark":
+      return { cls:"warn", html:"<b>Accepted</b> &mdash; but it is written <b>" + want +
+        "</b>. The " + mark + " is part of the spelling, just like a letter." };
+    case "clashSoft":
+      return { cls:"warn", html:"<b>Accepted</b> &mdash; but what you wrote is the real form for <b>" +
+        PNAME[v.at.i] + "</b> in the <b>" + tenseLabel(v.at.tense).toLowerCase() + "</b>. This box is <b>" +
+        want + "</b>, and the " + mark + " is the only thing between them." };
+    case "ambiguous":
+      return { cls:"warn", html:"<b>Accepted</b> &mdash; but without the " + mark +
+        " this spelling is two words at once. <b>" + esc(V().forms[v.at.tense][v.at.i]) +
+        "</b> is " + PNAME[v.at.i] + " " + tenseLabel(v.at.tense).toLowerCase() + "; this box wants <b>" +
+        want + "</b>. The " + mark + " is the only thing telling them apart." };
+    case "clash":
+      out = "<b>Not this time &mdash; the " + mark + " <i>is</i> the answer.</b> What you typed is " +
+        "the real form for <b>" + PNAME[v.at.i] + "</b> in the <b>" + tenseLabel(v.at.tense).toLowerCase() +
+        "</b>. This box wants <b>" + want + "</b>.";
+      return { cls:"no", html:out };
+    case "person":
+      return { cls:"no", html:"<b>Right verb, wrong person.</b> That is the <b>" +
+        PNAME[v.at.i] + "</b> form. This box is <b>" + PNAME[idx] + "</b> &rarr; <b>" + want + "</b>." };
+    case "tense":
+      return { cls:"no", html:"<b>Right person, wrong tense.</b> That is the <b>" +
+        tenseLabel(v.at.tense).toLowerCase() + "</b>. This box is the <b>" +
+        tenseLabel(S.tense).toLowerCase() + "</b> &rarr; <b>" + want + "</b>." };
+    case "elsewhere":
+      return { cls:"no", html:"That is a real form of this verb &mdash; <b>" + PNAME[v.at.i] +
+        "</b>, " + tenseLabel(v.at.tense).toLowerCase() + ". This box is <b>" + PNAME[idx] + "</b>." };
+    case "infinitive":
+      return { cls:"no", html:"That is the dictionary form. It still needs an ending for <b>" +
+        PNAME[idx] + "</b>." };
+    default:
+      return { cls:"no", html:"Not yet." };
+  }
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+var $ = function(id){ return document.getElementById(id); };
+
+function buildCell(i){
+  var p = L().persons[i], n = (i % 3) + 1, num = i < 3 ? "sg" : "pl";
+  var cell = document.createElement("div");
+  cell.className = "cell" + (live(i) ? "" : " off");
+  cell.dataset.i = i;
+
+  var lab = document.createElement("div");
+  lab.className = "plabel";
+  lab.innerHTML = '<span class="pnum">' + n + " " + num + '</span>' +
+                  '<span class="pron">' + esc(p.pron) + "</span>" +
+                  '<span class="peng">' + esc(p.eng) + "</span>";
+  cell.appendChild(lab);
+
+  if (!live(i)) {
+    var skip = document.createElement("div");
+    skip.style.cssText = "font-size:14px;color:#41506b;font-style:italic";
+    skip.textContent = "Not drilled — switch it on above if your class uses it.";
+    cell.appendChild(skip);
+    return cell;
+  }
+
+  if (S.mode === "fill") {
+    var row = document.createElement("div");
+    row.className = "row";
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.spellcheck = false;
+    inp.autocomplete = "off"; inp.autocapitalize = "off"; inp.setAttribute("autocorrect","off");
+    inp.placeholder = "…";
+    inp.setAttribute("aria-label", PNAME[i] + " of " + V().inf + ", " + tenseLabel(S.tense));
+    row.appendChild(inp);
+    cell.appendChild(row);
+    var fb = document.createElement("div");
+    fb.className = "fb";
+    cell.appendChild(fb);
+  } else {
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = '<div class="inner">' +
+        '<div class="face front">tap to see the form</div>' +
+        '<div class="face back">' + esc(F()[i]) + "</div></div>";
+    card.addEventListener("click", function(){ card.classList.toggle("flipped"); });
+    cell.appendChild(card);
+  }
+  return cell;
+}
+
+function render(){
+  document.documentElement.setAttribute("data-lang", S.lang);
+  var v = V();
+  $("verb").textContent  = v.inf;
+  $("gloss").textContent = v.gloss;
+  $("tag").innerHTML     = v.tag;
+  $("tenseline").innerHTML = "Tense: <b>" + tenseLabel(S.tense) + "</b> &middot; read down the " +
+    "columns — <b>1st, 2nd, 3rd person</b>, singular on the left, plural on the right.";
+
+  $("vosWrap").style.display = (S.lang === "es") ? "" : "none";
+  $("bank").style.display    = (S.mode === "fill") ? "" : "none";
+  $("check").style.display   = (S.mode === "fill") ? "" : "none";
+  $("reveal").textContent    = (S.mode === "fill") ? "Reveal answers" : "Flip all";
+  $("reset").textContent     = (S.mode === "fill") ? "Clear" : "Turn them all back";
+  $("score").textContent     = "";
+  $("endings").className     = "endings";
+  S.tries = [0,0,0,0,0,0];
+
+  var g = $("grid");
+  g.innerHTML = "";
+  [[0,"Singular", [0,1,2]], [1,"Plural", [3,4,5]]].forEach(function(grp){
+    var col = document.createElement("div");
+    col.className = "col";
+    var band = document.createElement("div");
+    band.className = "band";
+    band.innerHTML = grp[1] + ' <span>&middot; one person</span>';
+    if (grp[0] === 1) band.innerHTML = grp[1] + ' <span>&middot; more than one</span>';
+    col.appendChild(band);
+    grp[2].forEach(function(i){ col.appendChild(buildCell(i)); });
+    g.appendChild(col);
+  });
+
+  $("note").innerHTML = (S.mode === "fill")
+    ? "Press <b>Enter</b> in any box to check just that one. Nothing is graded or saved."
+    : "Tap a card to turn it over. Cover the plural column and work down the singular first — " +
+      "the shape of the paradigm is what you are trying to remember.";
+}
+
+/* ============================================================
+   CHECKING
+   ============================================================ */
+function cells(){ return Array.prototype.slice.call($("grid").querySelectorAll(".cell")); }
+
+function checkCell(cell, ix){
+  var i = +cell.dataset.i;
+  if (!live(i)) return null;
+  var inp = cell.querySelector("input"), fb = cell.querySelector(".fb");
+  if (!inp) return null;
+  var v = judge(inp.value, i, ix), m = message(v, i);
+  S.tries[i]++;
+  var tail = "";
+  if (S.tries[i] >= 2 && (v.k === "no" || v.k === "infinitive")) {
+    tail = ' <span style="opacity:.85">The answer is <b>' + esc(F()[i]) + "</b>.</span>";
+  }
+  fb.className = "fb show " + m.cls;
+  fb.innerHTML = m.html + tail;
+  inp.classList.remove("ok","warn","no");
+  if (v.k === "perfect") inp.classList.add("ok");
+  else if (v.k === "mark" || v.k === "ambiguous" || v.k === "clashSoft") inp.classList.add("warn");
+  else if (v.k !== "empty") inp.classList.add("no");
+  return v.k;
+}
+
+function checkAll(){
+  var ix = indexVerb(), right = 0, noted = 0, total = 0;
+  cells().forEach(function(c){
+    if (!live(+c.dataset.i)) return;
+    total++;
+    var k = checkCell(c, ix);
+    if (k === "perfect") right++;
+    else if (k === "mark" || k === "ambiguous" || k === "clashSoft") { right++; noted++; }
+  });
+  $("score").innerHTML = "<b>" + right + " / " + total + "</b> correct" +
+    (noted ? ' <span style="color:#8A5E06">(' + noted + " with a mark missing)</span>" : "");
+}
+
+/* ============================================================
+   ENDINGS HELPER
+   Strips the shared stem so the pattern is visible on its own.
+   ============================================================ */
+function showEndings(){
+  var box = $("endings"), f = F().slice();
+  var idxs = [0,1,2,3,4,5].filter(live);
+  var use = idxs.map(function(i){ return f[i]; });
+  var stem = use[0];
+  use.forEach(function(w){
+    var k = 0;
+    while (k < stem.length && k < w.length && stem[k] === w[k]) k++;
+    stem = stem.slice(0, k);
+  });
+  var html;
+  if (stem.length < 2) {
+    html = '<div class="t">The endings</div>There is no shared stem here — <b>' + esc(V().inf) +
+      "</b> rebuilds itself from form to form. That is what <i>irregular</i> means, and it is " +
+      "why this one has to be learned as six whole words.";
+  } else {
+    html = '<div class="t">The endings &middot; stem <code>' + esc(stem) + "</code></div>";
+    html += idxs.map(function(i){
+      return '<span style="display:inline-block;min-width:150px">' +
+        '<span style="color:#41506b">' + ((i % 3) + 1) + (i < 3 ? " sg" : " pl") + "</span> " +
+        "<code>-" + esc(f[i].slice(stem.length)) + "</code></span>";
+    }).join(" ");
+    html += '<div style="margin-top:8px;font-size:14px;color:#41506b;line-height:1.55">' +
+      "Six endings, one stem. Once these six are automatic, every other verb in this group " +
+      "works the same way.</div>";
+  }
+  box.innerHTML = html;
+  box.classList.add("show");
+}
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+function fillSelect(sel, items, value){
+  sel.innerHTML = "";
+  items.forEach(function(it){
+    var o = document.createElement("option");
+    o.value = it.v; o.textContent = it.t;
+    if (it.v === value) o.selected = true;
+    sel.appendChild(o);
+  });
+}
+
+function refreshPickers(){
+  fillSelect($("selLang"), Object.keys(DATA).map(function(k){
+    return { v:k, t:DATA[k].name };
+  }), S.lang);
+  fillSelect($("selVerb"), L().verbs.map(function(v, i){
+    return { v:String(i), t:v.inf + " — " + v.gloss };
+  }), String(S.verb));
+  fillSelect($("selTense"), Object.keys(L().tenses).map(function(k){
+    return { v:k, t:L().tenses[k] };
+  }), S.tense);
+  $("keys").innerHTML = "";
+  L().keys.forEach(function(ch){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = ch;
+    b.setAttribute("aria-label", "insert " + ch);
+    b.addEventListener("mousedown", function(e){ e.preventDefault(); });
+    b.addEventListener("click", function(){ insert(ch); });
+    $("keys").appendChild(b);
+  });
+  $("stripChars").textContent = L().strip;
+  $("bankHint").innerHTML = L().bankHint;
+}
+
+var lastInput = null;
+document.addEventListener("focusin", function(e){
+  if (e.target.matches("input[type=text]")) lastInput = e.target;
+});
+function insert(ch){
+  var inp = lastInput || $("grid").querySelector("input");
+  if (!inp) return;
+  var a = inp.selectionStart, b = inp.selectionEnd;
+  if (a == null) { inp.value += ch; }
+  else { inp.value = inp.value.slice(0, a) + ch + inp.value.slice(b); a += ch.length; }
+  inp.focus();
+  if (a != null) inp.setSelectionRange(a, a);
+}
+
+$("selLang").addEventListener("change", function(){
+  S.lang = this.value; S.verb = 0;
+  S.tense = Object.keys(L().tenses)[0];
+  refreshPickers(); render();
+});
+$("selVerb").addEventListener("change", function(){
+  S.verb = +this.value;
+  if (!V().forms[S.tense]) S.tense = Object.keys(V().forms)[0];
+  refreshPickers(); render();
+});
+$("selTense").addEventListener("change", function(){ S.tense = this.value; render(); });
+$("mFill").addEventListener("click", function(){ setMode("fill"); });
+$("mFlip").addEventListener("click", function(){ setMode("flip"); });
+function setMode(m){
+  S.mode = m;
+  $("mFill").setAttribute("aria-pressed", String(m === "fill"));
+  $("mFlip").setAttribute("aria-pressed", String(m === "flip"));
+  render();
+}
+$("vos").addEventListener("change", function(){ S.vos = this.checked; render(); });
+$("check").addEventListener("click", checkAll);
+$("endBtn").addEventListener("click", showEndings);
+$("reveal").addEventListener("click", function(){
+  if (S.mode === "flip") {
+    $("grid").querySelectorAll(".card").forEach(function(c){ c.classList.add("flipped"); });
+    return;
+  }
+  cells().forEach(function(c){
+    var i = +c.dataset.i, inp = c.querySelector("input");
+    if (!inp) return;
+    inp.value = F()[i];
+    inp.classList.remove("no","warn"); inp.classList.add("ok");
+    var fb = c.querySelector(".fb");
+    fb.className = "fb show ok";
+    fb.innerHTML = "<b>" + esc(F()[i]) + "</b>";
+  });
+  $("score").textContent = "";
+});
+$("reset").addEventListener("click", function(){
+  if (S.mode === "flip") {
+    $("grid").querySelectorAll(".card").forEach(function(c){ c.classList.remove("flipped"); });
+    return;
+  }
+  render();
+});
+$("grid").addEventListener("keydown", function(e){
+  if (e.key !== "Enter" || !e.target.matches("input[type=text]")) return;
+  e.preventDefault();
+  checkCell(e.target.closest(".cell"), indexVerb());
+});
+
+/* ------------------------------------------------------------
+   A lesson page can lock the widget to one paradigm, so the drill
+   only ever shows what that module has actually taught:
+     ...conjugation-drill.html?lang=es&verb=hablar&tense=preterite&mode=fill&pick=0
+   ------------------------------------------------------------ */
+(function boot(){
+  var q = new URLSearchParams(location.search);
+  if (DATA[q.get("lang")]) S.lang = q.get("lang");
+  var want = q.get("verb");
+  if (want) {
+    var hit = L().verbs.findIndex(function(v){
+      return bare(v.inf.split(",")[0]) === bare(want) || bare(v.inf) === bare(want);
+    });
+    if (hit > -1) S.verb = hit;
+  }
+  S.tense = (q.get("tense") && V().forms[q.get("tense")]) ? q.get("tense") : Object.keys(V().forms)[0];
+  if (q.get("mode") === "flip") S.mode = "flip";
+  if (q.get("vos") === "0") { S.vos = false; $("vos").checked = false; }
+  if (q.get("pick") === "0") $("pickers").style.display = "none";
+  $("mFill").setAttribute("aria-pressed", String(S.mode === "fill"));
+  $("mFlip").setAttribute("aria-pressed", String(S.mode === "flip"));
+  refreshPickers();
+  render();
+})();
+
+})();
+</script>
+</body>
+</html>
