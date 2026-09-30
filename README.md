@@ -13,8 +13,8 @@ Served from GitHub Pages at `https://optimaondemand.github.io/wl-widgets/`.
 
 A full verb paradigm laid out by person and number: singular and plural side by side,
 1st / 2nd / 3rd reading down each column. Two modes over the same grid — fill-in and
-flip-card. Spanish (present, preterite, imperfect) and Latin (present, imperfect,
-future, perfect).
+flip-card. French (present, passé composé, imparfait), Spanish (present, preterite,
+imperfect) and Latin (present, imperfect, future, perfect).
 
 **Embedding one paradigm in a lesson.** Lock it to the verb and tense that module has
 taught, and hide the pickers, so the drill can never show vocabulary the student has not
@@ -52,6 +52,32 @@ language by `markDecides`:
 
 This asymmetry is deliberate and was confirmed by David on 2026-09-22. Please do not
 "harmonise" the two.
+
+- **French — practice-strict (`markStrict`), David 2026-09-28.** A missing accent is
+  wrong even where nothing else rides on it; practice asks more than the graded quiz.
+  A typed subject pronoun is fine (`j'ai joué`), `je ai` is named as an elision mistake.
+  Optional letters in brackets are accepted either way: `suis arrivé(e)` takes
+  `suis arrivé` and `suis arrivée`. Reflexive answers are checked as typed before any
+  pronoun is stripped (`nous lavons` is the answer, not a pronoun + `lavons`).
+
+### `spelling.html` and `practice.html` — the module Practice Tools page
+
+`practice.html?data=<url of a module list>` is one page for every course and module:
+a Spelling tab (`spelling.html`) and a Conjugation tab (`conjugation-drill.html`), both
+fed from the same JSON and both locked to it. The header carries a small language
+flair (French tricolour, Spanish papel picado, Latin SPQR wreath), drawn in the page.
+
+```
+{ "lang": "fr", "course": "...", "title": "...", "audioBase": "../../audio/",
+  "words": [ { "t": "le cinéma", "en": "the movie theater", "audio": "..." } ],
+  "verbs": [ { "inf": "regarder", "gloss": "to watch", "tag": "regular -er",
+               "forms": { "present": [6 forms], "passe_compose": [6 forms] } } ] }
+```
+
+The lists are generated, never hand-written: for French 1, `03_Development/tools/practice/build_practice.py`
+in the build tree reads each module's word bank and lessons and proves every verb and
+tense has been taught first (David 2026-09-29/30: nothing is practised that was not
+introduced previously). The page is ungraded and carries no Mark as Done.
 
 ## Character banks
 

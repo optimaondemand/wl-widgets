@@ -13,6 +13,9 @@
     --no:#AA1E2D; --no-soft:#FBEDEE;
   }
   html[data-lang="la"]{ --accent:#8A5A18; --accent-soft:#FAF1E2; }
+  html[data-lang="fr"]{ --accent:#1F4E9C; --accent-soft:#EAF0FA; }
+  html.embed body{padding:0;background:var(--paper)}
+  html.embed .shell{border:0;border-radius:0}
   *{box-sizing:border-box}
   body{margin:0;padding:14px;background:var(--wash);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -193,6 +196,7 @@ var DATA = {
     keys:  ["á","é","í","ó","ú","ü","ñ","¿","¡"],
     strip: "á é í ó ú ü ñ ¿ ¡ Á É Í Ó Ú Ü Ñ",
     markName: "accent mark",
+    praise: "¡Perfecto!",
     bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box you are typing in — in Spanish the mark can change the whole word, so it is worth getting right.",
     verbs: [
       { inf:"hablar", gloss:"to speak", tag:"regular -ar", forms:{
@@ -223,6 +227,47 @@ var DATA = {
         present:   ["voy","vas","va","vamos","vais","van"],
         preterite: ["fui","fuiste","fue","fuimos","fuisteis","fueron"],
         imperfect: ["iba","ibas","iba","íbamos","ibais","iban"] } }
+    ]
+  },
+
+  fr: {
+    name: "French",
+    persons: [
+      { pron: "je / j'",        eng: "I" },
+      { pron: "tu",             eng: "you" },
+      { pron: "il / elle / on", eng: "he, she, one" },
+      { pron: "nous",           eng: "we" },
+      { pron: "vous",           eng: "you (formal or plural)" },
+      { pron: "ils / elles",    eng: "they" }
+    ],
+    tenses: { present: "Present", passe_compose: "Passé composé", imparfait: "Imparfait" },
+    // French: yes, and STRICTER than Spanish. David 2026-09-28: practice asks more
+    // than the graded quiz, so a missing accent is wrong even when nothing else rides
+    // on it (markStrict). parle / parlé are two different forms (markDecides).
+    markDecides: true,
+    markStrict: true,
+    // A student may type the pronoun too ("j'ai joué"); that is fine. But "je ai" is
+    // a real French mistake -- je must become j' before a vowel -- so it is named.
+    pronouns: /^(je |j'|tu |il |elle |on |nous |vous |ils |elles )/,
+    keys:  ["é","è","ê","à","â","ç","î","ï","ô","û","ù","ë","œ"],
+    strip: "é è ê ë à â ç î ï ô û ù œ É È Ê À Ç Î Ô",
+    markName: "accent",
+    praise: "Parfait&nbsp;!",   // French exclamations kept as atmosphere (David 2026-09-28)
+    bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box you are typing in. A missing accent is marked wrong here &mdash; <i>parle</i> and <i>parlé</i> are two different words.",
+    verbs: [
+      { inf:"parler", gloss:"to speak", tag:"regular -er", forms:{
+        present:       ["parle","parles","parle","parlons","parlez","parlent"],
+        passe_compose: ["ai parlé","as parlé","a parlé","avons parlé","avez parlé","ont parlé"] } },
+      { inf:"finir", gloss:"to finish", tag:"regular -ir", forms:{
+        present:       ["finis","finis","finit","finissons","finissez","finissent"],
+        passe_compose: ["ai fini","as fini","a fini","avons fini","avez fini","ont fini"] } },
+      { inf:"avoir", gloss:"to have", tag:"irregular", forms:{
+        present:       ["ai","as","a","avons","avez","ont"] } },
+      { inf:"être", gloss:"to be", tag:"irregular", forms:{
+        present:       ["suis","es","est","sommes","êtes","sont"] } },
+      { inf:"faire", gloss:"to do, make", tag:"irregular", forms:{
+        present:       ["fais","fais","fait","faisons","faites","font"],
+        passe_compose: ["ai fait","as fait","a fait","avons fait","avez fait","ont fait"] } }
     ]
   },
 
@@ -300,6 +345,31 @@ function bare(s){
                 .normalize("NFD").replace(/[̀-ͯ]/g, "")
                 .replace(/\u0001/g, "ñ");
 }
+// A form may carry optional letters in brackets: French "suis arrivé(e)" is right
+// as "suis arrivé" or "suis arrivée" -- the ending agrees with whoever is speaking,
+// which the drill cannot know. Every spelling it stands for (and the bracketed
+// form itself, as printed) is accepted.
+function alts(form){
+  var out = [form];
+  var parts = form.split(/(\([^)]*\))/), acc = [""];
+  parts.forEach(function(p){
+    if (/^\(.*\)$/.test(p)) {
+      var opt = p.slice(1, -1), more = [];
+      acc.forEach(function(a){ more.push(a, a + opt); });
+      acc = more;
+    } else {
+      acc = acc.map(function(a){ return a + p; });
+    }
+  });
+  acc.forEach(function(a){ if (out.indexOf(a) < 0) out.push(a); });
+  return out;
+}
+function isRight(got, want){
+  return alts(want).some(function(a){ return norm(a) === norm(got); });
+}
+function isRightBare(got, want){
+  return alts(want).some(function(a){ return bare(a) === bare(got); });
+}
 function esc(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
@@ -349,8 +419,10 @@ function indexVerb(){
   var map = {}, bmap = {}, f = V().forms;
   Object.keys(f).forEach(function(t){
     f[t].forEach(function(form, i){
-      (map[norm(form)]  = map[norm(form)]  || []).push({ tense:t, i:i });
-      (bmap[bare(form)] = bmap[bare(form)] || []).push({ tense:t, i:i });
+      alts(form).forEach(function(a){
+        (map[norm(a)]  = map[norm(a)]  || []).push({ tense:t, i:i });
+        (bmap[bare(a)] = bmap[bare(a)] || []).push({ tense:t, i:i });
+      });
     });
   });
   return { exact:map, bare:bmap };
@@ -358,8 +430,18 @@ function indexVerb(){
 
 function judge(got, idx, ix){
   var want = F()[idx];
+  got = norm(got).replace(/[’`´]/g, "'");
   if (!got) return { k:"empty" };
-  if (norm(got) === norm(want)) return { k:"perfect" };
+  // Check as typed FIRST: in a French reflexive the answer itself starts with what
+  // looks like a subject pronoun ("nous lavons" = nous nous lavons), and stripping it
+  // would mark the right answer wrong.
+  if (isRight(got, want)) return { k:"perfect" };
+  if (L().pronouns) {
+    // "je ai": je must elide before a vowel. Name it rather than accept or reject blindly.
+    if (S.lang === "fr" && /^je [aeiouyhàâéèêîïôû]/.test(got)) return { k:"elision" };
+    got = got.replace(L().pronouns, "");
+  }
+  if (isRight(got, want)) return { k:"perfect" };
 
   // A spelling can sit in more than one slot (Spanish "hablamos" is present and
   // preterite at once). Report the one closest to where the student actually is,
@@ -372,7 +454,7 @@ function judge(got, idx, ix){
     });
   }
 
-  if (bare(got) === bare(want)) {
+  if (isRightBare(got, want)) {
     // Only the mark differs. Three quite different situations hide in here.
     // What they typed is itself a real, different form. Whether that costs them
     // the answer is a per-language decision -- see markDecides above.
@@ -381,10 +463,12 @@ function judge(got, idx, ix){
     // "venimus" does not: it is venimus-with-a-long-i (present) or with a long e
     // (perfect). The mark is carrying the whole distinction.
     var same = (ix.bare[bare(got)] || []).filter(function(h){
-      return norm(V().forms[h.tense][h.i]) !== norm(want);
+      return V().forms[h.tense][h.i] !== want;
     });
     if (same.length) return { k:"ambiguous", at:same[0] };
-    return { k:"mark" };                           // harmless slip, nothing rides on it
+    // Harmless slip, nothing rides on it -- unless this language wants every
+    // mark in practice (French: David 2026-09-28).
+    return { k: L().markStrict ? "markStrict" : "mark" };
   }
   if (hits) {
     var h = hits[0];
@@ -401,8 +485,14 @@ function message(v, idx){
   switch (v.k) {
     case "empty":
       return { cls:"warn", html:"Type something first." };
+    case "markStrict":
+      return { cls:"no", html:"<b>Check the accents.</b> The letters are right, but an accent is missing or wrong. " +
+        "The accent is part of the spelling, like a letter." };
+    case "elision":
+      return { cls:"no", html:"<b>Before a vowel, <i>je</i> becomes <i>j'</i>.</b> Write <b>j'" + want +
+        "</b> &mdash; or just the verb, <b>" + want + "</b>." };
     case "perfect":
-      return { cls:"ok", html:"<b>" + want + "</b> &mdash; exactly right." };
+      return { cls:"ok", html:(L().praise ? "<b>" + L().praise + "</b> " : "") + "<b>" + want + "</b> &mdash; exactly right." };
     case "mark":
       return { cls:"warn", html:"<b>Accepted</b> &mdash; but it is written <b>" + want +
         "</b>. The " + mark + " is part of the spelling, just like a letter." };
@@ -580,6 +670,54 @@ function showEndings(){
     stem = stem.slice(0, k);
   });
   var html;
+  function cellOf(i, a, b){
+    return '<span style="display:inline-block;min-width:150px">' +
+      '<span style="color:#41506b">' + ((i % 3) + 1) + (i < 3 ? " sg" : " pl") + "</span> " +
+      "<code>" + esc(a) + "</code>" + (b ? " + <code>" + esc(b) + "</code>" : "") + "</span>";
+  }
+  function note(s){ return '<div style="margin-top:8px;font-size:14px;color:#41506b;line-height:1.55">' + s + "</div>"; }
+  // French reflexive: a little pronoun in front, then the ordinary endings.
+  var RP = /^(me |te |se |nous |vous |m'|t'|s')/;
+  if (S.lang === "fr" && use.every(function(w){ return RP.test(w); })) {
+    var body = use.map(function(w){ return w.replace(RP, ""); }), rs = body[0];
+    body.forEach(function(w){ var k = 0; while (k < rs.length && k < w.length && rs[k] === w[k]) k++; rs = rs.slice(0, k); });
+    box.innerHTML = '<div class="t">Two things change &middot; the pronoun and the ending &middot; stem <code>' + esc(rs) + "</code></div>" +
+      idxs.map(function(i, n){ return cellOf(i, use[n].match(RP)[0].trim(), "-" + body[n].slice(rs.length)); }).join(" ") +
+      note("The little pronoun matches the subject (<i>je <b>me</b></i>, <i>tu <b>te</b></i>, <i>il <b>se</b></i>&hellip;) " +
+        "and becomes <b>m'</b>, <b>t'</b>, <b>s'</b> before a vowel. The endings are the ordinary ones for this verb.");
+    box.classList.add("show");
+    return;
+  }
+  // French passé composé with être: helper verb moves, and the participle AGREES.
+  var pe = use.map(function(w){ return w.split(" "); });
+  var base = pe[0].length === 2 ? pe[0][1].replace(/\(.*$/, "") : null;
+  if (S.lang === "fr" && base && pe.every(function(p){ return p.length === 2 && p[1].replace(/\(.*$/, "").replace(/s$/, "") === base.replace(/s$/, ""); }) &&
+      pe.some(function(p){ return /\(/.test(p[1]); })) {
+    box.innerHTML = '<div class="t">Two pieces &middot; <i>être</i> + <code>' + esc(base) + "</code>, and it agrees</div>" +
+      idxs.map(function(i, n){ return cellOf(i, pe[n][0], pe[n][1].slice(base.length) || ""); }).join(" ") +
+      note("This verb takes <b>être</b>, not <i>avoir</i>. The participle then agrees with the subject, like an adjective: " +
+        "add <b>-e</b> if the subject is feminine, <b>-s</b> if it is plural. The <b>(e)</b> is there because it depends on " +
+        "who is speaking, so either spelling is right in those boxes.");
+    box.classList.add("show");
+    return;
+  }
+  // A compound tense (French passé composé): the helper verb moves, the participle stays.
+  var parts = use.map(function(w){ return w.split(" "); });
+  var last = parts[0][parts[0].length - 1];
+  if (parts.every(function(p){ return p.length === 2 && p[1] === last; })) {
+    html = '<div class="t">Two pieces &middot; helper verb + <code>' + esc(last) + "</code></div>" +
+      idxs.map(function(i){
+        return '<span style="display:inline-block;min-width:150px">' +
+          '<span style="color:#41506b">' + ((i % 3) + 1) + (i < 3 ? " sg" : " pl") + "</span> " +
+          "<code>" + esc(f[i].split(" ")[0]) + "</code></span>";
+      }).join(" ") +
+      '<div style="margin-top:8px;font-size:14px;color:#41506b;line-height:1.55">' +
+      "Only the helper verb changes. The participle <b>" + esc(last) +
+      "</b> stays exactly the same in all six.</div>";
+    box.innerHTML = html;
+    box.classList.add("show");
+    return;
+  }
   if (stem.length < 2) {
     html = '<div class="t">The endings</div>There is no shared stem here — <b>' + esc(V().inf) +
       "</b> rebuilds itself from form to form. That is what <i>irregular</i> means, and it is " +
@@ -619,7 +757,7 @@ function refreshPickers(){
   fillSelect($("selVerb"), L().verbs.map(function(v, i){
     return { v:String(i), t:v.inf + " — " + v.gloss };
   }), String(S.verb));
-  fillSelect($("selTense"), Object.keys(L().tenses).map(function(k){
+  fillSelect($("selTense"), Object.keys(L().tenses).filter(function(k){ return V().forms[k]; }).map(function(k){
     return { v:k, t:L().tenses[k] };
   }), S.tense);
   $("keys").innerHTML = "";
@@ -705,8 +843,9 @@ $("grid").addEventListener("keydown", function(e){
    only ever shows what that module has actually taught:
      ...conjugation-drill.html?lang=es&verb=hablar&tense=preterite&mode=fill&pick=0
    ------------------------------------------------------------ */
-(function boot(){
+function boot(){
   var q = new URLSearchParams(location.search);
+  if (q.get("embed") === "1") document.documentElement.classList.add("embed");
   if (DATA[q.get("lang")]) S.lang = q.get("lang");
   var want = q.get("verb");
   if (want) {
@@ -723,6 +862,30 @@ $("grid").addEventListener("keydown", function(e){
   $("mFlip").setAttribute("aria-pressed", String(S.mode === "flip"));
   refreshPickers();
   render();
+}
+
+/* ------------------------------------------------------------
+   A module can hand the drill its OWN verb list, so it never shows a
+   verb or tense that module has not taught:
+     ...conjugation-drill.html?data=<url of the module's practice JSON>
+   The JSON's "verbs" replace the built-in list for its "lang" and the
+   language picker is hidden. Verb and tense pickers stay, limited to
+   that list.
+   ------------------------------------------------------------ */
+(function(){
+  var q = new URLSearchParams(location.search), src = q.get("data");
+  if (!src) return boot();
+  fetch(src).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+    if (!DATA[d.lang] || !d.verbs || !d.verbs.length) throw new Error("no verbs for " + d.lang);
+    DATA[d.lang].verbs = d.verbs;
+    Object.keys(DATA).forEach(function(k){ if (k !== d.lang) delete DATA[k]; });
+    S.lang = d.lang;
+    $("selLang").parentNode.style.display = "none";
+    boot();
+  }).catch(function(e){
+    $("grid").innerHTML = '<div style="padding:20px;color:#AA1E2D">The verb list did not load (' +
+      esc(e.message) + ').</div>';
+  });
 })();
 
 })();

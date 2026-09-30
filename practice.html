@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Tools</title>
+<style>
+  :root{
+    --navy:#0E1C42; --ink:#1a2340; --muted:#41506b; --line:#D0D9E8; --faint:#E3E9F2;
+    --paper:#FFFFFF; --wash:#F4F6FA; --gold:#C7922C; --cyan:#55C8E8; --no:#AA1E2D;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:14px;background:var(--wash);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+  .shell{max-width:960px;margin:0 auto}
+  .hero{background:var(--navy);color:#fff;border-radius:10px 10px 0 0;padding:18px 22px 16px}
+  .hero .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+  .hero h1{margin:0;font-size:25px;font-weight:600}
+  .hero .opt{display:inline-block;margin-top:9px;font-size:13px;color:var(--navy);background:var(--gold);
+    border-radius:20px;padding:3px 12px}
+  .how{background:var(--paper);border:1px solid var(--line);border-top:0;padding:14px 22px;font-size:15.5px;
+    color:var(--ink);line-height:1.6}
+  .how b{color:var(--navy)}
+  .tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-size:16px;padding:11px 20px;min-height:48px;border:1px solid var(--line);
+    border-bottom:0;border-radius:9px 9px 0 0;background:var(--faint);color:var(--muted);cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--paper);color:var(--navy);font-weight:600;
+    box-shadow:inset 0 3px 0 var(--gold)}
+  @media (max-width:440px){ .tabs button{padding:10px 13px;font-size:15px} .tabs .cnt{display:none} }
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:0 9px 9px 9px;overflow:hidden}
+  iframe{display:block;width:100%;border:0;min-height:600px}
+  iframe[hidden]{display:none}
+  .err{padding:20px;color:var(--no);background:var(--paper);border:1px solid var(--line)}
+
+  /* Language flair -- title band only; the working area stays plain. All drawn here, no images. */
+  .hero{position:relative;overflow:hidden}
+  .hero .txt{position:relative}
+  .motto{position:absolute;right:22px;bottom:16px;font-family:Georgia,"Times New Roman",serif;
+    font-style:italic;font-size:17px;color:var(--gold);white-space:nowrap}
+  .flair{display:none}
+  /* French: tricolour along the top edge */
+  body[data-lang="fr"] .hero{padding-top:30px}
+  body[data-lang="fr"] .hero::before{content:"";position:absolute;left:22px;right:22px;top:12px;height:6px;border-radius:3px;
+    background:linear-gradient(90deg,#0055A4 0 33.34%,#FFFFFF 33.34% 66.67%,#EF4135 66.67%)}
+  /* Spanish: papel picado strung across the top */
+  body[data-lang="es"] .hero{padding-top:56px}
+  body[data-lang="es"] .flair.pp{display:block;position:absolute;left:0;right:0;top:0;height:46px}
+  /* Latin: SPQR in a laurel wreath, right side */
+  body[data-lang="la"] .flair.wreath{display:block;position:absolute;right:16px;top:50%;
+    transform:translateY(-50%);width:104px;height:104px}
+  body[data-lang="la"] .hero{min-height:132px;padding-right:140px}
+  body[data-lang="la"] .motto{right:140px}
+  @media (max-width:560px){
+    .motto{position:static;display:block;margin-top:8px}
+    body[data-lang="la"] .hero{padding-right:96px}
+    body[data-lang="la"] .flair.wreath{width:72px;height:72px;right:12px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hero" id="hero">
+    <div class="txt">
+      <div class="k" id="course">Practice Tools</div>
+      <h1 id="title">Practice Tools</h1>
+      <span class="opt">Optional &middot; not graded &middot; nothing is recorded</span>
+    </div>
+  </div>
+  <div class="how" id="how">
+    Extra practice with <b>this module's own words and verbs</b> &mdash; nothing new. Use it whenever you like,
+    as often as you like, before a quiz or any day of the module.
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+(function () {
+"use strict";
+/* ------------------------------------------------------------
+   One page for every course and module:
+     practice.html?data=<url of the module's practice JSON>
+   The JSON:
+     { lang, course, title, audioBase,
+       words: [{ t, en, audio }],          -> Spelling tab
+       verbs: [{ inf, gloss, tag, forms }] -> Conjugation tab (optional) }
+   Each tool is its own widget page in this folder, loaded same-origin,
+   so this page can size each frame to its content -- no scroll-in-scroll.
+   ------------------------------------------------------------ */
+var $ = function(id){ return document.getElementById(id); };
+var q = new URLSearchParams(location.search), src = q.get("data");
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function fit(fr){
+  try {
+    var d = fr.contentDocument;
+    if (!d || !d.body) return;
+    var h = d.documentElement.scrollHeight;
+    if (h && Math.abs(fr.offsetHeight - h) > 2) fr.style.height = h + "px";
+  } catch (e) {}
+}
+
+function tool(label, page, extra){
+  var fr = document.createElement("iframe");
+  fr.title = label;
+  fr.src = page + "?embed=1&data=" + encodeURIComponent(src) + (extra || "");
+  fr.addEventListener("load", function(){
+    fit(fr);
+    try {
+      new ResizeObserver(function(){ fit(fr); }).observe(fr.contentDocument.body);
+    } catch (e) { setInterval(function(){ fit(fr); }, 500); }
+  });
+  return fr;
+}
+
+/* Language flair, keyed off the module's lang. Everything drawn here -- no image files. */
+var MOTTO = { fr:"À vous !", es:"¡A practicar!", la:"Exercitātiō" };
+
+function papelPicado(){
+  // five hanging flags in warm colours, repeated across the band; the cut-outs show the navy through
+  var cols = ["#E4007C","#FF8C1A","#FFC928","#E8322B","#FF5FA2"], cut = "#0E1C42", g = "";
+  cols.forEach(function(c, i){
+    var x = i * 56 + 5, zig = "";
+    for (var k = 46; k > 0; k -= 5.75) zig += " L" + (x + k - 2.875) + ",38 L" + (x + k - 5.75) + ",32";
+    g += '<path fill="' + c + '" d="M' + x + ',6 H' + (x + 46) + ' V32' + zig + ' Z"/>' +
+      '<path fill="' + cut + '" d="M' + (x + 23) + ',12 l6,7 l-6,7 l-6,-7 Z"/>' +
+      '<circle fill="' + cut + '" cx="' + (x + 10) + '" cy="19" r="2.6"/>' +
+      '<circle fill="' + cut + '" cx="' + (x + 36) + '" cy="19" r="2.6"/>' +
+      '<rect fill="' + cut + '" x="' + (x + 8) + '" y="9" width="3" height="3" transform="rotate(45 ' + (x + 9.5) + ' 10.5)"/>' +
+      '<rect fill="' + cut + '" x="' + (x + 35) + '" y="9" width="3" height="3" transform="rotate(45 ' + (x + 36.5) + ' 10.5)"/>' +
+      '<rect fill="' + cut + '" x="' + (x + 8) + '" y="26" width="3" height="3" transform="rotate(45 ' + (x + 9.5) + ' 27.5)"/>' +
+      '<rect fill="' + cut + '" x="' + (x + 35) + '" y="26" width="3" height="3" transform="rotate(45 ' + (x + 36.5) + ' 27.5)"/>';
+  });
+  return '<svg class="flair pp" aria-hidden="true" width="100%" height="46">' +
+    '<defs><pattern id="pp" width="280" height="46" patternUnits="userSpaceOnUse">' + g + '</pattern></defs>' +
+    '<line x1="0" y1="6" x2="100%" y2="6" stroke="#D9C9A0" stroke-width="1.2"/>' +
+    '<rect width="100%" height="46" fill="url(#pp)"/></svg>';
+}
+
+function wreath(){
+  // SPQR inside two laurel branches that rise from the bottom and nearly meet at the top
+  var leaves = "", gold = "#C7922C";
+  [-1, 1].forEach(function(side){
+    for (var a = 105; a <= 250; a += 13) {
+      var t = a * Math.PI / 180, cx = 50 + side * -Math.cos(t) * 38, cy = 50 + Math.sin(t) * 38;
+      var rot = side * -(a) + (side > 0 ? 60 : -60) + 90;
+      leaves += '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="7" ry="2.8" fill="' + gold +
+        '" transform="rotate(' + rot.toFixed(0) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')"/>';
+    }
+  });
+  return '<svg class="flair wreath" aria-hidden="true" viewBox="0 0 100 100">' +
+    '<path d="M 40 88 A 38 38 0 0 1 36 15 M 60 88 A 38 38 0 0 0 64 15" fill="none" stroke="' + gold + '" stroke-width="1.4"/>' +
+    leaves +
+    '<text x="50" y="57" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-size="17"' +
+    ' letter-spacing="1.5" fill="#FFFFFF">SPQR</text></svg>';
+}
+
+function flair(lang){
+  if (!MOTTO[lang]) return;
+  document.body.setAttribute("data-lang", lang);
+  var hero = $("hero");
+  if (lang === "es") hero.insertAdjacentHTML("afterbegin", papelPicado());
+  if (lang === "la") hero.insertAdjacentHTML("beforeend", wreath());
+  var m = document.createElement("div");
+  m.className = "motto";
+  m.setAttribute("lang", lang);
+  m.textContent = MOTTO[lang];
+  hero.appendChild(m);
+}
+
+function build(d){
+  flair(d.lang);
+  $("course").textContent = d.course || "Practice Tools";
+  $("title").textContent = d.title || "Practice Tools";
+  document.title = (d.title || "Practice Tools");
+  var tools = [];
+  if (d.words && d.words.length) tools.push({ label:"Spelling", sub:d.words.length + " words", fr:tool("Spelling", "spelling.html") });
+  if (d.verbs && d.verbs.length) tools.push({ label:"Conjugation", sub:d.verbs.length + " verbs", fr:tool("Conjugation", "conjugation-drill.html", "&pick=1") });
+  tools.forEach(function(t, i){
+    var b = document.createElement("button");
+    b.setAttribute("role", "tab");
+    b.innerHTML = esc(t.label) + ' <span class="cnt" style="font-weight:400;font-size:13px;color:#41506b">&middot; ' + esc(t.sub) + "</span>";
+    b.addEventListener("click", function(){ pick(i); });
+    t.btn = b;
+    $("tabs").appendChild(b);
+    t.fr.hidden = i !== 0;
+    $("panel").appendChild(t.fr);
+  });
+  function pick(i){
+    tools.forEach(function(t, j){
+      t.btn.setAttribute("aria-selected", String(i === j));
+      t.fr.hidden = i !== j;
+      if (i === j) fit(t.fr);
+    });
+  }
+  pick(0);
+}
+
+if (!src) { $("panel").outerHTML = '<div class="err">No module list given (<code>?data=</code>).</div>'; return; }
+fetch(src).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(build)
+  .catch(function(e){ $("panel").outerHTML = '<div class="err">This page did not load (' + esc(e.message) + '). Try refreshing.</div>'; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelling Practice</title>
+<style>
+  :root{
+    --navy:#0E1C42; --ink:#1a2340; --muted:#41506b; --line:#D0D9E8; --faint:#E3E9F2;
+    --paper:#FFFFFF; --wash:#F4F6FA; --gold:#C7922C; --cyan:#55C8E8;
+    --ok:#127758; --ok-soft:#E8F5EF; --warn:#8A5E06; --warn-soft:#FDF4E2;
+    --no:#AA1E2D; --no-soft:#FBEDEE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:14px;background:var(--wash);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+  html.embed body{padding:0;background:var(--paper)}
+  .shell{max-width:940px;margin:0 auto;background:var(--paper);border:1px solid var(--line);
+    border-top:3px solid var(--navy);border-radius:10px;overflow:hidden}
+  html.embed .shell{border:0;border-radius:0}
+
+  .hd{padding:16px 20px 14px;border-bottom:1px solid var(--faint)}
+  .kicker{font-size:11px;letter-spacing:.09em;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+  .title{font-size:24px;color:var(--navy);font-weight:600}
+  .sub{font-size:15px;color:var(--muted);margin-top:4px}
+
+  .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;
+    padding:13px 20px;background:var(--wash);border-bottom:1px solid var(--faint)}
+  .fld{display:flex;flex-direction:column;gap:4px}
+  .fld .lb{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--paper)}
+  .seg button{font:inherit;font-size:15px;padding:9px 15px;min-height:44px;border:0;background:transparent;
+    color:var(--muted);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+
+  .bank{padding:12px 20px 14px;border-bottom:1px solid var(--faint)}
+  .bank .hint{font-size:14px;color:var(--muted);margin-bottom:9px;line-height:1.5}
+  .bank .hint b{color:var(--ink)}
+  .keys{display:flex;flex-wrap:wrap;gap:8px}
+  .keys button{font:inherit;font-size:22px;line-height:1;min-width:48px;min-height:48px;padding:0 6px;
+    border:1.5px dashed var(--navy);border-radius:8px;background:var(--paper);color:var(--navy);cursor:pointer}
+  .keys button:active{background:var(--navy);color:#fff}
+  .strip{margin-top:10px;font-size:20px;color:var(--navy);letter-spacing:.10em;word-spacing:.58em;
+    line-height:2;user-select:text;-webkit-user-select:text}
+  .strip .lbl{display:block;font-size:12px;letter-spacing:.03em;word-spacing:normal;color:var(--muted);
+    margin-bottom:2px;line-height:1.4}
+
+  .stage{padding:20px}
+  .prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:14px}
+  .bar{flex:1;height:6px;background:var(--faint);border-radius:3px;overflow:hidden}
+  .bar span{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+  .prompt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:64px;margin-bottom:14px}
+  .say{font:inherit;font-size:26px;width:64px;height:64px;border-radius:50%;border:2px solid var(--navy);
+    background:var(--paper);color:var(--navy);cursor:pointer;flex:none}
+  .say:active{background:var(--navy);color:#fff}
+  .en{font-size:22px;color:var(--navy);font-weight:600}
+  .en small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  input[type=text]{flex:1 1 260px;min-width:0;font:inherit;font-size:20px;padding:11px 13px;min-height:50px;
+    border:1.5px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink)}
+  input[type=text]:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px rgba(14,28,66,.10)}
+  input.ok{border-color:var(--ok);background:var(--ok-soft)}
+  input.no{border-color:var(--no);background:var(--no-soft)}
+  .btn{font:inherit;font-size:15px;padding:10px 16px;min-height:46px;border-radius:7px;cursor:pointer;
+    border:1.5px solid var(--navy);background:var(--navy);color:#fff}
+  .btn.sec{background:var(--paper);color:var(--navy)}
+  .btn[hidden]{display:none}
+  .fb{font-size:15px;line-height:1.5;margin-top:12px;padding:10px 13px;border-radius:6px;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--ok-soft);color:var(--ok)}
+  .fb.warn{background:var(--warn-soft);color:var(--warn)}
+  .fb.no{background:var(--no-soft);color:var(--no)}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+  .done h3{margin:0 0 6px;font-size:21px;color:var(--navy)}
+  .done p{margin:0 0 12px;color:var(--muted)}
+  .missed{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+  .missed li{background:var(--no-soft);color:var(--no);border-radius:20px;padding:4px 12px;font-size:15px}
+  .note{padding:0 20px 18px;font-size:13px;color:var(--muted);line-height:1.6}
+  .err{padding:20px;color:var(--no)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hd" id="hd">
+    <div class="kicker">Spelling Practice &middot; nothing here is recorded</div>
+    <div class="title" id="title">Spelling Practice</div>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <div class="ctl">
+    <div class="fld"><span class="lb">How to practise</span>
+      <div class="seg" role="group" aria-label="Mode">
+        <button id="mListen" aria-pressed="true">Hear it, type it</button>
+        <button id="mRead" aria-pressed="false">See the English, type it</button>
+      </div></div>
+  </div>
+
+  <div class="bank">
+    <div class="hint" id="bankHint"></div>
+    <div class="keys" id="keys"></div>
+    <div class="strip"><span class="lbl">Or select and copy from here &mdash; this works anywhere, including inside a Canvas quiz:</span><span id="stripChars"></span></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+  <div class="note" id="note">Press <b>Enter</b> to check. A second wrong try shows you the answer. Nothing is graded or saved.</div>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ============================================================
+   LANGUAGES
+   How strict the checker is, per language. Every rule here is
+   a teaching decision, so each one says why.
+   ============================================================ */
+var LANGS = {
+  fr: {
+    name: "French",
+    keys:  ["é","è","ê","à","â","ç","î","ï","ô","û","ù","ë","œ"],
+    strip: "é è ê ë à â ç î ï ô û ù œ É È Ê À Ç Î Ô",
+    bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box. " +
+              "A missing accent is marked wrong here &mdash; practice asks more than the quiz does.",
+    // David 2026-09-28: practice is stricter than the graded quiz.
+    // A missing accent, article, hyphen or apostrophe is WRONG here.
+    articles: /^(le |la |les |l'|un |une |des |du |de la |de l')/,
+    praise: "Parfait&nbsp;!",          // French exclamations are kept as atmosphere (David 2026-09-28)
+    voiceHint: "Listen, then type the French."
+  },
+  es: {
+    name: "Spanish",
+    keys:  ["á","é","í","ó","ú","ü","ñ","¿","¡"],
+    strip: "á é í ó ú ü ñ ¿ ¡ Á É Í Ó Ú Ü Ñ",
+    bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box. " +
+              "In Spanish the accent can change the whole word, so a missing one is marked wrong.",
+    articles: /^(el |la |los |las |un |una |unos |unas )/,
+    praise: "¡Perfecto!",
+    voiceHint: "Listen, then type the Spanish."
+  }
+};
+
+/* ============================================================
+   TEXT HELPERS
+   ============================================================ */
+function norm(s){
+  return (s || "").normalize("NFC")
+    .replace(/[’`´]/g, "'").replace(/ /g, " ")
+    .replace(/…|\.\.\./g, " ")                 // "ne… jamais" is typed "ne jamais"
+    .replace(/\s+/g, " ").trim().toLowerCase()
+    .replace(/\s*[.?!]$/, "");                // a missing final full stop is not an error
+}
+// Strip accents but keep ñ: ñ is a letter, not a mark (año / ano).
+function deacc(s){
+  return s.replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ñ/g, "\u0001")
+          .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\u0001/g, "ñ");
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function dropHyp(t){ return t.replace(/-/g, " ").replace(/\s+/g, " ").trim(); }
+function dropApo(t){ return t.replace(/'/g, ""); }
+
+// A card may carry alternatives: "amusant / amusante", "amusant(e)".
+function variants(t){
+  var out = [];
+  t.split(/\s+\/\s+/).forEach(function(v){
+    var m = v.match(/^(.*?)\((\w+)\)(.*)$/);
+    if (m) { out.push(m[1] + m[3]); out.push(m[1] + m[2] + m[3]); }
+    else out.push(v);
+  });
+  return out.map(norm);
+}
+
+/* ============================================================
+   THE CHECKER
+   Names the mistake instead of just saying wrong.
+   ============================================================ */
+function judgeOne(got, target, lang){
+  if (got === target) return "perfect";
+  if (deacc(got) === deacc(target)) return "accent";
+  var bare = target.replace(lang.articles, "");
+  if (bare !== target && (got === bare || deacc(got) === deacc(bare))) return "article";
+  if (deacc(dropHyp(got)) === deacc(dropHyp(target))) return "hyphen";
+  if (target.indexOf("-") >= 0 && deacc(got.replace(/[-\s]/g, "")) === deacc(target.replace(/[-\s]/g, ""))) return "hyphen";
+  if (deacc(dropApo(got)) === deacc(dropApo(target))) return "apostrophe";
+  return "no";
+}
+var RANK = ["perfect","accent","article","hyphen","apostrophe","no"];
+function judge(raw, word, lang){
+  var got = norm(raw);
+  if (!got) return "empty";
+  var best = "no";
+  variants(word.t).forEach(function(v){
+    var k = judgeOne(got, v, lang);
+    if (RANK.indexOf(k) < RANK.indexOf(best)) best = k;
+  });
+  return best;
+}
+
+/* ============================================================
+   STATE + RENDER
+   ============================================================ */
+var $ = function(id){ return document.getElementById(id); };
+var S = { lang:null, words:[], order:[], pos:0, tries:0, firstTry:0, missed:[], mode:"listen",
+          audioBase:"", answered:false };
+
+function shuffle(a){
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function hasAudio(){ return S.words.some(function(w){ return w.audio; }); }
+function cur(){ return S.words[S.order[S.pos]]; }
+
+function play(w){
+  if (!w || !w.audio) return;
+  try { new Audio(S.audioBase + w.audio).play(); } catch (e) {}
+}
+
+function start(list){
+  S.order = shuffle(list.slice());
+  S.pos = 0; S.firstTry = 0; S.missed = [];
+  show();
+}
+
+function show(){
+  if (S.pos >= S.order.length) return finish();
+  var w = cur(), listen = S.mode === "listen" && w.audio;
+  S.tries = 0; S.answered = false;
+  var n = S.order.length;
+  $("stage").innerHTML =
+    '<div class="prog"><span>Word ' + (S.pos + 1) + ' of ' + n + '</span>' +
+      '<div class="bar"><span style="width:' + Math.round(100 * S.pos / n) + '%"></span></div>' +
+      '<span>' + S.firstTry + ' right first time</span></div>' +
+    '<div class="prompt">' +
+      (w.audio ? '<button class="say" id="say" aria-label="Play the word">&#128266;</button>' : "") +
+      '<div class="en" id="en">' + (listen
+          ? '<small>' + esc(LANG().voiceHint) + '</small><span id="enText" hidden>' + esc(w.en) + '</span>'
+          : '<small>Type this in ' + esc(LANG().name) + ':</small>' + esc(w.en)) + '</div>' +
+    '</div>' +
+    '<div class="row"><input type="text" id="inp" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" ' +
+      'placeholder="type it in ' + esc(LANG().name) + '…" aria-label="Your answer">' +
+      '<button class="btn" id="chk">Check</button></div>' +
+    '<div class="fb" id="fb"></div>' +
+    '<div class="acts"><button class="btn sec" id="rev">Reveal the answer</button>' +
+      '<button class="btn" id="next" hidden>Next word &rarr;</button></div>';
+  if ($("say")) $("say").addEventListener("click", function(){ play(w); });
+  $("chk").addEventListener("click", check);
+  $("rev").addEventListener("click", reveal);
+  $("next").addEventListener("click", function(){ S.pos++; show(); });
+  $("inp").addEventListener("keydown", function(e){
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (S.answered) { S.pos++; show(); } else check();
+  });
+  // Never grab focus on first load: inside Canvas that pops the phone keyboard.
+  if (S.touched) $("inp").focus({ preventScroll:true });
+  if (listen && S.touched) play(w);
+}
+
+function fb(cls, html){ var f = $("fb"); f.className = "fb show " + cls; f.innerHTML = html; }
+
+function settle(right){
+  S.answered = true;
+  if (!right && S.missed.indexOf(S.order[S.pos]) < 0) S.missed.push(S.order[S.pos]);
+  if ($("enText")) $("enText").hidden = false;
+  $("rev").hidden = true;
+  $("next").hidden = false;
+  $("next").focus({ preventScroll:true });
+}
+
+function check(){
+  if (S.answered) return;
+  var w = cur(), inp = $("inp"), k = judge(inp.value, w, LANG());
+  if (k === "empty") { fb("warn", "Type something first."); return; }
+  S.tries++;
+  var answer = '<b>' + esc(w.t) + '</b>';
+  if (k === "perfect") {
+    inp.className = "ok";
+    if (S.tries === 1) S.firstTry++;
+    fb("ok", '<b>' + LANG().praise + '</b> ' + answer + ' &mdash; every mark in place.' +
+      (S.mode === "listen" ? ' <span style="color:#41506b">(' + esc(w.en) + ')</span>' : ""));
+    settle(S.tries === 1);
+    return;
+  }
+  inp.className = "no";
+  var msg = {
+    accent:     "<b>Check the accents.</b> The letters are right, but an accent is missing or wrong. The accent is part of the spelling, like a letter.",
+    article:    "<b>The article is missing.</b> Learn the word with its article.",
+    hyphen:     "<b>Mind the hyphen.</b>",
+    apostrophe: "<b>Mind the apostrophe.</b>",
+    no:         "Not yet. Try again."
+  }[k];
+  if (S.tries >= 2) {
+    fb("no", msg + ' <span style="color:#41506b">The answer: ' + answer + '</span>');
+    settle(false);
+  } else {
+    fb("no", msg);
+    inp.focus({ preventScroll:true });
+  }
+}
+
+function reveal(){
+  var w = cur();
+  $("inp").value = w.t;
+  $("inp").className = "";
+  fb("warn", "The answer: <b>" + esc(w.t) + "</b>. Say it, then type it yourself next time round.");
+  settle(false);
+}
+
+function finish(){
+  var n = S.order.length, miss = S.missed.map(function(i){ return S.words[i]; });
+  $("stage").innerHTML = '<div class="done"><h3>' + S.firstTry + ' of ' + n + ' right first time</h3>' +
+    (miss.length
+      ? '<p>These are worth another go:</p><ul class="missed">' +
+          miss.map(function(w){ return "<li>" + esc(w.t) + "</li>"; }).join("") + "</ul>" +
+        '<div class="acts"><button class="btn" id="again">Practise these ' + miss.length + ' again</button>' +
+        '<button class="btn sec" id="all">Start over with all ' + S.words.length + '</button></div>'
+      : '<p>Every word right on the first try. <b>' + LANG().praise + '</b></p>' +
+        '<div class="acts"><button class="btn" id="all">Go again</button></div>') +
+    '</div>';
+  if ($("again")) $("again").addEventListener("click", function(){ start(S.missed.slice()); });
+  $("all").addEventListener("click", function(){ start(S.words.map(function(_, i){ return i; })); });
+}
+
+function LANG(){ return LANGS[S.lang]; }
+
+document.addEventListener("pointerdown", function(){ S.touched = true; }, true);
+document.addEventListener("keydown", function(){ S.touched = true; }, true);
+
+var lastInput = null;
+document.addEventListener("focusin", function(e){ if (e.target.matches("input[type=text]")) lastInput = e.target; });
+function insert(ch){
+  var inp = lastInput || $("inp");
+  if (!inp) return;
+  var a = inp.selectionStart, b = inp.selectionEnd;
+  if (a == null) inp.value += ch;
+  else { inp.value = inp.value.slice(0, a) + ch + inp.value.slice(b); a += ch.length; }
+  inp.focus({ preventScroll:true });
+  if (a != null) inp.setSelectionRange(a, a);
+}
+
+function setMode(m){
+  S.mode = m;
+  $("mListen").setAttribute("aria-pressed", String(m === "listen"));
+  $("mRead").setAttribute("aria-pressed", String(m === "read"));
+  show();
+}
+$("mListen").addEventListener("click", function(){ setMode("listen"); });
+$("mRead").addEventListener("click", function(){ setMode("read"); });
+
+/* ------------------------------------------------------------
+   BOOT
+   ?data=<url>  a module list: { lang, title, audioBase, words:[{t, en, audio}] }
+   ?embed=1     drop the outer frame (used inside the Practice Tools page)
+   ------------------------------------------------------------ */
+(function boot(){
+  var q = new URLSearchParams(location.search);
+  if (q.get("embed") === "1") { document.documentElement.className = "embed"; $("hd").style.display = "none"; }
+  var src = q.get("data");
+  if (!src) { $("stage").innerHTML = '<div class="err">No word list given (<code>?data=</code>).</div>'; return; }
+  fetch(src).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+    if (!LANGS[d.lang]) throw new Error("language " + d.lang);
+    S.lang = d.lang;
+    S.words = (d.words || []).filter(function(w){ return w.t; });
+    S.audioBase = new URL(d.audioBase || "", new URL(src, location.href)).href;
+    document.documentElement.lang = d.lang;
+    $("title").textContent = d.title || "Spelling Practice";
+    $("sub").textContent = S.words.length + " words";
+    $("bankHint").innerHTML = LANG().bankHint;
+    $("stripChars").textContent = LANG().strip;
+    LANG().keys.forEach(function(ch){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = ch; b.setAttribute("aria-label", "insert " + ch);
+      b.addEventListener("mousedown", function(e){ e.preventDefault(); });
+      b.addEventListener("click", function(){ insert(ch); });
+      $("keys").appendChild(b);
+    });
+    if (!hasAudio()) { S.mode = "read"; $("mListen").parentNode.parentNode.style.display = "none"; }
+    start(S.words.map(function(_, i){ return i; }));
+  }).catch(function(e){
+    $("stage").innerHTML = '<div class="err">The word list did not load (' + esc(e.message) + ').</div>';
+  });
+})();
+
+})();
+</script>
+</body>
+</html>
