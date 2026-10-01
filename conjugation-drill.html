@@ -386,6 +386,9 @@ function V(){ return L().verbs[S.verb]; }
 function F(){ return V().forms[S.tense]; }
 function tenseLabel(t){ return L().tenses[t] || t; }
 // A cell is "live" if it is being drilled. The vosotros slot can be switched off.
+// A module list may say "vosotros": false (Spanish 1 never teaches it): the slot stays
+// in the grid so the paradigm keeps its shape, but it is never drilled and the switch is hidden.
+var NOVOS = false;
 function live(i){
   var p = L().persons[i];
   return !(p.optional && !S.vos);
@@ -549,7 +552,8 @@ function buildCell(i){
   if (!live(i)) {
     var skip = document.createElement("div");
     skip.style.cssText = "font-size:14px;color:#41506b;font-style:italic";
-    skip.textContent = "Not drilled — switch it on above if your class uses it.";
+    skip.textContent = NOVOS ? "Not used in this course — we use ustedes for “you all.”"
+                             : "Not drilled — switch it on above if your class uses it.";
     cell.appendChild(skip);
     return cell;
   }
@@ -588,7 +592,7 @@ function render(){
   $("tenseline").innerHTML = "Tense: <b>" + tenseLabel(S.tense) + "</b> &middot; read down the " +
     "columns — <b>1st, 2nd, 3rd person</b>, singular on the left, plural on the right.";
 
-  $("vosWrap").style.display = (S.lang === "es") ? "" : "none";
+  $("vosWrap").style.display = (S.lang === "es" && !NOVOS) ? "" : "none";
   $("bank").style.display    = (S.mode === "fill") ? "" : "none";
   $("check").style.display   = (S.mode === "fill") ? "" : "none";
   $("reveal").textContent    = (S.mode === "fill") ? "Reveal answers" : "Flip all";
@@ -880,6 +884,7 @@ function boot(){
     DATA[d.lang].verbs = d.verbs;
     Object.keys(DATA).forEach(function(k){ if (k !== d.lang) delete DATA[k]; });
     S.lang = d.lang;
+    if (d.vosotros === false) { NOVOS = true; S.vos = false; $("vos").checked = false; }
     $("selLang").parentNode.style.display = "none";
     boot();
   }).catch(function(e){
