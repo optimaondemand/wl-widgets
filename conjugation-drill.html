@@ -193,8 +193,8 @@ var DATA = {
     // person and the tense -- hablo and hablo-with-an-accent are two different
     // answers, so letting the unaccented form stand would teach the wrong thing.
     markDecides: true,
-    keys:  ["á","é","í","ó","ú","ü","ñ","¿","¡"],
-    strip: "á é í ó ú ü ñ ¿ ¡ Á É Í Ó Ú Ü Ñ",
+    keys:  ["á","é","í","ñ","ó","ú","ü","¿","¡"],
+    strip: "á é í ñ ó ú ü ¿ ¡ Á É Í Ñ Ó Ú Ü",
     markName: "accent mark",
     praise: "¡Perfecto!",
     bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box you are typing in — in Spanish the mark can change the whole word, so it is worth getting right.",
@@ -249,8 +249,8 @@ var DATA = {
     // A student may type the pronoun too ("j'ai joué"); that is fine. But "je ai" is
     // a real French mistake -- je must become j' before a vowel -- so it is named.
     pronouns: /^(je |j'|tu |il |elle |on |nous |vous |ils |elles )/,
-    keys:  ["é","è","ê","à","â","ç","î","ï","ô","û","ù","ë","œ"],
-    strip: "é è ê ë à â ç î ï ô û ù œ É È Ê À Ç Î Ô",
+    keys:  ["à","â","ç","é","è","ê","ë","î","ï","ô","œ","ù","û"],
+    strip: "à â ç é è ê ë î ï ô œ ù û À Ç É È Ê Î Ô",
     markName: "accent",
     praise: "Parfait&nbsp;!",   // French exclamations kept as atmosphere (David 2026-09-28)
     bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box you are typing in. A missing accent is marked wrong here &mdash; <i>parle</i> and <i>parlé</i> are two different words.",
