@@ -59,7 +59,7 @@
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="shell" data-readaloud-root>
   <div class="hero" id="hero">
     <div class="txt">
       <div class="k" id="course">Practice Tools</div>
@@ -204,5 +204,6 @@ fetch(src).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json
   .catch(function(e){ $("panel").outerHTML = '<div class="err">This page did not load (' + esc(e.message) + '). Try refreshing.</div>'; });
 })();
 </script>
+<script defer src="shared/read-aloud/read-aloud.js?target=es,fr"></script>
 </body>
 </html>
