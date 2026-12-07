@@ -149,7 +149,7 @@
   <div class="bank" id="bank">
     <div class="hint" id="bankHint"></div>
     <div class="keys" id="keys"></div>
-    <div class="strip"><span class="lbl">Or select and copy from here &mdash; this works anywhere, including inside a Canvas quiz:</span><span id="stripChars"></span></div>
+    <div class="strip"><span class="lbl">Or select and copy from here: this works anywhere, including inside a Canvas quiz:</span><span id="stripChars"></span></div>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -197,7 +197,7 @@ var DATA = {
     strip: "á é í ñ ó ú ü ¿ ¡ Á É Í Ñ Ó Ú Ü",
     markName: "accent mark",
     praise: "¡Perfecto!",
-    bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box you are typing in — in Spanish the mark can change the whole word, so it is worth getting right.",
+    bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box you are typing in. In Spanish the mark can change the whole word, so it is worth getting right.",
     verbs: [
       { inf:"hablar", gloss:"to speak", tag:"regular -ar", forms:{
         present:   ["hablo","hablas","habla","hablamos","habláis","hablan"],
@@ -253,7 +253,7 @@ var DATA = {
     strip: "à â ç é è ê ë î ï ô œ ù û À Ç É È Ê Î Ô",
     markName: "accent",
     praise: "Parfait&nbsp;!",   // French exclamations kept as atmosphere (David 2026-09-28)
-    bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box you are typing in. A missing accent is marked wrong here &mdash; <i>parle</i> and <i>parlé</i> are two different words.",
+    bankHint: "<b>Accents are part of the spelling.</b> Tap a character to drop it into the box you are typing in. A missing accent is marked wrong here: <i>parle</i> and <i>parlé</i> are two different words.",
     verbs: [
       { inf:"parler", gloss:"to speak", tag:"regular -er", forms:{
         present:       ["parle","parles","parle","parlons","parlez","parlent"],
@@ -493,23 +493,23 @@ function message(v, idx){
         "The accent is part of the spelling, like a letter." };
     case "elision":
       return { cls:"no", html:"<b>Before a vowel, <i>je</i> becomes <i>j'</i>.</b> Write <b>j'" + want +
-        "</b> &mdash; or just the verb, <b>" + want + "</b>." };
+        "</b>, or just the verb, <b>" + want + "</b>." };
     case "perfect":
-      return { cls:"ok", html:(L().praise ? "<b>" + L().praise + "</b> " : "") + "<b>" + want + "</b> &mdash; exactly right." };
+      return { cls:"ok", html:(L().praise ? "<b>" + L().praise + "</b> " : "") + "<b>" + want + "</b>: exactly right." };
     case "mark":
-      return { cls:"warn", html:"<b>Accepted</b> &mdash; but it is written <b>" + want +
+      return { cls:"warn", html:"<b>Accepted</b>, but it is written <b>" + want +
         "</b>. The " + mark + " is part of the spelling, just like a letter." };
     case "clashSoft":
-      return { cls:"warn", html:"<b>Accepted</b> &mdash; but what you wrote is the real form for <b>" +
+      return { cls:"warn", html:"<b>Accepted</b>, but what you wrote is the real form for <b>" +
         PNAME[v.at.i] + "</b> in the <b>" + tenseLabel(v.at.tense).toLowerCase() + "</b>. This box is <b>" +
         want + "</b>, and the " + mark + " is the only thing between them." };
     case "ambiguous":
-      return { cls:"warn", html:"<b>Accepted</b> &mdash; but without the " + mark +
+      return { cls:"warn", html:"<b>Accepted</b>, but without the " + mark +
         " this spelling is two words at once. <b>" + esc(V().forms[v.at.tense][v.at.i]) +
         "</b> is " + PNAME[v.at.i] + " " + tenseLabel(v.at.tense).toLowerCase() + "; this box wants <b>" +
         want + "</b>. The " + mark + " is the only thing telling them apart." };
     case "clash":
-      out = "<b>Not this time &mdash; the " + mark + " <i>is</i> the answer.</b> What you typed is " +
+      out = "<b>Not this time. The " + mark + " <i>is</i> the answer.</b> What you typed is " +
         "the real form for <b>" + PNAME[v.at.i] + "</b> in the <b>" + tenseLabel(v.at.tense).toLowerCase() +
         "</b>. This box wants <b>" + want + "</b>.";
       return { cls:"no", html:out };
@@ -521,7 +521,7 @@ function message(v, idx){
         tenseLabel(v.at.tense).toLowerCase() + "</b>. This box is the <b>" +
         tenseLabel(S.tense).toLowerCase() + "</b> &rarr; <b>" + want + "</b>." };
     case "elsewhere":
-      return { cls:"no", html:"That is a real form of this verb &mdash; <b>" + PNAME[v.at.i] +
+      return { cls:"no", html:"That is a real form of this verb: <b>" + PNAME[v.at.i] +
         "</b>, " + tenseLabel(v.at.tense).toLowerCase() + ". This box is <b>" + PNAME[idx] + "</b>." };
     case "infinitive":
       return { cls:"no", html:"That is the dictionary form. It still needs an ending for <b>" +
@@ -552,8 +552,8 @@ function buildCell(i){
   if (!live(i)) {
     var skip = document.createElement("div");
     skip.style.cssText = "font-size:14px;color:#41506b;font-style:italic";
-    skip.textContent = NOVOS ? "Not used in this course — we use ustedes for “you all.”"
-                             : "Not drilled — switch it on above if your class uses it.";
+    skip.textContent = NOVOS ? "Not used in this course: we use ustedes for “you all.”"
+                             : "Not drilled. Switch it on above if your class uses it.";
     cell.appendChild(skip);
     return cell;
   }
@@ -590,7 +590,7 @@ function render(){
   $("gloss").textContent = v.gloss;
   $("tag").innerHTML     = v.tag;
   $("tenseline").innerHTML = "Tense: <b>" + tenseLabel(S.tense) + "</b> &middot; read down the " +
-    "columns — <b>1st, 2nd, 3rd person</b>, singular on the left, plural on the right.";
+    "columns: <b>1st, 2nd, 3rd person</b>, singular on the left, plural on the right.";
 
   $("vosWrap").style.display = (S.lang === "es" && !NOVOS) ? "" : "none";
   $("bank").style.display    = (S.mode === "fill") ? "" : "none";
@@ -617,7 +617,7 @@ function render(){
 
   $("note").innerHTML = (S.mode === "fill")
     ? "Press <b>Enter</b> in any box to check just that one. Nothing is graded or saved."
-    : "Tap a card to turn it over. Cover the plural column and work down the singular first — " +
+    : "Tap a card to turn it over. Cover the plural column and work down the singular first: " +
       "the shape of the paradigm is what you are trying to remember.";
 }
 
@@ -723,7 +723,7 @@ function showEndings(){
     return;
   }
   if (stem.length < 2) {
-    html = '<div class="t">The endings</div>There is no shared stem here — <b>' + esc(V().inf) +
+    html = '<div class="t">The endings</div>There is no shared stem here: <b>' + esc(V().inf) +
       "</b> rebuilds itself from form to form. That is what <i>irregular</i> means, and it is " +
       "why this one has to be learned as six whole words.";
   } else {
@@ -759,7 +759,7 @@ function refreshPickers(){
     return { v:k, t:DATA[k].name };
   }), S.lang);
   fillSelect($("selVerb"), L().verbs.map(function(v, i){
-    return { v:String(i), t:v.inf + " — " + v.gloss };
+    return { v:String(i), t:v.inf + " = " + v.gloss };
   }), String(S.verb));
   fillSelect($("selTense"), Object.keys(L().tenses).filter(function(k){ return V().forms[k]; }).map(function(k){
     return { v:k, t:L().tenses[k] };
