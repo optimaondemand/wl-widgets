@@ -184,6 +184,103 @@ function variants(t){
   return out.map(norm);
 }
 
+/* ============================================================
+   THE CHECKER
+   Names the mistake instead of just saying wrong.
+   ============================================================ */
+function judgeOne(got, target, lang){
+  if (got === target) return "perfect";
+  if (deacc(got) === deacc(target)) return "accent";
+  var bare = target.replace(lang.articles, "");
+  if (bare !== target && (got === bare || deacc(got) === deacc(bare))) return "article";
+  if (deacc(dropHyp(got)) === deacc(dropHyp(target))) return "hyphen";
+  if (target.indexOf("-") >= 0 && deacc(got.replace(/[-\s]/g, "")) === deacc(target.replace(/[-\s]/g, ""))) return "hyphen";
+  if (deacc(dropApo(got)) === deacc(dropApo(target))) return "apostrophe";
+  return "no";
+}
+var RANK = ["perfect","accent","article","hyphen","apostrophe","no"];
+function judge(raw, word, lang){
+  var got = norm(raw);
+  if (!got) return "empty";
+  var best = "no";
+  variants(word.t).forEach(function(v){
+    var k = judgeOne(got, v, lang);
+    if (RANK.indexOf(k) < RANK.indexOf(best)) best = k;
+  });
+  return best;
+}
+
+/* ============================================================
+   STATE + RENDER
+   ============================================================ */
+var $ = function(id){ return document.getElementById(id); };
+var S = { lang:null, words:[], order:[], pos:0, tries:0, firstTry:0, missed:[], mode:"listen",
+          audioBase:"", answered:false };
+
+function shuffle(a){
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function hasAudio(){ return S.words.some(function(w){ return w.audio; }); }
+function cur(){ return S.words[S.order[S.pos]]; }
+
+function play(w){
+  if (!w || !w.audio) return;
+  try { new Audio(S.audioBase + w.audio).play(); } catch (e) {}
+}
+
+function start(list){
+  S.order = shuffle(list.slice());
+  S.pos = 0; S.firstTry = 0; S.missed = [];
+  show();
+}
+
+function show(){
+  if (S.pos >= S.order.length) return finish();
+  var w = cur(), listen = S.mode === "listen" && w.audio;
+  S.tries = 0; S.answered = false;
+  var n = S.order.length;
+  $("stage").innerHTML =
+    '<div class="prog"><span>Word ' + (S.pos + 1) + ' of ' + n + '</span>' +
+      '<div class="bar"><span style="width:' + Math.round(100 * S.pos / n) + '%"></span></div>' +
+      '<span>' + S.firstTry + ' right first time</span></div>' +
+    '<div class="prompt">' +
+      (w.audio ? '<button class="say" id="say" aria-label="Play the word">&#128266;</button>' : "") +
+      '<div class="en" id="en">' + (listen
+          ? '<small>' + esc(LANG().voiceHint) + '</small><span id="enText" hidden>' + esc(w.en) + '</span>'
+          : '<small>Type this in ' + esc(LANG().name) + ':</small>' + esc(w.en)) + '</div>' +
+    '</div>' +
+    '<div class="row"><input type="text" id="inp" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" ' +
+      'placeholder="type it in ' + esc(LANG().name) + '…" aria-label="Your answer">' +
+      '<button class="btn" id="chk">Check</button></div>' +
+    '<div class="fb" id="fb"></div>' +
+    '<div class="acts"><button class="btn sec" id="rev">Reveal the answer</button>' +
+      '<button class="btn" id="next" hidden>Next word &rarr;</button></div>';
+  if ($("say")) $("say").addEventListener("click", function(){ play(w); });
+  $("chk").addEventListener("click", check);
+  $("rev").addEventListener("click", reveal);
+  $("next").addEventListener("click", function(){ S.pos++; show(); });
+  $("inp").addEventListener("keydown", function(e){
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (S.answered) { S.pos++; show(); } else check();
+  });
+  // Never grab focus on first load: inside Canvas that pops the phone keyboard.
+  if (S.touched) $("inp").focus({ preventScroll:true });
+  if (listen && S.touched) play(w);
+}
+
+function fb(cls, html){ var f = $("fb"); f.className = "fb show " + cls; f.innerHTML = html; }
+
+function settle(right){
+  S.answered = true;
+  if (!right && S.missed.indexOf(S.order[S.pos]) < 0) S.missed.push(S.order[S.pos]);
+  if ($("enText")) $("enText").hidden = false;
+  $("rev").hidden = true;
+  $("next").hidden = false;
+  $("next").focus({ preventScroll:true });
+}
+
 function check(){
   if (S.answered) return;
   var w = cur(), inp = $("inp"), k = judge(inp.value, w, LANG());
