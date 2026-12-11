@@ -1,0 +1,3516 @@
+{
+"lang": "fr",
+"title": "Bibliothèque des verbes (French 1)",
+"audioBase": "audio/",
+"tenses": [
+"present",
+"passe_compose",
+"imparfait"
+],
+"verbs": [
+{
+"inf": "acheter",
+"gloss": "to buy",
+"forms": {
+"passe_compose": [
+"ai acheté",
+"as acheté",
+"a acheté",
+"avons acheté",
+"avez acheté",
+"ont acheté"
+],
+"imparfait": [
+"achetais",
+"achetais",
+"achetait",
+"achetions",
+"achetiez",
+"achetaient"
+]
+},
+"pat": {
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"passe_compose": [
+"ai acheté",
+"as acheté",
+"a acheté",
+"avons acheté",
+"avez acheté",
+"ont acheté"
+],
+"imparfait": [
+"achetais",
+"achetais",
+"achetait",
+"achetions",
+"achetiez",
+"achetaient"
+]
+},
+"audio": {
+"passe_compose": [
+"acheter-passe_compose-0.mp3",
+"acheter-passe_compose-1.mp3",
+"acheter-passe_compose-2.mp3",
+"acheter-passe_compose-3.mp3",
+"acheter-passe_compose-4.mp3",
+"acheter-passe_compose-5.mp3"
+],
+"imparfait": [
+"acheter-imparfait-0.mp3",
+"acheter-imparfait-1.mp3",
+"acheter-imparfait-2.mp3",
+"acheter-imparfait-3.mp3",
+"acheter-imparfait-4.mp3",
+"acheter-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "admirer",
+"gloss": "to admire",
+"forms": {
+"present": [
+"admire",
+"admires",
+"admire",
+"admirons",
+"admirez",
+"admirent"
+],
+"passe_compose": [
+"ai admiré",
+"as admiré",
+"a admiré",
+"avons admiré",
+"avez admiré",
+"ont admiré"
+],
+"imparfait": [
+"admirais",
+"admirais",
+"admirait",
+"admirions",
+"admiriez",
+"admiraient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"admire",
+"admires",
+"admire",
+"admirons",
+"admirez",
+"admirent"
+],
+"passe_compose": [
+"ai admiré",
+"as admiré",
+"a admiré",
+"avons admiré",
+"avez admiré",
+"ont admiré"
+],
+"imparfait": [
+"admirais",
+"admirais",
+"admirait",
+"admirions",
+"admiriez",
+"admiraient"
+]
+},
+"audio": {
+"present": [
+"admirer-present-0.mp3",
+"admirer-present-1.mp3",
+"admirer-present-2.mp3",
+"admirer-present-3.mp3",
+"admirer-present-4.mp3",
+"admirer-present-5.mp3"
+],
+"passe_compose": [
+"admirer-passe_compose-0.mp3",
+"admirer-passe_compose-1.mp3",
+"admirer-passe_compose-2.mp3",
+"admirer-passe_compose-3.mp3",
+"admirer-passe_compose-4.mp3",
+"admirer-passe_compose-5.mp3"
+],
+"imparfait": [
+"admirer-imparfait-0.mp3",
+"admirer-imparfait-1.mp3",
+"admirer-imparfait-2.mp3",
+"admirer-imparfait-3.mp3",
+"admirer-imparfait-4.mp3",
+"admirer-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "aimer",
+"gloss": "to like / love",
+"forms": {
+"present": [
+"aime",
+"aimes",
+"aime",
+"aimons",
+"aimez",
+"aiment"
+]
+},
+"pat": {
+"present": "reg"
+},
+"hi": {
+"present": [
+"aime",
+"aimes",
+"aime",
+"aimons",
+"aimez",
+"aiment"
+]
+},
+"audio": {
+"present": [
+"aimer-present-0.mp3",
+"aimer-present-1.mp3",
+"aimer-present-2.mp3",
+"aimer-present-3.mp3",
+"aimer-present-4.mp3",
+"aimer-present-5.mp3"
+]
+}
+},
+{
+"inf": "aller",
+"gloss": "to go",
+"forms": {
+"present": [
+"vais",
+"vas",
+"va",
+"allons",
+"allez",
+"vont"
+],
+"passe_compose": [
+"suis allé(e)",
+"es allé(e)",
+"est allé(e)",
+"sommes allé(e)s",
+"êtes allé(e)(s)",
+"sont allé(e)s"
+],
+"imparfait": [
+"allais",
+"allais",
+"allait",
+"allions",
+"alliez",
+"allaient"
+]
+},
+"pat": {
+"present": "irr",
+"passe_compose": "etre",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"vais",
+"vas",
+"va",
+"allons",
+"allez",
+"vont"
+],
+"passe_compose": [
+"suis allé[(e)]",
+"es allé[(e)]",
+"est allé[(e)]",
+"sommes allé[(e)s]",
+"êtes allé[(e)(s)]",
+"sont allé[(e)s]"
+],
+"imparfait": [
+"allais",
+"allais",
+"allait",
+"allions",
+"alliez",
+"allaient"
+]
+},
+"audio": {
+"present": [
+"aller-present-0.mp3",
+"aller-present-1.mp3",
+"aller-present-2.mp3",
+"aller-present-3.mp3",
+"aller-present-4.mp3",
+"aller-present-5.mp3"
+],
+"passe_compose": [
+"aller-passe_compose-0.mp3",
+"aller-passe_compose-1.mp3",
+"aller-passe_compose-2.mp3",
+"aller-passe_compose-3.mp3",
+"aller-passe_compose-4.mp3",
+"aller-passe_compose-5.mp3"
+],
+"imparfait": [
+"aller-imparfait-0.mp3",
+"aller-imparfait-1.mp3",
+"aller-imparfait-2.mp3",
+"aller-imparfait-3.mp3",
+"aller-imparfait-4.mp3",
+"aller-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "arriver",
+"gloss": "to arrive",
+"forms": {
+"present": [
+"arrive",
+"arrives",
+"arrive",
+"arrivons",
+"arrivez",
+"arrivent"
+],
+"passe_compose": [
+"suis arrivé(e)",
+"es arrivé(e)",
+"est arrivé(e)",
+"sommes arrivé(e)s",
+"êtes arrivé(e)(s)",
+"sont arrivé(e)s"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "etre"
+},
+"hi": {
+"present": [
+"arrive",
+"arrives",
+"arrive",
+"arrivons",
+"arrivez",
+"arrivent"
+],
+"passe_compose": [
+"suis arrivé[(e)]",
+"es arrivé[(e)]",
+"est arrivé[(e)]",
+"sommes arrivé[(e)s]",
+"êtes arrivé[(e)(s)]",
+"sont arrivé[(e)s]"
+]
+},
+"audio": {
+"present": [
+"arriver-present-0.mp3",
+"arriver-present-1.mp3",
+"arriver-present-2.mp3",
+"arriver-present-3.mp3",
+"arriver-present-4.mp3",
+"arriver-present-5.mp3"
+],
+"passe_compose": [
+"arriver-passe_compose-0.mp3",
+"arriver-passe_compose-1.mp3",
+"arriver-passe_compose-2.mp3",
+"arriver-passe_compose-3.mp3",
+"arriver-passe_compose-4.mp3",
+"arriver-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "avoir",
+"gloss": "to have",
+"forms": {
+"present": [
+"ai",
+"as",
+"a",
+"avons",
+"avez",
+"ont"
+],
+"imparfait": [
+"avais",
+"avais",
+"avait",
+"avions",
+"aviez",
+"avaient"
+]
+},
+"pat": {
+"present": "irr",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"ai",
+"as",
+"a",
+"avons",
+"avez",
+"ont"
+],
+"imparfait": [
+"avais",
+"avais",
+"avait",
+"avions",
+"aviez",
+"avaient"
+]
+},
+"audio": {
+"present": [
+"avoir-present-0.mp3",
+"avoir-present-1.mp3",
+"avoir-present-2.mp3",
+"avoir-present-3.mp3",
+"avoir-present-4.mp3",
+"avoir-present-5.mp3"
+],
+"imparfait": [
+"avoir-imparfait-0.mp3",
+"avoir-imparfait-1.mp3",
+"avoir-imparfait-2.mp3",
+"avoir-imparfait-3.mp3",
+"avoir-imparfait-4.mp3",
+"avoir-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "célébrer",
+"gloss": "to celebrate",
+"forms": {
+"passe_compose": [
+"ai célébré",
+"as célébré",
+"a célébré",
+"avons célébré",
+"avez célébré",
+"ont célébré"
+],
+"imparfait": [
+"célébrais",
+"célébrais",
+"célébrait",
+"célébrions",
+"célébriez",
+"célébraient"
+]
+},
+"pat": {
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"passe_compose": [
+"ai célébré",
+"as célébré",
+"a célébré",
+"avons célébré",
+"avez célébré",
+"ont célébré"
+],
+"imparfait": [
+"célébrais",
+"célébrais",
+"célébrait",
+"célébrions",
+"célébriez",
+"célébraient"
+]
+},
+"audio": {
+"passe_compose": [
+"celebrer-passe_compose-0.mp3",
+"celebrer-passe_compose-1.mp3",
+"celebrer-passe_compose-2.mp3",
+"celebrer-passe_compose-3.mp3",
+"celebrer-passe_compose-4.mp3",
+"celebrer-passe_compose-5.mp3"
+],
+"imparfait": [
+"celebrer-imparfait-0.mp3",
+"celebrer-imparfait-1.mp3",
+"celebrer-imparfait-2.mp3",
+"celebrer-imparfait-3.mp3",
+"celebrer-imparfait-4.mp3",
+"celebrer-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "chanter",
+"gloss": "to sing",
+"forms": {
+"present": [
+"chante",
+"chantes",
+"chante",
+"chantons",
+"chantez",
+"chantent"
+],
+"passe_compose": [
+"ai chanté",
+"as chanté",
+"a chanté",
+"avons chanté",
+"avez chanté",
+"ont chanté"
+],
+"imparfait": [
+"chantais",
+"chantais",
+"chantait",
+"chantions",
+"chantiez",
+"chantaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"chante",
+"chantes",
+"chante",
+"chantons",
+"chantez",
+"chantent"
+],
+"passe_compose": [
+"ai chanté",
+"as chanté",
+"a chanté",
+"avons chanté",
+"avez chanté",
+"ont chanté"
+],
+"imparfait": [
+"chantais",
+"chantais",
+"chantait",
+"chantions",
+"chantiez",
+"chantaient"
+]
+},
+"audio": {
+"present": [
+"chanter-present-0.mp3",
+"chanter-present-1.mp3",
+"chanter-present-2.mp3",
+"chanter-present-3.mp3",
+"chanter-present-4.mp3",
+"chanter-present-5.mp3"
+],
+"passe_compose": [
+"chanter-passe_compose-0.mp3",
+"chanter-passe_compose-1.mp3",
+"chanter-passe_compose-2.mp3",
+"chanter-passe_compose-3.mp3",
+"chanter-passe_compose-4.mp3",
+"chanter-passe_compose-5.mp3"
+],
+"imparfait": [
+"chanter-imparfait-0.mp3",
+"chanter-imparfait-1.mp3",
+"chanter-imparfait-2.mp3",
+"chanter-imparfait-3.mp3",
+"chanter-imparfait-4.mp3",
+"chanter-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "commander",
+"gloss": "to order",
+"forms": {
+"present": [
+"commande",
+"commandes",
+"commande",
+"commandons",
+"commandez",
+"commandent"
+]
+},
+"pat": {
+"present": "reg"
+},
+"hi": {
+"present": [
+"commande",
+"commandes",
+"commande",
+"commandons",
+"commandez",
+"commandent"
+]
+},
+"audio": {
+"present": [
+"commander-present-0.mp3",
+"commander-present-1.mp3",
+"commander-present-2.mp3",
+"commander-present-3.mp3",
+"commander-present-4.mp3",
+"commander-present-5.mp3"
+]
+}
+},
+{
+"inf": "commencer",
+"gloss": "to begin",
+"forms": {
+"passe_compose": [
+"ai commencé",
+"as commencé",
+"a commencé",
+"avons commencé",
+"avez commencé",
+"ont commencé"
+]
+},
+"pat": {
+"passe_compose": "reg"
+},
+"hi": {
+"passe_compose": [
+"ai commencé",
+"as commencé",
+"a commencé",
+"avons commencé",
+"avez commencé",
+"ont commencé"
+]
+},
+"audio": {
+"passe_compose": [
+"commencer-passe_compose-0.mp3",
+"commencer-passe_compose-1.mp3",
+"commencer-passe_compose-2.mp3",
+"commencer-passe_compose-3.mp3",
+"commencer-passe_compose-4.mp3",
+"commencer-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "danser",
+"gloss": "to dance",
+"forms": {
+"present": [
+"danse",
+"danses",
+"danse",
+"dansons",
+"dansez",
+"dansent"
+],
+"passe_compose": [
+"ai dansé",
+"as dansé",
+"a dansé",
+"avons dansé",
+"avez dansé",
+"ont dansé"
+],
+"imparfait": [
+"dansais",
+"dansais",
+"dansait",
+"dansions",
+"dansiez",
+"dansaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"danse",
+"danses",
+"danse",
+"dansons",
+"dansez",
+"dansent"
+],
+"passe_compose": [
+"ai dansé",
+"as dansé",
+"a dansé",
+"avons dansé",
+"avez dansé",
+"ont dansé"
+],
+"imparfait": [
+"dansais",
+"dansais",
+"dansait",
+"dansions",
+"dansiez",
+"dansaient"
+]
+},
+"audio": {
+"present": [
+"danser-present-0.mp3",
+"danser-present-1.mp3",
+"danser-present-2.mp3",
+"danser-present-3.mp3",
+"danser-present-4.mp3",
+"danser-present-5.mp3"
+],
+"passe_compose": [
+"danser-passe_compose-0.mp3",
+"danser-passe_compose-1.mp3",
+"danser-passe_compose-2.mp3",
+"danser-passe_compose-3.mp3",
+"danser-passe_compose-4.mp3",
+"danser-passe_compose-5.mp3"
+],
+"imparfait": [
+"danser-imparfait-0.mp3",
+"danser-imparfait-1.mp3",
+"danser-imparfait-2.mp3",
+"danser-imparfait-3.mp3",
+"danser-imparfait-4.mp3",
+"danser-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "découvrir",
+"gloss": "to discover",
+"forms": {
+"passe_compose": [
+"ai découvert",
+"as découvert",
+"a découvert",
+"avons découvert",
+"avez découvert",
+"ont découvert"
+],
+"imparfait": [
+"découvrais",
+"découvrais",
+"découvrait",
+"découvrions",
+"découvriez",
+"découvraient"
+]
+},
+"pat": {
+"passe_compose": "irr",
+"imparfait": "reg"
+},
+"hi": {
+"passe_compose": [
+"ai découvert",
+"as découvert",
+"a découvert",
+"avons découvert",
+"avez découvert",
+"ont découvert"
+],
+"imparfait": [
+"découvrais",
+"découvrais",
+"découvrait",
+"découvrions",
+"découvriez",
+"découvraient"
+]
+},
+"audio": {
+"passe_compose": [
+"decouvrir-passe_compose-0.mp3",
+"decouvrir-passe_compose-1.mp3",
+"decouvrir-passe_compose-2.mp3",
+"decouvrir-passe_compose-3.mp3",
+"decouvrir-passe_compose-4.mp3",
+"decouvrir-passe_compose-5.mp3"
+],
+"imparfait": [
+"decouvrir-imparfait-0.mp3",
+"decouvrir-imparfait-1.mp3",
+"decouvrir-imparfait-2.mp3",
+"decouvrir-imparfait-3.mp3",
+"decouvrir-imparfait-4.mp3",
+"decouvrir-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "descendre",
+"gloss": "to go down / get off",
+"forms": {
+"passe_compose": [
+"suis descendu(e)",
+"es descendu(e)",
+"est descendu(e)",
+"sommes descendu(e)s",
+"êtes descendu(e)(s)",
+"sont descendu(e)s"
+]
+},
+"pat": {
+"passe_compose": "etre"
+},
+"hi": {
+"passe_compose": [
+"suis descendu[(e)]",
+"es descendu[(e)]",
+"est descendu[(e)]",
+"sommes descendu[(e)s]",
+"êtes descendu[(e)(s)]",
+"sont descendu[(e)s]"
+]
+},
+"audio": {
+"passe_compose": [
+"descendre-passe_compose-0.mp3",
+"descendre-passe_compose-1.mp3",
+"descendre-passe_compose-2.mp3",
+"descendre-passe_compose-3.mp3",
+"descendre-passe_compose-4.mp3",
+"descendre-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "dessiner",
+"gloss": "to draw",
+"forms": {
+"present": [
+"dessine",
+"dessines",
+"dessine",
+"dessinons",
+"dessinez",
+"dessinent"
+],
+"passe_compose": [
+"ai dessiné",
+"as dessiné",
+"a dessiné",
+"avons dessiné",
+"avez dessiné",
+"ont dessiné"
+],
+"imparfait": [
+"dessinais",
+"dessinais",
+"dessinait",
+"dessinions",
+"dessiniez",
+"dessinaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"dessine",
+"dessines",
+"dessine",
+"dessinons",
+"dessinez",
+"dessinent"
+],
+"passe_compose": [
+"ai dessiné",
+"as dessiné",
+"a dessiné",
+"avons dessiné",
+"avez dessiné",
+"ont dessiné"
+],
+"imparfait": [
+"dessinais",
+"dessinais",
+"dessinait",
+"dessinions",
+"dessiniez",
+"dessinaient"
+]
+},
+"audio": {
+"present": [
+"dessiner-present-0.mp3",
+"dessiner-present-1.mp3",
+"dessiner-present-2.mp3",
+"dessiner-present-3.mp3",
+"dessiner-present-4.mp3",
+"dessiner-present-5.mp3"
+],
+"passe_compose": [
+"dessiner-passe_compose-0.mp3",
+"dessiner-passe_compose-1.mp3",
+"dessiner-passe_compose-2.mp3",
+"dessiner-passe_compose-3.mp3",
+"dessiner-passe_compose-4.mp3",
+"dessiner-passe_compose-5.mp3"
+],
+"imparfait": [
+"dessiner-imparfait-0.mp3",
+"dessiner-imparfait-1.mp3",
+"dessiner-imparfait-2.mp3",
+"dessiner-imparfait-3.mp3",
+"dessiner-imparfait-4.mp3",
+"dessiner-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "écouter",
+"gloss": "to listen to",
+"forms": {
+"present": [
+"écoute",
+"écoutes",
+"écoute",
+"écoutons",
+"écoutez",
+"écoutent"
+],
+"passe_compose": [
+"ai écouté",
+"as écouté",
+"a écouté",
+"avons écouté",
+"avez écouté",
+"ont écouté"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg"
+},
+"hi": {
+"present": [
+"écoute",
+"écoutes",
+"écoute",
+"écoutons",
+"écoutez",
+"écoutent"
+],
+"passe_compose": [
+"ai écouté",
+"as écouté",
+"a écouté",
+"avons écouté",
+"avez écouté",
+"ont écouté"
+]
+},
+"audio": {
+"present": [
+"ecouter-present-0.mp3",
+"ecouter-present-1.mp3",
+"ecouter-present-2.mp3",
+"ecouter-present-3.mp3",
+"ecouter-present-4.mp3",
+"ecouter-present-5.mp3"
+],
+"passe_compose": [
+"ecouter-passe_compose-0.mp3",
+"ecouter-passe_compose-1.mp3",
+"ecouter-passe_compose-2.mp3",
+"ecouter-passe_compose-3.mp3",
+"ecouter-passe_compose-4.mp3",
+"ecouter-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "entrer",
+"gloss": "to enter",
+"forms": {
+"present": [
+"entre",
+"entres",
+"entre",
+"entrons",
+"entrez",
+"entrent"
+],
+"passe_compose": [
+"suis entré(e)",
+"es entré(e)",
+"est entré(e)",
+"sommes entré(e)s",
+"êtes entré(e)(s)",
+"sont entré(e)s"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "etre"
+},
+"hi": {
+"present": [
+"entre",
+"entres",
+"entre",
+"entrons",
+"entrez",
+"entrent"
+],
+"passe_compose": [
+"suis entré[(e)]",
+"es entré[(e)]",
+"est entré[(e)]",
+"sommes entré[(e)s]",
+"êtes entré[(e)(s)]",
+"sont entré[(e)s]"
+]
+},
+"audio": {
+"present": [
+"entrer-present-0.mp3",
+"entrer-present-1.mp3",
+"entrer-present-2.mp3",
+"entrer-present-3.mp3",
+"entrer-present-4.mp3",
+"entrer-present-5.mp3"
+],
+"passe_compose": [
+"entrer-passe_compose-0.mp3",
+"entrer-passe_compose-1.mp3",
+"entrer-passe_compose-2.mp3",
+"entrer-passe_compose-3.mp3",
+"entrer-passe_compose-4.mp3",
+"entrer-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "essayer",
+"gloss": "to try on",
+"forms": {
+"passe_compose": [
+"ai essayé",
+"as essayé",
+"a essayé",
+"avons essayé",
+"avez essayé",
+"ont essayé"
+],
+"imparfait": [
+"essayais",
+"essayais",
+"essayait",
+"essayions",
+"essayiez",
+"essayaient"
+]
+},
+"pat": {
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"passe_compose": [
+"ai essayé",
+"as essayé",
+"a essayé",
+"avons essayé",
+"avez essayé",
+"ont essayé"
+],
+"imparfait": [
+"essayais",
+"essayais",
+"essayait",
+"essayions",
+"essayiez",
+"essayaient"
+]
+},
+"audio": {
+"passe_compose": [
+"essayer-passe_compose-0.mp3",
+"essayer-passe_compose-1.mp3",
+"essayer-passe_compose-2.mp3",
+"essayer-passe_compose-3.mp3",
+"essayer-passe_compose-4.mp3",
+"essayer-passe_compose-5.mp3"
+],
+"imparfait": [
+"essayer-imparfait-0.mp3",
+"essayer-imparfait-1.mp3",
+"essayer-imparfait-2.mp3",
+"",
+"essayer-imparfait-4.mp3",
+"essayer-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "être",
+"gloss": "to be",
+"forms": {
+"present": [
+"suis",
+"es",
+"est",
+"sommes",
+"êtes",
+"sont"
+],
+"passe_compose": [
+"ai été",
+"as été",
+"a été",
+"avons été",
+"avez été",
+"ont été"
+],
+"imparfait": [
+"étais",
+"étais",
+"était",
+"étions",
+"étiez",
+"étaient"
+]
+},
+"pat": {
+"present": "irr",
+"passe_compose": "irr",
+"imparfait": "irr"
+},
+"hi": {
+"present": [
+"suis",
+"es",
+"est",
+"sommes",
+"êtes",
+"sont"
+],
+"passe_compose": [
+"ai été",
+"as été",
+"a été",
+"avons été",
+"avez été",
+"ont été"
+],
+"imparfait": [
+"[ét]ais",
+"[ét]ais",
+"[ét]ait",
+"[ét]ions",
+"[ét]iez",
+"[ét]aient"
+]
+},
+"audio": {
+"present": [
+"etre-present-0.mp3",
+"etre-present-1.mp3",
+"etre-present-2.mp3",
+"etre-present-3.mp3",
+"etre-present-4.mp3",
+"etre-present-5.mp3"
+],
+"passe_compose": [
+"etre-passe_compose-0.mp3",
+"etre-passe_compose-1.mp3",
+"etre-passe_compose-2.mp3",
+"etre-passe_compose-3.mp3",
+"etre-passe_compose-4.mp3",
+"etre-passe_compose-5.mp3"
+],
+"imparfait": [
+"etre-imparfait-0.mp3",
+"etre-imparfait-1.mp3",
+"etre-imparfait-2.mp3",
+"etre-imparfait-3.mp3",
+"etre-imparfait-4.mp3",
+"etre-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "étudier",
+"gloss": "to study",
+"forms": {
+"present": [
+"étudie",
+"étudies",
+"étudie",
+"étudions",
+"étudiez",
+"étudient"
+]
+},
+"pat": {
+"present": "reg"
+},
+"hi": {
+"present": [
+"étudie",
+"étudies",
+"étudie",
+"étudions",
+"étudiez",
+"étudient"
+]
+},
+"audio": {
+"present": [
+"etudier-present-0.mp3",
+"etudier-present-1.mp3",
+"etudier-present-2.mp3",
+"etudier-present-3.mp3",
+"etudier-present-4.mp3",
+"etudier-present-5.mp3"
+]
+}
+},
+{
+"inf": "faire",
+"gloss": "to do, make",
+"forms": {
+"present": [
+"fais",
+"fais",
+"fait",
+"faisons",
+"faites",
+"font"
+],
+"passe_compose": [
+"ai fait",
+"as fait",
+"a fait",
+"avons fait",
+"avez fait",
+"ont fait"
+],
+"imparfait": [
+"faisais",
+"faisais",
+"faisait",
+"faisions",
+"faisiez",
+"faisaient"
+]
+},
+"pat": {
+"present": "irr",
+"passe_compose": "irr",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"fais",
+"fais",
+"fait",
+"faisons",
+"faites",
+"font"
+],
+"passe_compose": [
+"ai fait",
+"as fait",
+"a fait",
+"avons fait",
+"avez fait",
+"ont fait"
+],
+"imparfait": [
+"faisais",
+"faisais",
+"faisait",
+"faisions",
+"faisiez",
+"faisaient"
+]
+},
+"audio": {
+"present": [
+"faire-present-0.mp3",
+"faire-present-1.mp3",
+"faire-present-2.mp3",
+"faire-present-3.mp3",
+"faire-present-4.mp3",
+"faire-present-5.mp3"
+],
+"passe_compose": [
+"faire-passe_compose-0.mp3",
+"faire-passe_compose-1.mp3",
+"faire-passe_compose-2.mp3",
+"faire-passe_compose-3.mp3",
+"faire-passe_compose-4.mp3",
+"faire-passe_compose-5.mp3"
+],
+"imparfait": [
+"faire-imparfait-0.mp3",
+"faire-imparfait-1.mp3",
+"faire-imparfait-2.mp3",
+"faire-imparfait-3.mp3",
+"faire-imparfait-4.mp3",
+"faire-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "finir",
+"gloss": "to finish",
+"forms": {
+"passe_compose": [
+"ai fini",
+"as fini",
+"a fini",
+"avons fini",
+"avez fini",
+"ont fini"
+]
+},
+"pat": {
+"passe_compose": "reg"
+},
+"hi": {
+"passe_compose": [
+"ai fini",
+"as fini",
+"a fini",
+"avons fini",
+"avez fini",
+"ont fini"
+]
+},
+"audio": {
+"passe_compose": [
+"finir-passe_compose-0.mp3",
+"finir-passe_compose-1.mp3",
+"finir-passe_compose-2.mp3",
+"finir-passe_compose-3.mp3",
+"finir-passe_compose-4.mp3",
+"finir-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "gagner",
+"gloss": "to win / earn",
+"forms": {
+"present": [
+"gagne",
+"gagnes",
+"gagne",
+"gagnons",
+"gagnez",
+"gagnent"
+],
+"passe_compose": [
+"ai gagné",
+"as gagné",
+"a gagné",
+"avons gagné",
+"avez gagné",
+"ont gagné"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg"
+},
+"hi": {
+"present": [
+"gagne",
+"gagnes",
+"gagne",
+"gagnons",
+"gagnez",
+"gagnent"
+],
+"passe_compose": [
+"ai gagné",
+"as gagné",
+"a gagné",
+"avons gagné",
+"avez gagné",
+"ont gagné"
+]
+},
+"audio": {
+"present": [
+"gagner-present-0.mp3",
+"gagner-present-1.mp3",
+"gagner-present-2.mp3",
+"gagner-present-3.mp3",
+"gagner-present-4.mp3",
+"gagner-present-5.mp3"
+],
+"passe_compose": [
+"gagner-passe_compose-0.mp3",
+"gagner-passe_compose-1.mp3",
+"gagner-passe_compose-2.mp3",
+"gagner-passe_compose-3.mp3",
+"gagner-passe_compose-4.mp3",
+"gagner-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "goûter",
+"gloss": "to taste",
+"forms": {
+"present": [
+"goûte",
+"goûtes",
+"goûte",
+"goûtons",
+"goûtez",
+"goûtent"
+]
+},
+"pat": {
+"present": "reg"
+},
+"hi": {
+"present": [
+"goûte",
+"goûtes",
+"goûte",
+"goûtons",
+"goûtez",
+"goûtent"
+]
+},
+"audio": {
+"present": [
+"gouter-present-0.mp3",
+"gouter-present-1.mp3",
+"gouter-present-2.mp3",
+"gouter-present-3.mp3",
+"gouter-present-4.mp3",
+"gouter-present-5.mp3"
+]
+}
+},
+{
+"inf": "inviter",
+"gloss": "to invite",
+"forms": {
+"present": [
+"invite",
+"invites",
+"invite",
+"invitons",
+"invitez",
+"invitent"
+],
+"passe_compose": [
+"ai invité",
+"as invité",
+"a invité",
+"avons invité",
+"avez invité",
+"ont invité"
+],
+"imparfait": [
+"invitais",
+"invitais",
+"invitait",
+"invitions",
+"invitiez",
+"invitaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"invite",
+"invites",
+"invite",
+"invitons",
+"invitez",
+"invitent"
+],
+"passe_compose": [
+"ai invité",
+"as invité",
+"a invité",
+"avons invité",
+"avez invité",
+"ont invité"
+],
+"imparfait": [
+"invitais",
+"invitais",
+"invitait",
+"invitions",
+"invitiez",
+"invitaient"
+]
+},
+"audio": {
+"present": [
+"inviter-present-0.mp3",
+"inviter-present-1.mp3",
+"inviter-present-2.mp3",
+"inviter-present-3.mp3",
+"inviter-present-4.mp3",
+"inviter-present-5.mp3"
+],
+"passe_compose": [
+"inviter-passe_compose-0.mp3",
+"inviter-passe_compose-1.mp3",
+"inviter-passe_compose-2.mp3",
+"inviter-passe_compose-3.mp3",
+"inviter-passe_compose-4.mp3",
+"inviter-passe_compose-5.mp3"
+],
+"imparfait": [
+"inviter-imparfait-0.mp3",
+"inviter-imparfait-1.mp3",
+"inviter-imparfait-2.mp3",
+"inviter-imparfait-3.mp3",
+"inviter-imparfait-4.mp3",
+"inviter-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "jouer",
+"gloss": "to play",
+"forms": {
+"present": [
+"joue",
+"joues",
+"joue",
+"jouons",
+"jouez",
+"jouent"
+],
+"passe_compose": [
+"ai joué",
+"as joué",
+"a joué",
+"avons joué",
+"avez joué",
+"ont joué"
+],
+"imparfait": [
+"jouais",
+"jouais",
+"jouait",
+"jouions",
+"jouiez",
+"jouaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"joue",
+"joues",
+"joue",
+"jouons",
+"jouez",
+"jouent"
+],
+"passe_compose": [
+"ai joué",
+"as joué",
+"a joué",
+"avons joué",
+"avez joué",
+"ont joué"
+],
+"imparfait": [
+"jouais",
+"jouais",
+"jouait",
+"jouions",
+"jouiez",
+"jouaient"
+]
+},
+"audio": {
+"present": [
+"jouer-present-0.mp3",
+"jouer-present-1.mp3",
+"jouer-present-2.mp3",
+"jouer-present-3.mp3",
+"jouer-present-4.mp3",
+"jouer-present-5.mp3"
+],
+"passe_compose": [
+"jouer-passe_compose-0.mp3",
+"jouer-passe_compose-1.mp3",
+"jouer-passe_compose-2.mp3",
+"jouer-passe_compose-3.mp3",
+"jouer-passe_compose-4.mp3",
+"jouer-passe_compose-5.mp3"
+],
+"imparfait": [
+"jouer-imparfait-0.mp3",
+"jouer-imparfait-1.mp3",
+"jouer-imparfait-2.mp3",
+"jouer-imparfait-3.mp3",
+"jouer-imparfait-4.mp3",
+"jouer-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "manger",
+"gloss": "to eat",
+"forms": {
+"passe_compose": [
+"ai mangé",
+"as mangé",
+"a mangé",
+"avons mangé",
+"avez mangé",
+"ont mangé"
+]
+},
+"pat": {
+"passe_compose": "reg"
+},
+"hi": {
+"passe_compose": [
+"ai mangé",
+"as mangé",
+"a mangé",
+"avons mangé",
+"avez mangé",
+"ont mangé"
+]
+},
+"audio": {
+"passe_compose": [
+"manger-passe_compose-0.mp3",
+"manger-passe_compose-1.mp3",
+"manger-passe_compose-2.mp3",
+"manger-passe_compose-3.mp3",
+"manger-passe_compose-4.mp3",
+"manger-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "monter",
+"gloss": "to go up / get on",
+"forms": {
+"present": [
+"monte",
+"montes",
+"monte",
+"montons",
+"montez",
+"montent"
+],
+"passe_compose": [
+"suis monté(e)",
+"es monté(e)",
+"est monté(e)",
+"sommes monté(e)s",
+"êtes monté(e)(s)",
+"sont monté(e)s"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "etre"
+},
+"hi": {
+"present": [
+"monte",
+"montes",
+"monte",
+"montons",
+"montez",
+"montent"
+],
+"passe_compose": [
+"suis monté[(e)]",
+"es monté[(e)]",
+"est monté[(e)]",
+"sommes monté[(e)s]",
+"êtes monté[(e)(s)]",
+"sont monté[(e)s]"
+]
+},
+"audio": {
+"present": [
+"monter-present-0.mp3",
+"monter-present-1.mp3",
+"monter-present-2.mp3",
+"monter-present-3.mp3",
+"monter-present-4.mp3",
+"monter-present-5.mp3"
+],
+"passe_compose": [
+"monter-passe_compose-0.mp3",
+"monter-passe_compose-1.mp3",
+"monter-passe_compose-2.mp3",
+"monter-passe_compose-3.mp3",
+"monter-passe_compose-4.mp3",
+"monter-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "nager",
+"gloss": "to swim",
+"forms": {
+"passe_compose": [
+"ai nagé",
+"as nagé",
+"a nagé",
+"avons nagé",
+"avez nagé",
+"ont nagé"
+]
+},
+"pat": {
+"passe_compose": "reg"
+},
+"hi": {
+"passe_compose": [
+"ai nagé",
+"as nagé",
+"a nagé",
+"avons nagé",
+"avez nagé",
+"ont nagé"
+]
+},
+"audio": {
+"passe_compose": [
+"nager-passe_compose-0.mp3",
+"nager-passe_compose-1.mp3",
+"nager-passe_compose-2.mp3",
+"nager-passe_compose-3.mp3",
+"nager-passe_compose-4.mp3",
+"nager-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "offrir",
+"gloss": "to give (a gift)",
+"forms": {
+"present": [
+"offre",
+"offres",
+"offre",
+"offrons",
+"offrez",
+"offrent"
+],
+"imparfait": [
+"offrais",
+"offrais",
+"offrait",
+"offrions",
+"offriez",
+"offraient"
+]
+},
+"pat": {
+"present": "er_ir",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"offre",
+"offres",
+"offre",
+"offrons",
+"offrez",
+"offrent"
+],
+"imparfait": [
+"offrais",
+"offrais",
+"offrait",
+"offrions",
+"offriez",
+"offraient"
+]
+},
+"audio": {
+"present": [
+"offrir-present-0.mp3",
+"offrir-present-1.mp3",
+"offrir-present-2.mp3",
+"offrir-present-3.mp3",
+"offrir-present-4.mp3",
+"offrir-present-5.mp3"
+],
+"imparfait": [
+"offrir-imparfait-0.mp3",
+"offrir-imparfait-1.mp3",
+"offrir-imparfait-2.mp3",
+"offrir-imparfait-3.mp3",
+"offrir-imparfait-4.mp3",
+"offrir-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "parler",
+"gloss": "to speak",
+"forms": {
+"present": [
+"parle",
+"parles",
+"parle",
+"parlons",
+"parlez",
+"parlent"
+],
+"passe_compose": [
+"ai parlé",
+"as parlé",
+"a parlé",
+"avons parlé",
+"avez parlé",
+"ont parlé"
+],
+"imparfait": [
+"parlais",
+"parlais",
+"parlait",
+"parlions",
+"parliez",
+"parlaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"parle",
+"parles",
+"parle",
+"parlons",
+"parlez",
+"parlent"
+],
+"passe_compose": [
+"ai parlé",
+"as parlé",
+"a parlé",
+"avons parlé",
+"avez parlé",
+"ont parlé"
+],
+"imparfait": [
+"parlais",
+"parlais",
+"parlait",
+"parlions",
+"parliez",
+"parlaient"
+]
+},
+"audio": {
+"present": [
+"parler-present-0.mp3",
+"parler-present-1.mp3",
+"parler-present-2.mp3",
+"parler-present-3.mp3",
+"parler-present-4.mp3",
+"parler-present-5.mp3"
+],
+"passe_compose": [
+"parler-passe_compose-0.mp3",
+"parler-passe_compose-1.mp3",
+"parler-passe_compose-2.mp3",
+"parler-passe_compose-3.mp3",
+"parler-passe_compose-4.mp3",
+"parler-passe_compose-5.mp3"
+],
+"imparfait": [
+"parler-imparfait-0.mp3",
+"parler-imparfait-1.mp3",
+"parler-imparfait-2.mp3",
+"parler-imparfait-3.mp3",
+"parler-imparfait-4.mp3",
+"parler-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "partir",
+"gloss": "to leave",
+"forms": {
+"passe_compose": [
+"suis parti(e)",
+"es parti(e)",
+"est parti(e)",
+"sommes parti(e)s",
+"êtes parti(e)(s)",
+"sont parti(e)s"
+]
+},
+"pat": {
+"passe_compose": "etre"
+},
+"hi": {
+"passe_compose": [
+"suis parti[(e)]",
+"es parti[(e)]",
+"est parti[(e)]",
+"sommes parti[(e)s]",
+"êtes parti[(e)(s)]",
+"sont parti[(e)s]"
+]
+},
+"audio": {
+"passe_compose": [
+"partir-passe_compose-0.mp3",
+"partir-passe_compose-1.mp3",
+"partir-passe_compose-2.mp3",
+"partir-passe_compose-3.mp3",
+"partir-passe_compose-4.mp3",
+"partir-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "porter",
+"gloss": "to wear",
+"forms": {
+"present": [
+"porte",
+"portes",
+"porte",
+"portons",
+"portez",
+"portent"
+],
+"passe_compose": [
+"ai porté",
+"as porté",
+"a porté",
+"avons porté",
+"avez porté",
+"ont porté"
+],
+"imparfait": [
+"portais",
+"portais",
+"portait",
+"portions",
+"portiez",
+"portaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"porte",
+"portes",
+"porte",
+"portons",
+"portez",
+"portent"
+],
+"passe_compose": [
+"ai porté",
+"as porté",
+"a porté",
+"avons porté",
+"avez porté",
+"ont porté"
+],
+"imparfait": [
+"portais",
+"portais",
+"portait",
+"portions",
+"portiez",
+"portaient"
+]
+},
+"audio": {
+"present": [
+"porter-present-0.mp3",
+"porter-present-1.mp3",
+"porter-present-2.mp3",
+"porter-present-3.mp3",
+"porter-present-4.mp3",
+"porter-present-5.mp3"
+],
+"passe_compose": [
+"porter-passe_compose-0.mp3",
+"porter-passe_compose-1.mp3",
+"porter-passe_compose-2.mp3",
+"porter-passe_compose-3.mp3",
+"porter-passe_compose-4.mp3",
+"porter-passe_compose-5.mp3"
+],
+"imparfait": [
+"porter-imparfait-0.mp3",
+"porter-imparfait-1.mp3",
+"porter-imparfait-2.mp3",
+"porter-imparfait-3.mp3",
+"porter-imparfait-4.mp3",
+"porter-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "prendre",
+"gloss": "to take, have (food)",
+"forms": {
+"present": [
+"prends",
+"prends",
+"prend",
+"prenons",
+"prenez",
+"prennent"
+],
+"passe_compose": [
+"ai pris",
+"as pris",
+"a pris",
+"avons pris",
+"avez pris",
+"ont pris"
+],
+"imparfait": [
+"prenais",
+"prenais",
+"prenait",
+"prenions",
+"preniez",
+"prenaient"
+]
+},
+"pat": {
+"present": "irr",
+"passe_compose": "irr",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"prends",
+"prends",
+"prend",
+"prenons",
+"prenez",
+"prennent"
+],
+"passe_compose": [
+"ai pris",
+"as pris",
+"a pris",
+"avons pris",
+"avez pris",
+"ont pris"
+],
+"imparfait": [
+"prenais",
+"prenais",
+"prenait",
+"prenions",
+"preniez",
+"prenaient"
+]
+},
+"audio": {
+"present": [
+"prendre-present-0.mp3",
+"prendre-present-1.mp3",
+"prendre-present-2.mp3",
+"prendre-present-3.mp3",
+"prendre-present-4.mp3",
+"prendre-present-5.mp3"
+],
+"passe_compose": [
+"prendre-passe_compose-0.mp3",
+"prendre-passe_compose-1.mp3",
+"prendre-passe_compose-2.mp3",
+"prendre-passe_compose-3.mp3",
+"prendre-passe_compose-4.mp3",
+"prendre-passe_compose-5.mp3"
+],
+"imparfait": [
+"prendre-imparfait-0.mp3",
+"prendre-imparfait-1.mp3",
+"prendre-imparfait-2.mp3",
+"prendre-imparfait-3.mp3",
+"prendre-imparfait-4.mp3",
+"prendre-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "regarder",
+"gloss": "to watch, look at",
+"forms": {
+"present": [
+"regarde",
+"regardes",
+"regarde",
+"regardons",
+"regardez",
+"regardent"
+],
+"passe_compose": [
+"ai regardé",
+"as regardé",
+"a regardé",
+"avons regardé",
+"avez regardé",
+"ont regardé"
+],
+"imparfait": [
+"regardais",
+"regardais",
+"regardait",
+"regardions",
+"regardiez",
+"regardaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"regarde",
+"regardes",
+"regarde",
+"regardons",
+"regardez",
+"regardent"
+],
+"passe_compose": [
+"ai regardé",
+"as regardé",
+"a regardé",
+"avons regardé",
+"avez regardé",
+"ont regardé"
+],
+"imparfait": [
+"regardais",
+"regardais",
+"regardait",
+"regardions",
+"regardiez",
+"regardaient"
+]
+},
+"audio": {
+"present": [
+"regarder-present-0.mp3",
+"regarder-present-1.mp3",
+"regarder-present-2.mp3",
+"regarder-present-3.mp3",
+"regarder-present-4.mp3",
+"regarder-present-5.mp3"
+],
+"passe_compose": [
+"regarder-passe_compose-0.mp3",
+"regarder-passe_compose-1.mp3",
+"regarder-passe_compose-2.mp3",
+"regarder-passe_compose-3.mp3",
+"regarder-passe_compose-4.mp3",
+"regarder-passe_compose-5.mp3"
+],
+"imparfait": [
+"regarder-imparfait-0.mp3",
+"regarder-imparfait-1.mp3",
+"regarder-imparfait-2.mp3",
+"regarder-imparfait-3.mp3",
+"regarder-imparfait-4.mp3",
+"regarder-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "rencontrer",
+"gloss": "to meet",
+"forms": {
+"present": [
+"rencontre",
+"rencontres",
+"rencontre",
+"rencontrons",
+"rencontrez",
+"rencontrent"
+],
+"passe_compose": [
+"ai rencontré",
+"as rencontré",
+"a rencontré",
+"avons rencontré",
+"avez rencontré",
+"ont rencontré"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg"
+},
+"hi": {
+"present": [
+"rencontre",
+"rencontres",
+"rencontre",
+"rencontrons",
+"rencontrez",
+"rencontrent"
+],
+"passe_compose": [
+"ai rencontré",
+"as rencontré",
+"a rencontré",
+"avons rencontré",
+"avez rencontré",
+"ont rencontré"
+]
+},
+"audio": {
+"present": [
+"rencontrer-present-0.mp3",
+"rencontrer-present-1.mp3",
+"rencontrer-present-2.mp3",
+"rencontrer-present-3.mp3",
+"rencontrer-present-4.mp3",
+"rencontrer-present-5.mp3"
+],
+"passe_compose": [
+"rencontrer-passe_compose-0.mp3",
+"rencontrer-passe_compose-1.mp3",
+"rencontrer-passe_compose-2.mp3",
+"rencontrer-passe_compose-3.mp3",
+"rencontrer-passe_compose-4.mp3",
+"rencontrer-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "rentrer",
+"gloss": "to return home",
+"forms": {
+"present": [
+"rentre",
+"rentres",
+"rentre",
+"rentrons",
+"rentrez",
+"rentrent"
+],
+"passe_compose": [
+"suis rentré(e)",
+"es rentré(e)",
+"est rentré(e)",
+"sommes rentré(e)s",
+"êtes rentré(e)(s)",
+"sont rentré(e)s"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "etre"
+},
+"hi": {
+"present": [
+"rentre",
+"rentres",
+"rentre",
+"rentrons",
+"rentrez",
+"rentrent"
+],
+"passe_compose": [
+"suis rentré[(e)]",
+"es rentré[(e)]",
+"est rentré[(e)]",
+"sommes rentré[(e)s]",
+"êtes rentré[(e)(s)]",
+"sont rentré[(e)s]"
+]
+},
+"audio": {
+"present": [
+"rentrer-present-0.mp3",
+"rentrer-present-1.mp3",
+"rentrer-present-2.mp3",
+"rentrer-present-3.mp3",
+"rentrer-present-4.mp3",
+"rentrer-present-5.mp3"
+],
+"passe_compose": [
+"rentrer-passe_compose-0.mp3",
+"rentrer-passe_compose-1.mp3",
+"rentrer-passe_compose-2.mp3",
+"rentrer-passe_compose-3.mp3",
+"rentrer-passe_compose-4.mp3",
+"rentrer-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "représenter",
+"gloss": "to represent",
+"forms": {
+"present": [
+"représente",
+"représentes",
+"représente",
+"représentons",
+"représentez",
+"représentent"
+],
+"passe_compose": [
+"ai représenté",
+"as représenté",
+"a représenté",
+"avons représenté",
+"avez représenté",
+"ont représenté"
+],
+"imparfait": [
+"représentais",
+"représentais",
+"représentait",
+"représentions",
+"représentiez",
+"représentaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"représente",
+"représentes",
+"représente",
+"représentons",
+"représentez",
+"représentent"
+],
+"passe_compose": [
+"ai représenté",
+"as représenté",
+"a représenté",
+"avons représenté",
+"avez représenté",
+"ont représenté"
+],
+"imparfait": [
+"représentais",
+"représentais",
+"représentait",
+"représentions",
+"représentiez",
+"représentaient"
+]
+},
+"audio": {
+"present": [
+"representer-present-0.mp3",
+"representer-present-1.mp3",
+"representer-present-2.mp3",
+"representer-present-3.mp3",
+"representer-present-4.mp3",
+"representer-present-5.mp3"
+],
+"passe_compose": [
+"representer-passe_compose-0.mp3",
+"representer-passe_compose-1.mp3",
+"representer-passe_compose-2.mp3",
+"representer-passe_compose-3.mp3",
+"representer-passe_compose-4.mp3",
+"representer-passe_compose-5.mp3"
+],
+"imparfait": [
+"representer-imparfait-0.mp3",
+"representer-imparfait-1.mp3",
+"representer-imparfait-2.mp3",
+"representer-imparfait-3.mp3",
+"representer-imparfait-4.mp3",
+"representer-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "rester",
+"gloss": "to stay",
+"forms": {
+"present": [
+"reste",
+"restes",
+"reste",
+"restons",
+"restez",
+"restent"
+],
+"passe_compose": [
+"suis resté(e)",
+"es resté(e)",
+"est resté(e)",
+"sommes resté(e)s",
+"êtes resté(e)(s)",
+"sont resté(e)s"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "etre"
+},
+"hi": {
+"present": [
+"reste",
+"restes",
+"reste",
+"restons",
+"restez",
+"restent"
+],
+"passe_compose": [
+"suis resté[(e)]",
+"es resté[(e)]",
+"est resté[(e)]",
+"sommes resté[(e)s]",
+"êtes resté[(e)(s)]",
+"sont resté[(e)s]"
+]
+},
+"audio": {
+"present": [
+"rester-present-0.mp3",
+"rester-present-1.mp3",
+"rester-present-2.mp3",
+"rester-present-3.mp3",
+"rester-present-4.mp3",
+"rester-present-5.mp3"
+],
+"passe_compose": [
+"rester-passe_compose-0.mp3",
+"rester-passe_compose-1.mp3",
+"rester-passe_compose-2.mp3",
+"rester-passe_compose-3.mp3",
+"rester-passe_compose-4.mp3",
+"rester-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "s'habiller",
+"gloss": "to get dressed",
+"forms": {
+"present": [
+"m'habille",
+"t'habilles",
+"s'habille",
+"nous habillons",
+"vous habillez",
+"s'habillent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"m'habille",
+"t'habilles",
+"s'habille",
+"nous habillons",
+"vous habillez",
+"s'habillent"
+]
+},
+"audio": {
+"present": [
+"s-habiller-present-0.mp3",
+"s-habiller-present-1.mp3",
+"s-habiller-present-2.mp3",
+"s-habiller-present-3.mp3",
+"s-habiller-present-4.mp3",
+"s-habiller-present-5.mp3"
+]
+}
+},
+{
+"inf": "se coiffer",
+"gloss": "to do one’s hair",
+"forms": {
+"present": [
+"me coiffe",
+"te coiffes",
+"se coiffe",
+"nous coiffons",
+"vous coiffez",
+"se coiffent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me coiffe",
+"te coiffes",
+"se coiffe",
+"nous coiffons",
+"vous coiffez",
+"se coiffent"
+]
+},
+"audio": {
+"present": [
+"se-coiffer-present-0.mp3",
+"se-coiffer-present-1.mp3",
+"se-coiffer-present-2.mp3",
+"se-coiffer-present-3.mp3",
+"se-coiffer-present-4.mp3",
+"se-coiffer-present-5.mp3"
+]
+}
+},
+{
+"inf": "se coucher",
+"gloss": "to go to bed",
+"forms": {
+"present": [
+"me couche",
+"te couches",
+"se couche",
+"nous couchons",
+"vous couchez",
+"se couchent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me couche",
+"te couches",
+"se couche",
+"nous couchons",
+"vous couchez",
+"se couchent"
+]
+},
+"audio": {
+"present": [
+"se-coucher-present-0.mp3",
+"se-coucher-present-1.mp3",
+"se-coucher-present-2.mp3",
+"se-coucher-present-3.mp3",
+"se-coucher-present-4.mp3",
+"se-coucher-present-5.mp3"
+]
+}
+},
+{
+"inf": "se dépêcher",
+"gloss": "to hurry",
+"forms": {
+"present": [
+"me dépêche",
+"te dépêches",
+"se dépêche",
+"nous dépêchons",
+"vous dépêchez",
+"se dépêchent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me dépêche",
+"te dépêches",
+"se dépêche",
+"nous dépêchons",
+"vous dépêchez",
+"se dépêchent"
+]
+},
+"audio": {
+"present": [
+"se-depecher-present-0.mp3",
+"se-depecher-present-1.mp3",
+"se-depecher-present-2.mp3",
+"se-depecher-present-3.mp3",
+"se-depecher-present-4.mp3",
+"se-depecher-present-5.mp3"
+]
+}
+},
+{
+"inf": "se doucher",
+"gloss": "to shower",
+"forms": {
+"present": [
+"me douche",
+"te douches",
+"se douche",
+"nous douchons",
+"vous douchez",
+"se douchent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me douche",
+"te douches",
+"se douche",
+"nous douchons",
+"vous douchez",
+"se douchent"
+]
+},
+"audio": {
+"present": [
+"se-doucher-present-0.mp3",
+"se-doucher-present-1.mp3",
+"se-doucher-present-2.mp3",
+"se-doucher-present-3.mp3",
+"se-doucher-present-4.mp3",
+"se-doucher-present-5.mp3"
+]
+}
+},
+{
+"inf": "se laver",
+"gloss": "to wash up",
+"forms": {
+"present": [
+"me lave",
+"te laves",
+"se lave",
+"nous lavons",
+"vous lavez",
+"se lavent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me lave",
+"te laves",
+"se lave",
+"nous lavons",
+"vous lavez",
+"se lavent"
+]
+},
+"audio": {
+"present": [
+"se-laver-present-0.mp3",
+"se-laver-present-1.mp3",
+"se-laver-present-2.mp3",
+"se-laver-present-3.mp3",
+"se-laver-present-4.mp3",
+"se-laver-present-5.mp3"
+]
+}
+},
+{
+"inf": "se maquiller",
+"gloss": "to put on makeup",
+"forms": {
+"present": [
+"me maquille",
+"te maquilles",
+"se maquille",
+"nous maquillons",
+"vous maquillez",
+"se maquillent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me maquille",
+"te maquilles",
+"se maquille",
+"nous maquillons",
+"vous maquillez",
+"se maquillent"
+]
+},
+"audio": {
+"present": [
+"se-maquiller-present-0.mp3",
+"se-maquiller-present-1.mp3",
+"se-maquiller-present-2.mp3",
+"se-maquiller-present-3.mp3",
+"se-maquiller-present-4.mp3",
+"se-maquiller-present-5.mp3"
+]
+}
+},
+{
+"inf": "se raser",
+"gloss": "to shave",
+"forms": {
+"present": [
+"me rase",
+"te rases",
+"se rase",
+"nous rasons",
+"vous rasez",
+"se rasent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me rase",
+"te rases",
+"se rase",
+"nous rasons",
+"vous rasez",
+"se rasent"
+]
+},
+"audio": {
+"present": [
+"se-raser-present-0.mp3",
+"se-raser-present-1.mp3",
+"se-raser-present-2.mp3",
+"se-raser-present-3.mp3",
+"se-raser-present-4.mp3",
+"se-raser-present-5.mp3"
+]
+}
+},
+{
+"inf": "se reposer",
+"gloss": "to rest",
+"forms": {
+"present": [
+"me repose",
+"te reposes",
+"se repose",
+"nous reposons",
+"vous reposez",
+"se reposent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me repose",
+"te reposes",
+"se repose",
+"nous reposons",
+"vous reposez",
+"se reposent"
+]
+},
+"audio": {
+"present": [
+"se-reposer-present-0.mp3",
+"se-reposer-present-1.mp3",
+"se-reposer-present-2.mp3",
+"se-reposer-present-3.mp3",
+"se-reposer-present-4.mp3",
+"se-reposer-present-5.mp3"
+]
+}
+},
+{
+"inf": "se retrouver",
+"gloss": "to meet up",
+"forms": {
+"present": [
+"me retrouve",
+"te retrouves",
+"se retrouve",
+"nous retrouvons",
+"vous retrouvez",
+"se retrouvent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me retrouve",
+"te retrouves",
+"se retrouve",
+"nous retrouvons",
+"vous retrouvez",
+"se retrouvent"
+]
+},
+"audio": {
+"present": [
+"se-retrouver-present-0.mp3",
+"se-retrouver-present-1.mp3",
+"se-retrouver-present-2.mp3",
+"se-retrouver-present-3.mp3",
+"se-retrouver-present-4.mp3",
+"se-retrouver-present-5.mp3"
+]
+}
+},
+{
+"inf": "se réveiller",
+"gloss": "to wake up",
+"forms": {
+"present": [
+"me réveille",
+"te réveilles",
+"se réveille",
+"nous réveillons",
+"vous réveillez",
+"se réveillent"
+]
+},
+"pat": {
+"present": "refl"
+},
+"hi": {
+"present": [
+"me réveille",
+"te réveilles",
+"se réveille",
+"nous réveillons",
+"vous réveillez",
+"se réveillent"
+]
+},
+"audio": {
+"present": [
+"se-reveiller-present-0.mp3",
+"se-reveiller-present-1.mp3",
+"se-reveiller-present-2.mp3",
+"se-reveiller-present-3.mp3",
+"se-reveiller-present-4.mp3",
+"se-reveiller-present-5.mp3"
+]
+}
+},
+{
+"inf": "sortir",
+"gloss": "to go out",
+"forms": {
+"passe_compose": [
+"suis sorti(e)",
+"es sorti(e)",
+"est sorti(e)",
+"sommes sorti(e)s",
+"êtes sorti(e)(s)",
+"sont sorti(e)s"
+]
+},
+"pat": {
+"passe_compose": "etre"
+},
+"hi": {
+"passe_compose": [
+"suis sorti[(e)]",
+"es sorti[(e)]",
+"est sorti[(e)]",
+"sommes sorti[(e)s]",
+"êtes sorti[(e)(s)]",
+"sont sorti[(e)s]"
+]
+},
+"audio": {
+"passe_compose": [
+"sortir-passe_compose-0.mp3",
+"sortir-passe_compose-1.mp3",
+"sortir-passe_compose-2.mp3",
+"sortir-passe_compose-3.mp3",
+"sortir-passe_compose-4.mp3",
+"sortir-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "tomber",
+"gloss": "to fall",
+"forms": {
+"present": [
+"tombe",
+"tombes",
+"tombe",
+"tombons",
+"tombez",
+"tombent"
+],
+"passe_compose": [
+"suis tombé(e)",
+"es tombé(e)",
+"est tombé(e)",
+"sommes tombé(e)s",
+"êtes tombé(e)(s)",
+"sont tombé(e)s"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "etre"
+},
+"hi": {
+"present": [
+"tombe",
+"tombes",
+"tombe",
+"tombons",
+"tombez",
+"tombent"
+],
+"passe_compose": [
+"suis tombé[(e)]",
+"es tombé[(e)]",
+"est tombé[(e)]",
+"sommes tombé[(e)s]",
+"êtes tombé[(e)(s)]",
+"sont tombé[(e)s]"
+]
+},
+"audio": {
+"present": [
+"tomber-present-0.mp3",
+"tomber-present-1.mp3",
+"tomber-present-2.mp3",
+"tomber-present-3.mp3",
+"tomber-present-4.mp3",
+"tomber-present-5.mp3"
+],
+"passe_compose": [
+"tomber-passe_compose-0.mp3",
+"tomber-passe_compose-1.mp3",
+"tomber-passe_compose-2.mp3",
+"tomber-passe_compose-3.mp3",
+"tomber-passe_compose-4.mp3",
+"tomber-passe_compose-5.mp3"
+]
+}
+},
+{
+"inf": "travailler",
+"gloss": "to work",
+"forms": {
+"present": [
+"travaille",
+"travailles",
+"travaille",
+"travaillons",
+"travaillez",
+"travaillent"
+],
+"imparfait": [
+"travaillais",
+"travaillais",
+"travaillait",
+"travaillions",
+"travailliez",
+"travaillaient"
+]
+},
+"pat": {
+"present": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"travaille",
+"travailles",
+"travaille",
+"travaillons",
+"travaillez",
+"travaillent"
+],
+"imparfait": [
+"travaillais",
+"travaillais",
+"travaillait",
+"travaillions",
+"travailliez",
+"travaillaient"
+]
+},
+"audio": {
+"present": [
+"travailler-present-0.mp3",
+"travailler-present-1.mp3",
+"travailler-present-2.mp3",
+"travailler-present-3.mp3",
+"travailler-present-4.mp3",
+"travailler-present-5.mp3"
+],
+"imparfait": [
+"travailler-imparfait-0.mp3",
+"travailler-imparfait-1.mp3",
+"travailler-imparfait-2.mp3",
+"travailler-imparfait-3.mp3",
+"travailler-imparfait-4.mp3",
+"travailler-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "venir",
+"gloss": "to come",
+"forms": {
+"present": [
+"viens",
+"viens",
+"vient",
+"venons",
+"venez",
+"viennent"
+]
+},
+"pat": {
+"present": "irr"
+},
+"hi": {
+"present": [
+"viens",
+"viens",
+"vient",
+"venons",
+"venez",
+"viennent"
+]
+},
+"audio": {
+"present": [
+"venir-present-0.mp3",
+"venir-present-1.mp3",
+"venir-present-2.mp3",
+"venir-present-3.mp3",
+"venir-present-4.mp3",
+"venir-present-5.mp3"
+]
+}
+},
+{
+"inf": "visiter",
+"gloss": "to visit",
+"forms": {
+"present": [
+"visite",
+"visites",
+"visite",
+"visitons",
+"visitez",
+"visitent"
+],
+"passe_compose": [
+"ai visité",
+"as visité",
+"a visité",
+"avons visité",
+"avez visité",
+"ont visité"
+],
+"imparfait": [
+"visitais",
+"visitais",
+"visitait",
+"visitions",
+"visitiez",
+"visitaient"
+]
+},
+"pat": {
+"present": "reg",
+"passe_compose": "reg",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"visite",
+"visites",
+"visite",
+"visitons",
+"visitez",
+"visitent"
+],
+"passe_compose": [
+"ai visité",
+"as visité",
+"a visité",
+"avons visité",
+"avez visité",
+"ont visité"
+],
+"imparfait": [
+"visitais",
+"visitais",
+"visitait",
+"visitions",
+"visitiez",
+"visitaient"
+]
+},
+"audio": {
+"present": [
+"visiter-present-0.mp3",
+"visiter-present-1.mp3",
+"visiter-present-2.mp3",
+"visiter-present-3.mp3",
+"visiter-present-4.mp3",
+"visiter-present-5.mp3"
+],
+"passe_compose": [
+"visiter-passe_compose-0.mp3",
+"visiter-passe_compose-1.mp3",
+"visiter-passe_compose-2.mp3",
+"visiter-passe_compose-3.mp3",
+"visiter-passe_compose-4.mp3",
+"visiter-passe_compose-5.mp3"
+],
+"imparfait": [
+"visiter-imparfait-0.mp3",
+"visiter-imparfait-1.mp3",
+"visiter-imparfait-2.mp3",
+"visiter-imparfait-3.mp3",
+"visiter-imparfait-4.mp3",
+"visiter-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "voir",
+"gloss": "to see",
+"forms": {
+"present": [
+"vois",
+"vois",
+"voit",
+"voyons",
+"voyez",
+"voient"
+],
+"passe_compose": [
+"ai vu",
+"as vu",
+"a vu",
+"avons vu",
+"avez vu",
+"ont vu"
+],
+"imparfait": [
+"voyais",
+"voyais",
+"voyait",
+"voyions",
+"voyiez",
+"voyaient"
+]
+},
+"pat": {
+"present": "irr",
+"passe_compose": "irr",
+"imparfait": "reg"
+},
+"hi": {
+"present": [
+"vois",
+"vois",
+"voit",
+"voyons",
+"voyez",
+"voient"
+],
+"passe_compose": [
+"ai vu",
+"as vu",
+"a vu",
+"avons vu",
+"avez vu",
+"ont vu"
+],
+"imparfait": [
+"voyais",
+"voyais",
+"voyait",
+"voyions",
+"voyiez",
+"voyaient"
+]
+},
+"audio": {
+"present": [
+"voir-present-0.mp3",
+"voir-present-1.mp3",
+"voir-present-2.mp3",
+"voir-present-3.mp3",
+"voir-present-4.mp3",
+"voir-present-5.mp3"
+],
+"passe_compose": [
+"voir-passe_compose-0.mp3",
+"voir-passe_compose-1.mp3",
+"voir-passe_compose-2.mp3",
+"voir-passe_compose-3.mp3",
+"voir-passe_compose-4.mp3",
+"voir-passe_compose-5.mp3"
+],
+"imparfait": [
+"voir-imparfait-0.mp3",
+"voir-imparfait-1.mp3",
+"voir-imparfait-2.mp3",
+"",
+"voir-imparfait-4.mp3",
+"voir-imparfait-5.mp3"
+]
+}
+},
+{
+"inf": "voyager",
+"gloss": "to travel",
+"forms": {
+"passe_compose": [
+"ai voyagé",
+"as voyagé",
+"a voyagé",
+"avons voyagé",
+"avez voyagé",
+"ont voyagé"
+]
+},
+"pat": {
+"passe_compose": "reg"
+},
+"hi": {
+"passe_compose": [
+"ai voyagé",
+"as voyagé",
+"a voyagé",
+"avons voyagé",
+"avez voyagé",
+"ont voyagé"
+]
+},
+"audio": {
+"passe_compose": [
+"voyager-passe_compose-0.mp3",
+"voyager-passe_compose-1.mp3",
+"voyager-passe_compose-2.mp3",
+"voyager-passe_compose-3.mp3",
+"voyager-passe_compose-4.mp3",
+"voyager-passe_compose-5.mp3"
+]
+}
+}
+],
+"patterns": [
+{
+"id": "present:reg",
+"tense": "present",
+"label": "Regular -er",
+"rule": "Drop <b>-er</b> and add the endings: <b>e, es, e, ons, ez, ent</b>. Nothing else changes.",
+"verbs": [
+"admirer",
+"aimer",
+"arriver",
+"chanter",
+"commander",
+"danser",
+"dessiner",
+"écouter",
+"entrer",
+"étudier",
+"gagner",
+"goûter",
+"inviter",
+"jouer",
+"monter",
+"parler",
+"porter",
+"regarder",
+"rencontrer",
+"rentrer",
+"représenter",
+"rester",
+"tomber",
+"travailler",
+"visiter"
+]
+},
+{
+"id": "present:er_ir",
+"tense": "present",
+"label": "-ir verbs with -er endings",
+"rule": "Verbs like <i>offrir</i> and <i>découvrir</i> end in -ir but take the -er endings: e, es, e, ons, ez, ent.",
+"verbs": [
+"offrir"
+]
+},
+{
+"id": "present:refl",
+"tense": "present",
+"label": "Reflexive verbs",
+"rule": "The little pronoun matches the subject: <b>me</b>, <b>te</b>, <b>se</b>, <b>nous</b>, <b>vous</b>, <b>se</b> (<b>m'</b>, <b>t'</b>, <b>s'</b> before a vowel). Then the verb's own present forms.",
+"verbs": [
+"s'habiller",
+"se coiffer",
+"se coucher",
+"se dépêcher",
+"se doucher",
+"se laver",
+"se maquiller",
+"se raser",
+"se reposer",
+"se retrouver",
+"se réveiller"
+]
+},
+{
+"id": "present:irr",
+"tense": "present",
+"label": "One of a kind",
+"rule": "These verbs follow no pattern: learn each one by heart.",
+"verbs": [
+"aller",
+"avoir",
+"être",
+"faire",
+"prendre",
+"venir",
+"voir"
+]
+},
+{
+"id": "passe_compose:reg",
+"tense": "passe_compose",
+"label": "Regular: avoir + -é or -i",
+"rule": "The present of <b>avoir</b> (ai, as, a, avons, avez, ont) + the past participle: <b>-er</b> verbs end in <b>-é</b> (<i>parlé</i>), <b>-ir</b> verbs in <b>-i</b> (<i>fini</i>).",
+"verbs": [
+"acheter",
+"admirer",
+"célébrer",
+"chanter",
+"commencer",
+"danser",
+"dessiner",
+"écouter",
+"essayer",
+"finir",
+"gagner",
+"inviter",
+"jouer",
+"manger",
+"nager",
+"parler",
+"porter",
+"regarder",
+"rencontrer",
+"représenter",
+"visiter",
+"voyager"
+]
+},
+{
+"id": "passe_compose:irr",
+"tense": "passe_compose",
+"label": "Avoir + a special participle",
+"rule": "The helper is still <b>avoir</b> (ai, as, a, avons, avez, ont), but the past participle is its own word: learn it with the verb.",
+"verbs": [
+"découvrir",
+"être",
+"faire",
+"prendre",
+"voir"
+]
+},
+{
+"id": "passe_compose:etre",
+"tense": "passe_compose",
+"label": "With être",
+"rule": "Verbs of coming and going take <b>être</b> (suis, es, est, sommes, êtes, sont), and the participle <b>agrees</b> with the subject: add <b>-e</b> for feminine, <b>-s</b> for plural (<i>elle est allée</i>).",
+"verbs": [
+"aller",
+"arriver",
+"descendre",
+"entrer",
+"monter",
+"partir",
+"rentrer",
+"rester",
+"sortir",
+"tomber"
+]
+},
+{
+"id": "imparfait:reg",
+"tense": "imparfait",
+"label": "Regular",
+"rule": "Take the <b>nous</b> form of the present, drop <b>-ons</b>, add <b>-ais, -ais, -ait, -ions, -iez, -aient</b>.",
+"verbs": [
+"acheter",
+"admirer",
+"aller",
+"avoir",
+"célébrer",
+"chanter",
+"danser",
+"découvrir",
+"dessiner",
+"essayer",
+"faire",
+"inviter",
+"jouer",
+"offrir",
+"parler",
+"porter",
+"prendre",
+"regarder",
+"représenter",
+"travailler",
+"visiter",
+"voir"
+]
+},
+{
+"id": "imparfait:irr",
+"tense": "imparfait",
+"label": "One of a kind",
+"rule": "<b>Être</b> is the only exception: its stem is <b>ét-</b> (<i>j'étais</i>).",
+"verbs": [
+"être"
+]
+}
+],
+"meta": {
+"present:reg": {
+"label": "Regular -er",
+"rule": "Drop <b>-er</b> and add the endings: <b>e, es, e, ons, ez, ent</b>. Nothing else changes."
+},
+"present:spell_nous": {
+"label": "Spelling change in nous",
+"rule": "The endings are regular, but <b>nous</b> keeps the soft sound: <b>-ger</b> verbs add an <b>e</b> (<i>mangeons</i>) and <b>-cer</b> verbs take a <b>ç</b> (<i>commençons</i>)."
+},
+"present:spell_e": {
+"label": "Accent change: e becomes è",
+"rule": "Regular endings, but the <b>e</b> before the last consonant becomes <b>è</b> in je, tu, il and ils (<i>j'achète</i>). Nous and vous keep the stem of the infinitive."
+},
+"present:spell_y": {
+"label": "Spelling change: y becomes i",
+"rule": "Regular endings, but the <b>y</b> becomes <b>i</b> in je, tu, il and ils (<i>j'essaie</i>). Nous and vous keep the <b>y</b>."
+},
+"present:short_ir": {
+"label": "Short -ir verbs",
+"rule": "Like <i>partir</i> and <i>sortir</i>: the singular drops the consonant before the ending (<i>je pars</i>, <i>tu sors</i>); the plural keeps it (<i>nous partons</i>)."
+},
+"present:er_ir": {
+"label": "-ir verbs with -er endings",
+"rule": "Verbs like <i>offrir</i> and <i>découvrir</i> end in -ir but take the -er endings: e, es, e, ons, ez, ent."
+},
+"present:refl": {
+"label": "Reflexive verbs",
+"rule": "The little pronoun matches the subject: <b>me</b>, <b>te</b>, <b>se</b>, <b>nous</b>, <b>vous</b>, <b>se</b> (<b>m'</b>, <b>t'</b>, <b>s'</b> before a vowel). Then the verb's own present forms."
+},
+"present:irr": {
+"label": "One of a kind",
+"rule": "These verbs follow no pattern: learn each one by heart."
+},
+"passe_compose:reg": {
+"label": "Regular: avoir + -é or -i",
+"rule": "The present of <b>avoir</b> (ai, as, a, avons, avez, ont) + the past participle: <b>-er</b> verbs end in <b>-é</b> (<i>parlé</i>), <b>-ir</b> verbs in <b>-i</b> (<i>fini</i>)."
+},
+"passe_compose:irr": {
+"label": "Avoir + a special participle",
+"rule": "The helper is still <b>avoir</b> (ai, as, a, avons, avez, ont), but the past participle is its own word: learn it with the verb."
+},
+"passe_compose:etre": {
+"label": "With être",
+"rule": "Verbs of coming and going take <b>être</b> (suis, es, est, sommes, êtes, sont), and the participle <b>agrees</b> with the subject: add <b>-e</b> for feminine, <b>-s</b> for plural (<i>elle est allée</i>)."
+},
+"imparfait:reg": {
+"label": "Regular",
+"rule": "Take the <b>nous</b> form of the present, drop <b>-ons</b>, add <b>-ais, -ais, -ait, -ions, -iez, -aient</b>."
+},
+"imparfait:irr": {
+"label": "One of a kind",
+"rule": "<b>Être</b> is the only exception: its stem is <b>ét-</b> (<i>j'étais</i>)."
+}
+}
+}

@@ -203,6 +203,7 @@ function theme(d){
 
 function build(d){
   theme(d);
+  if (d.how && !d.theme) $("how").innerHTML = d.how;   // a list's own instructions, with or without a theme
   flair(d.lang);
   $("course").textContent = d.course || "Practice Tools";
   $("title").textContent = d.title || "Practice Tools";
@@ -210,7 +211,7 @@ function build(d){
   var tools = [];
   if (d.words && d.words.length) tools.push({ label:"Spelling", sub:d.words.length + " words", fr:tool("Spelling", "spelling.html") });
   if (d.verbs && d.verbs.length) tools.push(d.studio
-    ? { label:"Taller de verbos", sub:d.verbs.length + " verbs · " + (d.tenses || []).length + " tenses", fr:tool("Taller de verbos", "verb-studio.html") }   // Spanish 2 S2 verb workshop
+    ? { label:d.studioLabel || "Taller de verbos", sub:d.verbs.length + " verbs · " + (d.tenses || []).length + " tenses", fr:tool(d.studioLabel || "Taller de verbos", "verb-studio.html") }   // verb workshop (Spanish 2 S2; others name it with studioLabel)
     : { label:"Conjugation", sub:d.verbs.length + " verbs" + (d.tenses ? " · " + d.tenses.length + " tenses" : ""), fr:tool("Conjugation", "conjugation-drill.html", "&pick=1") });
   tools.forEach(function(t, i){
     var b = document.createElement("button");

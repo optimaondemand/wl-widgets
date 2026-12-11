@@ -109,6 +109,21 @@
   .hearall{border:1.5px solid var(--brown);background:#fff;color:var(--brown);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}
   .cell .say{margin-left:4px}
   @media (prefers-reduced-motion:reduce){.btn.go,.stamp{animation:none}}
+  /* ¿Pretérito o imperfecto? (David 2026-12-11) */
+  .pi-sent{font:600 26px Garamond,Georgia,serif;color:var(--ink);line-height:1.45;margin:8px 0 4px}
+  .pi-sent .blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--c);color:var(--c);padding:0 6px}
+  .pi-sent .inf{font:italic 18px Lato,Arial;color:var(--muted)}
+  .pi-sent mark.clue{background:#ffe08a;color:#7a2e1c;border-radius:4px;padding:0 3px}
+  .pi-ask{font:700 14px Lato,Arial;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+  .pi-choice{display:flex;gap:12px;justify-content:center;margin:10px 0 2px;flex-wrap:wrap}
+  .pi-choice button{font:700 18px Lato,Arial;padding:10px 22px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;min-width:170px}
+  .pi-choice button[data-pt="preterite"]{color:#a5482b;border-color:#a5482b}.pi-choice button[data-pt="imperfect"]{color:#9a6a12;border-color:#9a6a12}
+  .pi-choice button.on{color:#fff}.pi-choice button[data-pt="preterite"].on{background:#a5482b}.pi-choice button[data-pt="imperfect"].on{background:#9a6a12}
+  .pi-choice button:disabled{opacity:.45;cursor:default}
+  .pi-step2{margin-top:10px}.pi-person{font:600 16px Lato,Arial;color:var(--muted)}
+  .pi-forms{margin:10px auto 0;border-collapse:collapse;font-size:17px}.pi-forms td{padding:3px 12px;border-bottom:1px solid var(--line);text-align:left}
+  .pi-forms tr.me td{background:#fff3c4;font-weight:700}
+  .pi-open{font:600 14px Lato,Arial;background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;margin-top:8px}
 </style>
 </head>
 <body>
@@ -120,18 +135,34 @@ var q = new URLSearchParams(location.search), SRC = q.get("data");
 if (q.get("embed") === "1") document.documentElement.classList.add("embed");
 var D, BASE, AB, S = { tense:null, mode:"tables", verb:0, vos:false, scope:"module", find:"", reg:{} };
 var SC = {};            // scope -> { verbs, patterns }   (module = the module list itself)
-var LIBD = null, LIBP = null;
+var LIBD = null, LIBP = null, LIBKEEP = {};
 var COL = { present:"#2f6f73", preterite:"#a5482b", imperfect:"#9a6a12", future:"#3d5a9a", conditional:"#7a4f8a" };
 var TN = { present:"Present", preterite:"Preterite", imperfect:"Imperfect", future:"Future", conditional:"Conditional" };
 var PER = [["yo","I"],["tú","you"],["él / ella / usted","he, she, you (formal)"],["nosotros / nosotras","we"],["vosotros / vosotras","you all (Spain)"],["ellos / ellas / ustedes","they, you all"]];
 var BOOT = { e_ie:1, o_ue:1, u_ue:1, e_i:1, uy:1 };
 var KEYS = ["á","é","í","ó","ú","ñ","ü"];
+// Per-language settings, picked from the list's "lang" at load. Spanish = exactly what the Sp2 S2 workshop always did.
+var LANGS = {
+  es: { per:PER, keys:KEYS, praise:"¡Perfecto!", title:"Taller de verbos", allPersons:false,
+        accent:"Almost! The letters are right: check the accent. In Spanish it is part of the spelling.",
+        find:"Find a verb (Spanish or English)", sem:"Every verb from Módulo 1 to this one. " },
+  fr: { per:[["je / j'","I"],["tu","you"],["il / elle / on","he, she, one"],["nous","we"],["vous","you (formal or plural)"],["ils / elles","they"]],
+        keys:["à","â","ç","é","è","ê","ë","î","ï","ô","œ","ù","û"], praise:"Parfait&nbsp;!", title:"L'atelier des verbes", allPersons:true,
+        // French practice is strict (David 2026-09-28): parle and parlé are two different words
+        accent:"Almost! The letters are right: check the accents. In French an accent is part of the spelling, like a letter.",
+        find:"Find a verb (French or English)", sem:"Every verb from Module 1 to this one. ",
+        // the student may type the subject pronoun too ("j'ai joué"); "je ai" is a real mistake and is named
+        pron:/^(je |j'|tu |il |elle |on |nous |vous |ils |elles )/ }
+};
+var LG = LANGS.es;
+TN.passe_compose = "Passé composé"; TN.imparfait = "Imparfait";
+COL.passe_compose = "#a5482b"; COL.imparfait = "#9a6a12";
 var $ = function (s, r) { return (r || document).querySelector(s); };
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function norm(s){ return String(s || "").trim().toLowerCase().replace(/\s+/g," "); }
 function bare(s){ return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ñ/g,"n"); }
 function hl(s){ return esc(s).replace(/\[([^\]]*)\]/g, "<mark>$1</mark>"); }
-function live(){ return S.vos ? [0,1,2,3,4,5] : [0,1,2,3,5]; }
+function live(){ return (LG.allPersons || S.vos) ? [0,1,2,3,4,5] : [0,1,2,3,5]; }
 function rnd(a){ return a[Math.floor(Math.random() * a.length)]; }
 function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 // stars (this computer only)
@@ -153,7 +184,34 @@ document.addEventListener("click", function(e){ var b = e.target.closest("[data-
   inp.value = inp.value.slice(0, a) + b.dataset.k + inp.value.slice(z); inp.focus(); inp.setSelectionRange(a + 1, a + 1); });
 
 /* marking: strict accents; reflexive pronoun may be left out; name the mistake when we can */
+// French: a form may carry optional letters, "suis allé(e)" = allé or allée (the agreement depends on who speaks)
+function alts(form){
+  var acc = [""];
+  String(form).split(/(\([^)]*\))/).forEach(function(p){
+    if (/^\(.*\)$/.test(p)) { var o = p.slice(1, -1), more = []; acc.forEach(function(a){ more.push(a, a + o); }); acc = more; }
+    else acc = acc.map(function(a){ return a + p; });
+  });
+  return [form].concat(acc).map(norm);
+}
+function judgeFr(v, t, i, got){
+  var want = v.forms[t][i], g = norm(got).replace(/[’`´]/g, "'");
+  if (!g) return { k:"empty" };
+  var W = alts(want);
+  if (W.indexOf(g) > -1) return { k:"ok" };          // as typed first: "nous levons" IS nous nous levons
+  if (/^je [aeiouyhàâéèêîïôû]/.test(g)) return { k:"elision" };
+  g = g.replace(LG.pron, "");
+  if (W.indexOf(g) > -1) return { k:"ok" };
+  if (W.some(function(a){ return bare(a) === bare(g); })) return { k:"accent" };
+  var hit = null;
+  D.tenses.forEach(function(tt){ (v.forms[tt] || []).forEach(function(f, k){ if (!hit && alts(f).indexOf(g) > -1) hit = { t:tt, i:k }; }); });
+  if (hit && hit.t === t) return { k:"person", at:hit };
+  if (hit && hit.i === i) return { k:"tense", at:hit };
+  if (hit) return { k:"other", at:hit };
+  if (bare(g) === bare(v.inf)) return { k:"inf" };
+  return { k:"no" };
+}
 function judge(v, t, i, got){
+  if (LG.pron) return judgeFr(v, t, i, got);
   var want = v.forms[t][i], g = norm(got);
   if (!g) return { k:"empty" };
   var REF = /^(me|te|se|nos|os) /, short = want.replace(REF, "");
@@ -169,19 +227,26 @@ function judge(v, t, i, got){
 }
 function say(j, v, t, i){
   switch (j.k) {
-    case "ok": return ["ok", "¡Perfecto!"];
-    case "accent": return ["warn", "Almost! The letters are right: check the accent. In Spanish it is part of the spelling."];
+    case "ok": return ["ok", LG.praise];
+    case "accent": return ["warn", LG.accent];
+    case "elision": return ["no", "Before a vowel, <i>je</i> becomes <i>j'</i>. Write <b>j'" + esc(v.forms[t][i]) + "</b>, or just the verb, <b>" + esc(v.forms[t][i]) + "</b>."];
     case "person": return ["no", "Right verb, right tense, wrong person: that is the <b>" + esc(PER[j.at.i][0]) + "</b> form."];
     case "tense": return ["no", "Right person, wrong tense: that is the <b>" + TN[j.at.t].toLowerCase() + "</b>. This one is the <b>" + TN[t].toLowerCase() + "</b>."];
     case "other": return ["no", "That is a real form of " + esc(v.inf) + " (" + esc(PER[j.at.i][0]) + ", " + TN[j.at.t].toLowerCase() + "), but not this one."];
     case "inf": return ["no", "That is the infinitive. It needs the ending for <b>" + esc(PER[i][0]) + "</b>."];
     case "empty": return ["warn", "Type the form first."];
     default: var pp = patOf(v, t), code = (v.pat || {})[t];
-      return ["no", pp && code !== "reg" ? "Not yet: <b>" + esc(v.inf) + "</b> follows the pattern <b>" + esc(pp.label.toLowerCase()) + "</b> in the " + TN[t].toLowerCase() + ". Look at Lucas's rule." : "Not yet. Look at the rule and try again."];
+      return ["no", pp && code !== "reg" ? "Not yet: <b>" + esc(v.inf) + "</b> follows the pattern <b>" + esc(pp.label.toLowerCase()) + "</b> in the " + TN[t].toLowerCase() + ". " + (guide().name ? "Look at " + esc(guide().name) + "'s rule." : "Look at the rule.") : "Not yet. Look at the rule and try again."];
   }
 }
 function patOf(v, t){ var id = t + ":" + (v.pat && v.pat[t]); for (var k = 0; k < D.patterns.length; k++) if (D.patterns[k].id === id) return D.patterns[k]; return null; }
-function lucas(){ return new URL("../img/guides/lucas-cuenta.png", BASE).href; }
+function guide(){   // the rule-box character: D.guide {name, img (relative to the list)}; Spanish 2 S2 (cuaderno) = Lucas; otherwise none
+  if (D.guide) return { name:D.guide.name || "", img:D.guide.img ? new URL(D.guide.img, BASE).href : "" };
+  if (D.theme === "cuaderno") return { name:"Lucas", img:new URL("../img/guides/lucas-cuenta.png", BASE).href };
+  return { name:"", img:"" };
+}
+function ruleImg(){ var g = guide(); return g.img ? '<img src="' + g.img + '" alt="' + esc(g.name) + '">' : ""; }
+function ruleWho(){ var g = guide(); return g.name ? esc(g.name) + " · " : "Rule · "; }
 
 
 /* ---------- which verbs (scope) ---------- */
@@ -192,6 +257,9 @@ function loadLib(){
   var u = libURL();
   LIBP = fetch(u).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(L){
     var lb = new URL(L.audioBase || "", u).href;
+    if (D.libraryVerbs) { var keep = {}; D.libraryVerbs.forEach(function(x){ if (typeof x === "string") keep[x] = 1; else keep[x.inf] = x.tenses || 1; });
+      L.verbs = L.verbs.filter(function(v){ return keep[v.inf]; }); LIBKEEP = keep; }
+    if (D.libraryTenses) Object.keys(D.libraryTenses).forEach(function(inf){ LIBKEEP[inf] = D.libraryTenses[inf]; });
     L.verbs.forEach(function(v){ absAudio(v, lb); });
     LIBD = L; return L;
   });
@@ -207,10 +275,12 @@ function groupPatterns(verbs){
     return ta - tb || order.indexOf(a) - order.indexOf(b); }).map(function(id){
     return { id:id, tense:id.split(":")[0], label:meta[id].label, rule:meta[id].rule, verbs:by[id] }; });
 }
-function lib2verb(L, extraAudio){
+function lib2verb(L, extraAudio, only){
   // a library entry, cut to the tenses this module knows; this module's own regional clips first, the library voice otherwise
   var v = { inf:L.inf, gloss:L.gloss, forms:{}, pat:{}, hi:{}, audio:{} };
   D.tenses.forEach(function(t){
+    if (only && only !== 1 && only.indexOf(t) < 0) return;   // a tense this course has not shown for this verb
+    if (!L.forms[t]) return;
     v.forms[t] = L.forms[t]; v.pat[t] = L.pat[t]; v.hi[t] = L.hi[t];
     var own = extraAudio && extraAudio[t], lib = L.audio && L.audio[t];
     v.audio[t] = [0,1,2,3,4,5].map(function(i){ return (own && own[i]) || (lib && lib[i]) || ""; });
@@ -226,8 +296,9 @@ function setScope(sc){
       var list;
       if (sc === "semester") list = D.semester.map(function(s){ var mv = SC.module.verbs.find(function(x){ return x.inf === s.inf; });
         if (mv) return mv; var a = {}; Object.keys(s.audio || {}).forEach(function(t){ a[t] = s.audio[t].map(function(x){ return x ? new URL(x, AB).href : ""; }); });
-        return idx[s.inf] ? lib2verb(idx[s.inf], a) : null; }).filter(Boolean);
-      else list = L.verbs.map(function(lv){ var mv = SC.module.verbs.find(function(x){ return x.inf === lv.inf; }); return mv || lib2verb(lv); });
+        return idx[s.inf] ? lib2verb(idx[s.inf], a, s.tenses) : null; }).filter(Boolean);
+      else list = L.verbs.map(function(lv){ var mv = SC.module.verbs.find(function(x){ return x.inf === lv.inf; }); return mv || lib2verb(lv, null, LIBKEEP[lv.inf]); });
+      list = list.filter(function(v){ return D.tenses.some(function(t){ return v.forms[t]; }); });
       SC[sc] = { verbs:list, patterns:groupPatterns(list) };
     }
     apply(sc);
@@ -254,32 +325,37 @@ function shell(){
     var n = D.verbs.filter(function(v){ return v.forms[t]; }).length, got = D.verbs.filter(function(v){ return st[v.inf + "|" + t]; }).length;
     return '<button class="tz" style="--c:' + COL[t] + '" data-t="' + t + '" aria-pressed="' + (t === S.tense) + '">' + TN[t] + ' <small>★ ' + got + '/' + n + '</small></button>';
   }).join("");
-  var m = [["tables","📖 Verb tables"],["patterns","🎯 Pattern practice"],["mixed","🎲 Mixed challenge"]].map(function(x){
+  var md = [["tables","📖 Verb tables"],["patterns","🎯 Pattern practice"],["mixed","🎲 Mixed challenge"]];
+  if (hasPI()) md.push(["pretimp","⏳ ¿Pretérito o imperfecto?"]);
+  var m = md.map(function(x){
     return '<button data-m="' + x[0] + '" aria-pressed="' + (S.mode === x[0]) + '">' + x[1] + "</button>"; }).join("");
   var scs = [["module", "This module", SC.module.verbs.length + " verbs"]];
   if (D.semester && D.semester.length > SC.module.verbs.length) scs.push(["semester", "This semester so far", D.semester.length + " verbs"]);
-  scs.push(["library", "Verb library", LIBD ? LIBD.verbs.length + " verbs · all my Spanish" : "all my Spanish verbs"]);
+  scs.push(["library", "Verb library", LIBD ? LIBD.verbs.length + " verbs · " + (D.libraryLabel || "all my Spanish") : (D.libraryVerbs ? D.libraryVerbs.length + " verbs · " + (D.libraryLabel || "all my verbs so far") : "all my Spanish verbs")]);
   var scope = '<div class="scope"><span class="lab">Which verbs?</span>' + scs.map(function(x){
     return '<button data-sc="' + x[0] + '" aria-pressed="' + (S.scope === x[0]) + '">' + x[1] + "<small>" + x[2] + "</small></button>"; }).join("") + "</div>" +
-    (S.scope !== "module" ? '<div class="scnote">' + (S.scope === "library" ? "Every verb from Spanish 1 on. " : "Every verb from Módulo 1 to this one. ") +
+    (S.scope !== "module" ? '<div class="scnote">' + (S.scope === "library" ? (D.libraryNote || "Every verb from Spanish 1 on. ") : LG.sem) +
       "Only the tenses you know so far: " + D.tenses.map(function(t){ return TN[t].toLowerCase(); }).join(", ") + ".</div>" : "");
   $("#app").innerHTML = scope + '<div class="ribbon">' + rib + '</div><div class="modes">' + m + '</div>' +
-    '<div class="opts"><label><input type="checkbox" id="vos"' + (S.vos ? " checked" : "") + '> Include <i>vosotros</i> (Spain)</label></div>' +
+    ((LG.allPersons || D.vosotros === false) ? "" : '<div class="opts"><label><input type="checkbox" id="vos"' + (S.vos ? " checked" : "") + '> Include <i>vosotros</i> (Spain)</label></div>') +
     '<div class="wrap" id="main" style="--c:' + COL[S.tense] + '"></div>';
-  $("#app").querySelectorAll("[data-t]").forEach(function(b){ b.onclick = function(){ S.tense = b.dataset.t; if (!D.verbs[S.verb].forms[S.tense]) S.verb = 0; specialFirst(); draw(); }; });
+  $("#app").querySelectorAll("[data-t]").forEach(function(b){ b.onclick = function(){ S.tense = b.dataset.t; if (!D.verbs[S.verb].forms[S.tense]) S.verb = firstWith(S.tense); specialFirst(); draw(); }; });
   $("#app").querySelectorAll("[data-m]").forEach(function(b){ b.onclick = function(){ S.mode = b.dataset.m; draw(); }; });
   $("#app").querySelectorAll("[data-sc]").forEach(function(b){ b.onclick = function(){ setScope(b.dataset.sc); }; });
-  $("#vos").onchange = function(){ S.vos = this.checked; draw(); };
-  $(".ribbon").classList.toggle("hide", S.mode === "mixed");
+  if ($("#vos")) $("#vos").onchange = function(){ S.vos = this.checked; draw(); };
+  $(".ribbon").classList.toggle("hide", S.mode === "mixed" || S.mode === "pretimp");
 }
-function draw(){ shell(); if (S.mode === "tables") tables(); else if (S.mode === "patterns") patterns(); else mixed(); }
+function draw(){ if (S.mode === "pretimp" && !hasPI()) S.mode = "tables"; shell(); if (S.mode === "tables") tables(); else if (S.mode === "patterns") patterns(); else if (S.mode === "pretimp") pretimp(); else mixed(); }
+function hasPI(){ return !!(D.pretimp && D.pretimp.length && D.tenses.indexOf("preterite") > -1 && D.tenses.indexOf("imperfect") > -1); }
 
 /* ---------- 📖 verb tables ---------- */
+function firstWith(t){ return Math.max(0, D.verbs.findIndex(function(x){ return x.forms[t]; })); }
 function tables(){
   var t = S.tense, st = stars(), main = $("#main");
+  if (!D.verbs[S.verb] || !D.verbs[S.verb].forms[t]) S.verb = firstWith(t);
   var groups = D.patterns.filter(function(p){ return p.tense === t; });
   if (libFold()) groups = groups.filter(function(p){ return !/:reg$/.test(p.id); }).concat(groups.filter(function(p){ return /:reg$/.test(p.id); }));
-  var f = bare(S.find), shelf = '<input class="find" id="find" type="search" placeholder="Find a verb (Spanish or English)" value="' + esc(S.find) + '">' + groups.map(function(p){
+  var f = bare(S.find), shelf = '<input class="find" id="find" type="search" placeholder="' + LG.find + '" value="' + esc(S.find) + '">' + groups.map(function(p){
     var vs = p.verbs.filter(function(inf){ if (!f) return true; var vv = D.verbs.find(function(x){ return x.inf === inf; }); return bare(inf).indexOf(f) > -1 || bare(vv && vv.gloss).indexOf(f) > -1; });
     if (!vs.length) return "";
     var regG = /:reg$/.test(p.id);
@@ -294,6 +370,7 @@ function tables(){
   var BC = { 0:"b-yo", 1:"b-tu", 2:"b-el", 5:"b-ellos" }, on = live();
   var rows = '<div class="colh">Singular · one person</div><div class="colh">Plural · more than one</div>' + [0, 3, 1, 4, 2, 5].map(function(i){
     var inBoot = boot && BC[i];
+    if (on.indexOf(i) < 0 && D.vosotros === false) return '<div class="cell off" aria-hidden="true" style="visibility:hidden"></div>';
     if (on.indexOf(i) < 0) return '<div class="cell off"><div class="p"><b>' + esc(PER[i][0]) + "</b> · " + esc(PER[i][1]) + "</div>Spain only. Tick <i>Include vosotros</i> above to practice it.</div>";
     return '<div class="cell' + (inBoot ? " boot " + BC[i] : "") + '" data-i="' + i + '">' + (inBoot && i === 0 ? '<span class="bootlab">the boot</span>' : "") +
       '<div class="p"><b>' + esc(PER[i][0]) + "</b> · " + esc(PER[i][1]) + '</div><div class="line"><input class="f" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="' +
@@ -301,7 +378,7 @@ function tables(){
   }).join("");
   main.innerHTML = '<div class="layout"><div class="shelf" aria-label="Verbs by pattern">' + shelf + '</div><div class="page">' +
     '<div class="vh"><span class="inf">' + esc(v.inf) + '</span><span class="gl">' + esc(v.gloss) + '</span>' + (p ? '<span class="badge">' + esc(p.label) + "</span>" : "") + '<span class="stars" title="A star for each tense you have filled in perfectly">' + vstars + "</span></div>" +
-    (p ? '<div class="rule"><img src="' + lucas() + '" alt="Lucas"><div><div class="who">Lucas · ' + TN[t].toLowerCase() + "</div>" + p.rule + (boot ? " The shaded, outlined forms make the shape of the <b>boot</b>; nosotros stays outside it." : "") + "</div></div>" : "") +
+    (p ? '<div class="rule">' + ruleImg() + '<div><div class="who">' + ruleWho() + TN[t].toLowerCase() + "</div>" + p.rule + (boot ? " The shaded, outlined forms make the shape of the <b>boot</b>; nosotros stays outside it." : "") + "</div></div>" : "") +
     '<div class="par">' + rows + "</div>" + keysHTML() +
     '<div class="bar"><button class="btn" id="chk">Check</button><button class="btn sec" id="show">Show me</button><button class="btn sec" id="clr">Clear</button>' +
     (v.audio && v.audio[t] && v.audio[t].some(Boolean) ? '<button class="hearall" id="hearall" type="button">🔊 Hear all the forms</button>' : "") + '<span class="score" id="sc"></span></div></div></div>';
@@ -314,12 +391,12 @@ function tables(){
     var ok = 0, n = 0; main.querySelectorAll(".cell[data-i]").forEach(function(tr){ n++; if (checkRow(tr) === "ok") ok++; });
     var sc = $("#sc"); sc.innerHTML = ok + " / " + n;
     if (ok === n) {
-      sc.innerHTML = '<span class="stamp">¡Perfecto!</span>';
+      sc.innerHTML = '<span class="stamp">' + LG.praise + '</span>';
       if (star(v.inf + "|" + t)) {
         sc.innerHTML += ' <span style="color:var(--gold)">★ New star</span>';
         var all = D.verbs.every(function(x){ return !x.forms[t] || stars()[x.inf + "|" + t]; });
         if (all) celebrate();
-        setTimeout(function(){ shell(); tables(); var s2 = $("#sc"); if (s2) s2.innerHTML = '<span class="stamp">¡Perfecto!</span> <span style="color:var(--gold)">★ New star' + (all ? " · every verb in the " + TN[t].toLowerCase() + "!" : "") + "</span>"; reveal(false); }, 900);
+        setTimeout(function(){ shell(); tables(); var s2 = $("#sc"); if (s2) s2.innerHTML = '<span class="stamp">' + LG.praise + '</span> <span style="color:var(--gold)">★ New star' + (all ? " · every verb in the " + TN[t].toLowerCase() + "!" : "") + "</span>"; reveal(false); }, 900);
       }
     }
   };
@@ -351,6 +428,11 @@ function patterns(){
   main.querySelectorAll("[data-p]").forEach(function(b){ b.onclick = function(){ runPattern(list[+b.dataset.p]); }; });
 }
 function persFor(code){
+  if (LG.allPersons) {
+    if (code === "spell_nous") return [3,3,3,3,0,2];        // mangeons, commençons: only nous changes
+    if (code === "spell_e" || code === "spell_y") return [0,1,2,5,0,1,2,5,3,4];   // è / i in je, tu, il, ils; nous and vous keep the stem
+    return live();
+  }
   // weight the persons where the pattern actually shows; keep a few nosotros in boot patterns (the exception matters)
   if (BOOT[code]) return [0,1,2,5,0,1,2,5,3];
   if (code === "y" || code === "ir_sc") return [2,5,2,5,0];
@@ -373,7 +455,7 @@ function runPattern(p){
       return;
     }
     var it = items[n], v = it.v, tries = 0;
-    main.innerHTML = '<div class="rule" style="--c:' + COL[t] + '"><img src="' + lucas() + '" alt="Lucas"><div><div class="who">' + TN[t] + " · " + esc(p.label) + "</div>" + p.rule + "</div></div>" +
+    main.innerHTML = '<div class="rule" style="--c:' + COL[t] + '">' + ruleImg() + '<div><div class="who">' + TN[t] + " · " + esc(p.label) + "</div>" + p.rule + "</div></div>" +
       '<div class="q"><div class="prog">' + (n + 1) + " of 10 · " + right + ' right</div><div class="tn">' + TN[t] + '</div><div class="who">' + esc(PER[it.i][0]) + " · " + esc(v.inf) + '</div><div class="gl">' + esc(v.gloss) + "</div>" +
       '<input class="f" type="text" id="qi" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="' + esc(PER[it.i][0]) + ", " + esc(v.inf) + '">' + keysHTML() +
       '<div class="msg" id="qm"></div><div class="bar" style="justify-content:center"><button class="btn" id="qc">Check</button></div></div>';
@@ -387,7 +469,7 @@ function runPattern(p){
         if (j.k === "ok" && tries === 1) right++;
         inp.className = "f " + (j.k === "ok" ? "ok" : "no"); inp.value = v.forms[t][it.i];
         qm.className = "msg " + (j.k === "ok" ? "ok" : "no");
-        qm.innerHTML = (j.k === "ok" ? "¡Perfecto! " : m[1] + " The answer is: ") + '<span class="ans">' + hl(v.hi && v.hi[t] ? v.hi[t][it.i] : v.forms[t][it.i]) + "</span> " + sayBtn(v, t, it.i);
+        qm.innerHTML = (j.k === "ok" ? LG.praise + " " : m[1] + " The answer is: ") + '<span class="ans">' + hl(v.hi && v.hi[t] ? v.hi[t][it.i] : v.forms[t][it.i]) + "</span> " + sayBtn(v, t, it.i);
         hear(v, t, it.i); done = true; var b = $("#qc"); b.textContent = n === 9 ? "See my score →" : "Next →"; b.className = "btn go";
       } else { inp.className = "f " + (j.k === "accent" ? "warn" : "no"); qm.className = "msg " + m[0]; qm.innerHTML = m[1]; }
     }
@@ -419,7 +501,7 @@ function mixed(){
       inp.className = "f " + (j.k === "ok" ? "ok" : "no"); inp.value = v.forms[t][i];
       var p = patOf(v, t);
       qm.className = "msg " + (j.k === "ok" ? "ok" : "no");
-      qm.innerHTML = (j.k === "ok" ? (MX.streak && MX.streak % 10 === 0 ? "<b>" + MX.streak + " in a row!</b> " : "¡Perfecto! ") : m[1] + " The answer is: ") + '<span class="ans">' + hl(v.hi && v.hi[t] ? v.hi[t][i] : v.forms[t][i]) + "</span> " + sayBtn(v, t, i) +
+      qm.innerHTML = (j.k === "ok" ? (MX.streak && MX.streak % 10 === 0 ? "<b>" + MX.streak + " in a row!</b> " : LG.praise + " ") : m[1] + " The answer is: ") + '<span class="ans">' + hl(v.hi && v.hi[t] ? v.hi[t][i] : v.forms[t][i]) + "</span> " + sayBtn(v, t, i) +
         (p && p.id.split(":")[1] !== "reg" ? '<div style="color:var(--muted);font-size:14px;margin-top:4px">Pattern: ' + esc(p.label) + "</div>" : "");
       hear(v, t, i); done = true; var b = $("#qc"); b.textContent = "Next →"; b.className = "btn go";
     } else { MX.streak = 0; $("#sk").textContent = 0; inp.className = "f " + (j.k === "accent" ? "warn" : "no"); qm.className = "msg " + m[0]; qm.innerHTML = m[1]; }
@@ -428,14 +510,88 @@ function mixed(){
   try { inp.focus({ preventScroll:true }); } catch (e) {}
 }
 
+/* ---------- ⏳ ¿Pretérito o imperfecto? Step 1 pick the tense from the clue, step 2 type the form ---------- */
+var PI = null;
+function piRound(){ PI = { items: shuffle(D.pretimp).slice(0, 10), n: 0, right: 0 }; }
+function pretimp(){
+  if (!PI || PI.n >= PI.items.length) piRound();
+  var it = PI.items[PI.n], t = it.tense, i = it.person, main = $("#main"), tries = 0, tTries = 0, done = false, firstT = true;
+  var v = { inf: it.inf, gloss: it.gloss, forms: it.forms, audio: {} };
+  v.audio[t] = []; v.audio[t][i] = it.audio ? new URL(it.audio, AB).href : "";
+  main.style.setProperty("--c", "#5a3a25");
+  function sent(showClue, fill){
+    var s = esc(it.s), c = esc(it.clue);
+    if (showClue) s = s.replace(c, '<mark class="clue">' + c + "</mark>");
+    return s.replace(/___ \(([^)]*)\)/, '<span class="blank">' + (fill ? esc(fill) : "&nbsp;") + '</span> <span class="inf">(' + "$1" + ")</span>");
+  }
+  function formsTable(){ return '<table class="pi-forms">' + live().map(function(k){ return '<tr' + (k === i ? ' class="me"' : "") + "><td>" + esc(PER[k][0]) + "</td><td>" + esc(it.forms[t][k]) + "</td></tr>"; }).join("") + "</table>"; }
+  main.innerHTML = '<div class="q"><div class="prog">' + (PI.n + 1) + " of " + PI.items.length + " · " + PI.right + ' right</div>' +
+    '<div class="pi-sent" id="ps">' + sent(false) + "</div>" +
+    '<div class="pi-ask">Step 1 · Which past tense does this sentence need?</div>' +
+    '<div class="pi-choice"><button type="button" data-pt="preterite">Pretérito</button><button type="button" data-pt="imperfect">Imperfecto</button></div>' +
+    '<div class="msg" id="pm1"></div><div class="pi-step2" id="p2"></div>' +
+    '<div class="streak">Streak <b id="sk">' + MX.streak + '</b> &nbsp; · &nbsp; Best ' + MX.best + "</div></div>";
+  main.querySelectorAll("[data-pt]").forEach(function(b){ b.onclick = function(){
+    var pm = $("#pm1");
+    if (b.dataset.pt === t) {
+      main.querySelectorAll("[data-pt]").forEach(function(x){ x.disabled = true; }); b.classList.add("on"); b.disabled = false;
+      $("#ps").innerHTML = sent(true);
+      pm.className = "msg ok"; pm.innerHTML = "<b>" + (t === "preterite" ? "Pretérito" : "Imperfecto") + ".</b> " + esc(it.why);
+      step2();
+    } else {
+      firstT = false; tTries++; MX.streak = 0; $("#sk").textContent = 0; b.disabled = true;
+      $("#ps").innerHTML = sent(true);
+      pm.className = "msg no"; pm.innerHTML = "Not this time. Look at the clue <b>“" + esc(it.clue) + "”</b>. " + esc(it.why.split(". ")[0]) + ". Try the other button.";
+    }
+  }; });
+  function step2(){
+    var p2 = $("#p2");
+    p2.innerHTML = '<div class="pi-ask">Step 2 · Write the ' + TN[t].toLowerCase() + ' form</div><div class="pi-person">' + esc(PER[i][0]) + " · " + esc(it.inf) + " (" + esc(it.gloss) + ')</div>' +
+      '<input class="f" type="text" id="qi" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="' + esc(PER[i][0]) + ", " + esc(it.inf) + ", " + TN[t] + '">' + keysHTML() +
+      '<div class="msg" id="qm"></div><div class="bar" style="justify-content:center"><button class="btn" id="qc">Check</button></div>' +
+      '<button type="button" class="pi-open" id="pf">📖 See all the forms of ' + esc(it.inf) + '</button><div id="pft"></div>';
+    var inp = $("#qi");
+    $("#pf").onclick = function(){ $("#pft").innerHTML = $("#pft").innerHTML ? "" : formsTable(); };
+    function go(){
+      if (done) { PI.n++; return PI.n >= PI.items.length ? piEnd() : pretimp(); }
+      var j = judge(v, t, i, inp.value), m = say(j, v, t, i), qm = $("#qm");
+      if (j.k === "empty") { qm.className = "msg warn"; qm.innerHTML = m[1]; return; }
+      tries++;
+      if (j.k === "ok" || tries >= 2) {
+        var perfect = j.k === "ok" && tries === 1 && firstT;
+        if (perfect) { PI.right++; MX.streak++; if (MX.streak > MX.best) { MX.best = MX.streak; try { localStorage.setItem("vs-best:" + SRC, MX.best); } catch (e) {} } if (MX.streak % 10 === 0) celebrate(); }
+        else MX.streak = 0;
+        $("#sk").textContent = MX.streak;
+        inp.className = "f " + (j.k === "ok" ? "ok" : "no"); inp.value = it.forms[t][i];
+        $("#ps").innerHTML = sent(true, it.forms[t][i]);
+        qm.className = "msg " + (j.k === "ok" ? "ok" : "no");
+        qm.innerHTML = (j.k === "ok" ? LG.praise + " " : m[1] + " The answer is: ") + '<span class="ans">' + esc(it.forms[t][i]) + "</span> " + sayBtn(v, t, i);
+        if (j.k !== "ok") $("#pft").innerHTML = formsTable();
+        hear(v, t, i); done = true; var b = $("#qc"); b.textContent = (PI.n + 1 >= PI.items.length ? "See my score →" : "Next →"); b.className = "btn go";
+      } else { MX.streak = 0; $("#sk").textContent = 0; inp.className = "f " + (j.k === "accent" ? "warn" : "no"); qm.className = "msg " + m[0]; qm.innerHTML = m[1]; }
+    }
+    $("#qc").onclick = go; inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); go(); } });
+    try { inp.focus({ preventScroll:true }); } catch (e) {}
+  }
+}
+function piEnd(){
+  var r = PI.right, n = PI.items.length, won = r >= Math.ceil(n * .9), fresh = won && star("pretimp");
+  $("#main").innerHTML = '<div class="q"><div class="tn">¿Pretérito o imperfecto?</div><div class="who">' + r + " / " + n + "</div>" +
+    '<div class="gl">' + (won ? "★ Excellent: you chose the right tense and wrote the right form almost every time." : "Right tense and right form on the first try. Get 9 or 10 for a ★.") + "</div>" +
+    '<div class="bar" style="justify-content:center;margin-top:14px"><button class="btn" id="again">Another 10 →</button></div></div>';
+  if (won) celebrate();
+  PI = null; $("#again").onclick = function(){ pretimp(); };
+}
+
 if (!SRC) { $("#app").innerHTML = '<p style="padding:20px;color:#9a3324">No module list given (?data=).</p>'; return; }
 fetch(SRC).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
   D = d; BASE = new URL(SRC, location.href); AB = new URL(d.audioBase || "", BASE).href;
+  LG = LANGS[d.lang] || LANGS.es; PER = LG.per; KEYS = LG.keys;
   D.tenses = d.tenses || ["present"]; D.patterns = d.patterns || [];
   D.verbs.forEach(function(v){ absAudio(v, AB); });
   SC.module = { verbs:D.verbs, patterns:D.patterns };
   S.vos = d.vosotros === true; S.tense = D.tenses[D.tenses.length - 1];
-  document.title = "Taller de verbos · " + (d.title || "");
+  document.title = LG.title + " · " + (d.title || "");
   draw();
 }).catch(function(e){ $("#app").innerHTML = '<p style="padding:20px;color:#9a3324">The verbs did not load (' + esc(e.message) + ").</p>"; });
 })();
