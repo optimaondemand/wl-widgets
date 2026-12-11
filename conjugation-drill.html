@@ -119,6 +119,32 @@
   .endings code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;
     color:var(--accent);background:var(--paper);border:1px solid var(--faint);border-radius:4px;padding:2px 7px}
   .note{padding:0 20px 18px;font-size:13px;color:var(--muted);line-height:1.6}
+  /* 🔊 hear the form (module lists that carry audio) */
+  .say{font:inherit;font-size:15px;line-height:1;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--paper);cursor:pointer}
+  .say:hover{background:var(--wash)}
+  .card + .say{margin-top:6px}
+  /* mastery stars */
+  .stars{font-size:15px;color:var(--gold);margin-left:auto}
+  /* mixed-tense challenge */
+  .mix{padding:22px 20px 12px;text-align:center}
+  .mix .ask{font-size:15px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .mix .who{font-size:30px;color:var(--navy);font-weight:600;margin:6px 0 2px}
+  .mix .what{font-size:19px;color:var(--ink)}
+  .mix .what b{color:var(--accent)}
+  .mix .row{max-width:420px;margin:14px auto 0}
+  .mix .fb{max-width:520px;margin:10px auto 0;text-align:left}
+  .streak{font-size:15px;color:var(--muted);margin-top:12px}
+  .streak b{font-size:22px;color:var(--gold)}
+  .streak .best{margin-left:14px}
+  /* Cuaderno de viaje (Spanish 2 S2): sketchbook paper, sepia ink, serif type */
+  html[data-theme="cuaderno"]{ --navy:#5a3a25; --ink:#3b2a1a; --muted:#6b5d4a; --line:#d9c9a6; --faint:#eadfc4;
+    --paper:#fffdf7; --wash:#f6eedb; --gold:#a5482b; --cyan:#f3d48a; --accent:#2f6f73; --accent-soft:#e6f1f0; }
+  html[data-theme="cuaderno"] body{font-family:Lato,"Segoe UI",Arial,sans-serif}
+  html[data-theme="cuaderno"] .verb, html[data-theme="cuaderno"] .mix .who{font-family:Garamond,"Palatino Linotype",Georgia,serif;font-size:34px}
+  html[data-theme="cuaderno"] .shell{border-top:4px solid #5a3a25;box-shadow:2px 3px 0 rgba(107,81,55,.15)}
+  html[data-theme="cuaderno"] .band{background:#5a3a25;font-family:Georgia,serif}
+  html[data-theme="cuaderno"] input[type=text]{font-family:Garamond,Georgia,serif;font-size:21px}
+  html[data-theme="cuaderno"] .back{font-family:Garamond,Georgia,serif}
 </style>
 </head>
 <body>
@@ -130,6 +156,7 @@
       <span class="verb" id="verb"></span>
       <span class="gloss" id="gloss"></span>
       <span class="tag" id="tag"></span>
+      <span class="stars" id="stars"></span>
     </div>
     <div class="tenseline" id="tenseline"></div>
   </div>
@@ -142,6 +169,7 @@
       <div class="seg" role="group" aria-label="Mode">
         <button id="mFill" aria-pressed="true">Type it</button>
         <button id="mFlip" aria-pressed="false">Flip cards</button>
+        <button id="mMix" aria-pressed="false" hidden>Mixed challenge</button>
       </div></div>
     <label class="chk" id="vosWrap"><input type="checkbox" id="vos" checked> Include <i>vosotros</i> (Spain)</label>
   </div>
@@ -153,6 +181,7 @@
   </div>
 
   <div class="grid" id="grid"></div>
+  <div class="mix" id="mix" hidden></div>
   <div class="endings" id="endings"></div>
 
   <div class="bar">
@@ -187,7 +216,7 @@ var DATA = {
       { pron: "vosotros / -as",      eng: "you all (Spain)", optional: true },
       { pron: "ellos / ellas / Uds.", eng: "they, you all" }
     ],
-    tenses: { present: "Present", preterite: "Preterite", imperfect: "Imperfect" },
+    tenses: { present: "Present", preterite: "Preterite", imperfect: "Imperfect", future: "Future", conditional: "Conditional" },
     // markDecides: may a missing mark be marked WRONG?
     // Spanish: yes. The accent is standard orthography and it carries the
     // person and the tense -- hablo and hablo-with-an-accent are two different
@@ -389,6 +418,36 @@ function tenseLabel(t){ return L().tenses[t] || t; }
 // A module list may say "vosotros": false (Spanish 1 never teaches it): the slot stays
 // in the grid so the paradigm keeps its shape, but it is never drilled and the switch is hidden.
 var NOVOS = false;
+// Module-list extras (all optional, so older lists behave exactly as before):
+//   "vosotros":"off" = the switch is shown but starts OFF;  "tenses":[...] = tenses offered, in teaching order;
+//   verbs[i].audio = {tense:[6 clip paths]} (relative to audioBase) -> a 🔊 on every form;  "mix":true = Mixed challenge.
+var EXT = { audioBase:"", tenses:null, mix:false, starKey:null };
+function hasAudio(t, i){ var a = V().audio; return !!(a && a[t] && a[t][i]); }
+var AU = null;
+function hear(t, i, vi){
+  var v = vi == null ? V() : L().verbs[vi], a = v.audio && v.audio[t] && v.audio[t][i];
+  if (!a) return;
+  try { if (AU) AU.pause(); AU = new Audio(EXT.audioBase + a); AU.play().catch(function(){}); } catch (e) {}
+}
+function sayBtn(t, i, vi){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "say"; b.textContent = "🔊";
+  b.setAttribute("aria-label", "Listen");
+  b.addEventListener("click", function(e){ e.stopPropagation(); hear(t, i, vi); });
+  return b;
+}
+// mastery stars: a verb earns a star in a tense when every drilled box is exactly right in one check
+function starsGet(){ if (!EXT.starKey) return {}; try { return JSON.parse(localStorage.getItem(EXT.starKey)) || {}; } catch (e) { return {}; } }
+function starsSet(o){ if (!EXT.starKey) return; try { localStorage.setItem(EXT.starKey, JSON.stringify(o)); } catch (e) {} }
+function starId(vi, t){ return L().verbs[vi].inf + "|" + t; }
+function tenseList(){
+  var all = EXT.tenses || Object.keys(L().tenses);
+  return all.filter(function(k){ return L().tenses[k]; });
+}
+function celebrate(){
+  try { if (window.parent && window.parent !== window && window.parent.Martina) { window.parent.Martina.celebrate(); return; } } catch (e) {}
+  try { if (window.Martina) window.Martina.celebrate(); } catch (e) {}
+}
 function live(i){
   var p = L().persons[i];
   return !(p.optional && !S.vos);
@@ -568,6 +627,7 @@ function buildCell(i){
     inp.setAttribute("aria-label", PNAME[i] + " of " + V().inf + ", " + tenseLabel(S.tense));
     row.appendChild(inp);
     cell.appendChild(row);
+    if (hasAudio(S.tense, i)) { var sb = sayBtn(S.tense, i); sb.hidden = true; sb.classList.add('after'); row.appendChild(sb); }
     var fb = document.createElement("div");
     fb.className = "fb";
     cell.appendChild(fb);
@@ -577,24 +637,34 @@ function buildCell(i){
     card.innerHTML = '<div class="inner">' +
         '<div class="face front">tap to see the form</div>' +
         '<div class="face back">' + esc(F()[i]) + "</div></div>";
-    card.addEventListener("click", function(){ card.classList.toggle("flipped"); });
+    card.addEventListener("click", function(){ card.classList.toggle("flipped"); if (card.classList.contains("flipped")) hear(S.tense, i); });
     cell.appendChild(card);
   }
   return cell;
 }
 
+function showStars(){
+  if (!EXT.starKey) { $("stars").textContent = ""; return; }
+  var st = starsGet(), ts = tenseList().filter(function(t){ return V().forms[t]; });
+  $("stars").innerHTML = ts.map(function(t){ return '<span title="' + tenseLabel(t) + '">' + (st[starId(S.verb, t)] ? "★" : "☆") + "</span>"; }).join("");
+  $("stars").title = "One star for each tense of this verb you have filled in perfectly";
+}
 function render(){
+  if (S.mode === "mix") return renderMix();
   document.documentElement.setAttribute("data-lang", S.lang);
   var v = V();
   $("verb").textContent  = v.inf;
   $("gloss").textContent = v.gloss;
   $("tag").innerHTML     = v.tag;
+  showStars();
   $("tenseline").innerHTML = "Tense: <b>" + tenseLabel(S.tense) + "</b> &middot; read down the " +
     "columns: <b>1st, 2nd, 3rd person</b>, singular on the left, plural on the right.";
 
   $("vosWrap").style.display = (S.lang === "es" && !NOVOS) ? "" : "none";
   $("bank").style.display    = (S.mode === "fill") ? "" : "none";
   $("check").style.display   = (S.mode === "fill") ? "" : "none";
+  $("endBtn").style.display = ""; $("reveal").style.display = ""; $("reset").style.display = "";
+  $("selVerb").parentNode.style.display = ""; $("selTense").parentNode.style.display = "";
   $("reveal").textContent    = (S.mode === "fill") ? "Reveal answers" : "Flip all";
   $("reset").textContent     = (S.mode === "fill") ? "Clear" : "Turn them all back";
   $("score").textContent     = "";
@@ -621,6 +691,80 @@ function render(){
       "the shape of the paradigm is what you are trying to remember.";
 }
 
+
+/* ============================================================
+   MIXED CHALLENGE (Spanish 2 S2, David 2026-12-10): a random verb, a random tense
+   (every tense this module knows) and a random person; type the form. Streak counter.
+   Re-uses the marking engine by pointing S.verb / S.tense at the question.
+   ============================================================ */
+var MX = { streak:0, best:0, q:null, tries:0 };
+try { MX.best = +(localStorage.getItem("cd-best:" + location.search) || 0); } catch (e) {}
+function mixPick(){
+  var tries = 0, q;
+  do {
+    var vi = Math.floor(Math.random() * L().verbs.length), v = L().verbs[vi];
+    var ts = tenseList().filter(function(t){ return v.forms[t]; });
+    var t = ts[Math.floor(Math.random() * ts.length)];
+    var ps = [0,1,2,3,4,5].filter(live);
+    q = { vi:vi, t:t, i:ps[Math.floor(Math.random() * ps.length)] };
+  } while (MX.q && q.vi === MX.q.vi && q.t === MX.q.t && q.i === MX.q.i && ++tries < 5);
+  return q;
+}
+function renderMix(){
+  $("vosWrap").style.display = (S.lang === "es" && !NOVOS) ? "" : "none";
+  $("bank").style.display = ""; $("check").style.display = "none"; $("endBtn").style.display = "none";
+  $("reveal").style.display = "none"; $("reset").style.display = "none"; $("endings").className = "endings";
+  $("score").textContent = "";
+  $("selVerb").parentNode.style.display = "none"; $("selTense").parentNode.style.display = "none";
+  MX.q = mixPick(); MX.tries = 0;
+  S.verb = MX.q.vi; S.tense = MX.q.t;
+  var v = V(), p = L().persons[MX.q.i];
+  $("verb").textContent = "Mixed challenge"; $("gloss").textContent = "every tense you know"; $("tag").innerHTML = ""; $("stars").textContent = "";
+  $("tenseline").innerHTML = "A new verb, tense and person each time. Keep the streak going!";
+  var box = $("mix");
+  box.innerHTML = '<div class="ask">' + esc(tenseLabel(MX.q.t)) + '</div>' +
+    '<div class="who">' + esc(p.pron) + ' &middot; ' + esc(v.inf) + '</div>' +
+    '<div class="what">' + esc(v.gloss) + ' &middot; <b>' + esc(tenseLabel(MX.q.t).toLowerCase()) + '</b> &middot; ' + esc(p.eng) + '</div>' +
+    '<div class="row"><input type="text" id="mixIn" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="…"></div>' +
+    '<div class="fb" id="mixFb"></div>' +
+    '<div class="bar" style="justify-content:center"><button class="btn" id="mixGo">Check</button><button class="btn sec" id="mixSkip">Show me</button></div>' +
+    '<div class="streak">Streak <b id="mixStreak">' + MX.streak + '</b><span class="best">Best ' + MX.best + '</span></div>';
+  var inp = $("mixIn"); inp.setAttribute("autocorrect", "off");
+  inp.setAttribute("aria-label", p.pron + ", " + v.inf + ", " + tenseLabel(MX.q.t));
+  $("mixGo").onclick = mixCheck; $("mixSkip").onclick = function(){ mixShow(false); };
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); if (MX.done) mixNext(); else mixCheck(); } });
+  MX.done = false;
+  setTimeout(function(){ try { inp.focus({ preventScroll:true }); } catch (e) {} }, 30);
+}
+function mixCheck(){
+  if (MX.done) return mixNext();
+  var inp = $("mixIn"), fb = $("mixFb"), i = MX.q.i;
+  var v = judge(inp.value, i, indexVerb()), m = message(v, i);
+  if (v.k === "empty") { fb.className = "fb show warn"; fb.innerHTML = m.html; return; }
+  MX.tries++;
+  inp.classList.remove("ok", "warn", "no");
+  if (v.k === "perfect") {
+    inp.classList.add("ok"); fb.className = "fb show ok"; fb.innerHTML = m.html;
+    if (MX.tries === 1) { MX.streak++; if (MX.streak > MX.best) { MX.best = MX.streak; try { localStorage.setItem("cd-best:" + location.search, MX.best); } catch (e) {} } }
+    if (MX.streak && MX.streak % 10 === 0 && MX.tries === 1) { fb.innerHTML += ' <b style="color:var(--gold)">' + MX.streak + ' in a row!</b>'; celebrate(); }
+    mixShow(true);
+  } else {
+    inp.classList.add(v.k === "mark" || v.k === "ambiguous" || v.k === "clashSoft" ? "warn" : "no");
+    fb.className = "fb show " + m.cls; fb.innerHTML = m.html;
+    MX.streak = 0; $("mixStreak").textContent = "0";
+    if (MX.tries >= 2) mixShow(false);
+  }
+}
+function mixShow(ok){
+  var fb = $("mixFb"), i = MX.q.i;
+  if (!ok) { MX.streak = 0; fb.className = "fb show no"; fb.innerHTML = "The answer is <b>" + esc(F()[i]) + "</b>."; $("mixIn").value = F()[i]; }
+  $("mixStreak").textContent = MX.streak;
+  hear(MX.q.t, i);
+  if (hasAudio(MX.q.t, i)) fb.appendChild(sayBtn(MX.q.t, i));
+  MX.done = true; $("mixGo").textContent = "Next →"; $("mixSkip").hidden = true;
+}
+function mixNext(){ renderMix(); }
+
 /* ============================================================
    CHECKING
    ============================================================ */
@@ -641,6 +785,7 @@ function checkCell(cell, ix){
   fb.innerHTML = m.html + tail;
   inp.classList.remove("ok","warn","no");
   if (v.k === "perfect") inp.classList.add("ok");
+  var sb2 = cell.querySelector(".say.after"); if (sb2 && v.k !== "empty" && v.k !== "no" && v.k !== "infinitive") sb2.hidden = false;
   else if (v.k === "mark" || v.k === "ambiguous" || v.k === "clashSoft") inp.classList.add("warn");
   else if (v.k !== "empty") inp.classList.add("no");
   return v.k;
@@ -657,6 +802,16 @@ function checkAll(){
   });
   $("score").innerHTML = "<b>" + right + " / " + total + "</b> correct" +
     (noted ? ' <span style="color:#8A5E06">(' + noted + " with a mark missing)</span>" : "");
+  if (EXT.starKey && right === total && !noted && total) {
+    var st = starsGet(), id = starId(S.verb, S.tense), fresh = !st[id];
+    st[id] = 1; starsSet(st);
+    if (fresh) {
+      $("score").innerHTML += ' <b style="color:var(--gold)">★ New star!</b>';
+      var allDone = L().verbs.every(function(v, vi){ return !v.forms[S.tense] || st[starId(vi, S.tense)]; });
+      if (allDone) { $("score").innerHTML += ' <b style="color:var(--gold)">Every verb in the ' + tenseLabel(S.tense).toLowerCase() + '!</b>'; celebrate(); }
+      refreshPickers(); showStars();
+    }
+  }
 }
 
 /* ============================================================
@@ -759,9 +914,10 @@ function refreshPickers(){
     return { v:k, t:DATA[k].name };
   }), S.lang);
   fillSelect($("selVerb"), L().verbs.map(function(v, i){
-    return { v:String(i), t:v.inf + " = " + v.gloss };
+    var st = starsGet(), n = tenseList().filter(function(t){ return v.forms[t] && st[starId(i, t)]; }).length;
+    return { v:String(i), t:v.inf + " = " + v.gloss + (n ? "  " + "★".repeat(n) : "") };
   }), String(S.verb));
-  fillSelect($("selTense"), Object.keys(L().tenses).filter(function(k){ return V().forms[k]; }).map(function(k){
+  fillSelect($("selTense"), tenseList().filter(function(k){ return V().forms[k]; }).map(function(k){
     return { v:k, t:L().tenses[k] };
   }), S.tense);
   $("keys").innerHTML = "";
@@ -804,10 +960,14 @@ $("selVerb").addEventListener("change", function(){
 $("selTense").addEventListener("change", function(){ S.tense = this.value; render(); });
 $("mFill").addEventListener("click", function(){ setMode("fill"); });
 $("mFlip").addEventListener("click", function(){ setMode("flip"); });
+$("mMix").addEventListener("click", function(){ setMode("mix"); });
 function setMode(m){
   S.mode = m;
   $("mFill").setAttribute("aria-pressed", String(m === "fill"));
   $("mFlip").setAttribute("aria-pressed", String(m === "flip"));
+  $("mMix").setAttribute("aria-pressed", String(m === "mix"));
+  $("grid").hidden = m === "mix"; $("mix").hidden = m !== "mix";
+  if (m !== "mix") refreshPickers();
   render();
 }
 $("vos").addEventListener("change", function(){ S.vos = this.checked; render(); });
@@ -823,6 +983,7 @@ $("reveal").addEventListener("click", function(){
     if (!inp) return;
     inp.value = F()[i];
     inp.classList.remove("no","warn"); inp.classList.add("ok");
+    var sb3 = c.querySelector(".say.after"); if (sb3) sb3.hidden = false;
     var fb = c.querySelector(".fb");
     fb.className = "fb show ok";
     fb.innerHTML = "<b>" + esc(F()[i]) + "</b>";
@@ -862,6 +1023,7 @@ function boot(){
   if (q.get("mode") === "flip") S.mode = "flip";
   if (q.get("vos") === "0") { S.vos = false; $("vos").checked = false; }
   if (q.get("pick") === "0") $("pickers").style.display = "none";
+  if (EXT.mix) $("mMix").hidden = false;
   $("mFill").setAttribute("aria-pressed", String(S.mode === "fill"));
   $("mFlip").setAttribute("aria-pressed", String(S.mode === "flip"));
   refreshPickers();
@@ -885,6 +1047,12 @@ function boot(){
     Object.keys(DATA).forEach(function(k){ if (k !== d.lang) delete DATA[k]; });
     S.lang = d.lang;
     if (d.vosotros === false) { NOVOS = true; S.vos = false; $("vos").checked = false; }
+    if (d.vosotros === "off") { S.vos = false; $("vos").checked = false; }
+    EXT.audioBase = new URL(d.audioBase || "", new URL(src, location.href)).href;
+    if (Array.isArray(d.tenses)) EXT.tenses = d.tenses;
+    EXT.mix = !!d.mix;
+    if (d.stars) EXT.starKey = "cd-stars:" + src;
+    if (d.theme) document.documentElement.setAttribute("data-theme", d.theme);
     $("selLang").parentNode.style.display = "none";
     boot();
   }).catch(function(e){

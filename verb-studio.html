@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de verbos</title>
+<!-- verb-studio.html · "Taller de verbos" (the verb workshop), Spanish 2 S2 Practice Tools (David 2026-12-10:
+     "it needs to be sparkled ... targeted practice for stem changers and other irregular forms").
+     Reads the module list (?data=...json): tenses (in teaching order), verbs[{inf, gloss, forms{tense:[6]}, pat{tense:id},
+     hi{tense:[6 with [changed letters]]}, audio?{tense:[6]}}], patterns[{id, tense, label, rule, verbs}], audioBase, vosotros.
+     Three ways in: Verb tables (whole paradigm, the "boot" drawn for stem changers), Pattern practice (10 quick items from one
+     pattern, rule on screen, changed letters highlighted) and the Mixed challenge (every tense known, streak).
+     Strict practice: a missing accent is wrong, with an accent-only message. Stars are kept on this computer only. -->
+<style>
+  :root{ --ink:#3b2a1a; --muted:#6b5d4a; --paper:#fffdf7; --wash:#f6eedb; --line:#d9c9a6; --faint:#eadfc4; --brown:#5a3a25;
+    --ok:#2A6B3F; --ok-soft:#e6f3ea; --no:#9a3324; --no-soft:#fbeae6; --warn:#8A5E06; --warn-soft:#fdf4e2; --gold:#c9973e; --t:#2f6f73; }
+  *{box-sizing:border-box}
+  html.embed body{padding:0;background:var(--paper)}
+  body{margin:0;padding:14px;background:var(--wash);color:var(--ink);font:16px/1.55 Lato,"Segoe UI",Arial,sans-serif}
+  .serif{font-family:Garamond,"Palatino Linotype",Georgia,serif}
+  button{font:inherit;cursor:pointer}
+  /* tense ribbon */
+  .ribbon{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 10px;background:var(--paper);border-bottom:1px solid var(--faint)}
+  .tz{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:22px;padding:7px 16px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+  .tz small{font-weight:600;font-size:12.5px;color:var(--muted)}
+  .tz[aria-pressed="true"]{background:var(--c);color:#fff}.tz[aria-pressed="true"] small{color:#fff}
+  /* modes */
+  .modes{display:flex;gap:0;margin:12px 16px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%;background:#fff}
+  .modes button{border:0;background:#fff;padding:10px 18px;font-size:15px;color:var(--muted);border-right:1px solid var(--line)}
+  .modes button:last-child{border-right:0}.modes button[aria-pressed="true"]{background:var(--brown);color:#fff}
+  .opts{margin:8px 16px 0;font-size:14px;color:var(--muted)}.opts input{accent-color:var(--brown);vertical-align:-2px}
+  .wrap{padding:14px 16px 18px}
+  /* shelf of verbs, grouped by pattern */
+  .layout{display:grid;grid-template-columns:290px 1fr;gap:16px}
+  @media (max-width:820px){.layout{grid-template-columns:1fr}}
+  .shelf{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:640px;overflow:auto}
+  .regbtn{width:100%;text-align:left;border:1.5px dashed var(--c);background:#fff;color:var(--c);border-radius:10px;padding:9px 12px;font-weight:700;font-size:15px;cursor:pointer}
+  .regbtn small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+  .grp{margin:6px 0 12px}.grp h4{margin:0 0 6px;font:700 13px Lato,Arial;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 11px;font:600 16px Garamond,Georgia,serif;color:var(--ink)}
+  .chip:hover{border-color:var(--c)}.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+  .chip .st{color:var(--gold);font-size:13px;margin-left:3px}.chip.on .st{color:#ffe7a8}
+  /* the notebook page */
+  .page{background:var(--paper) repeating-linear-gradient(transparent 0 37px,#e8dcc0 37px 38px);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;padding:16px 20px 18px;box-shadow:2px 3px 0 rgba(107,81,55,.12)}
+  .vh{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+  .vh .inf{font:700 36px Garamond,Georgia,serif;color:var(--brown)}.vh .gl{font-style:italic;color:var(--muted)}
+  .badge{display:inline-block;background:var(--c);color:#fff;border-radius:14px;padding:2px 12px;font-size:13px;font-weight:700}
+  .stars{margin-left:auto;color:var(--gold);font-size:18px;letter-spacing:2px}
+  .rule{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:10px 12px;margin:12px 0 14px;font-size:15.5px}
+  .rule img{width:56px;height:auto;flex:0 0 auto}.rule .who{font:700 12px Lato,Arial;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+  /* the paradigm, 2 columns x 3 rows (David 2026-12-10): singular left, plural right, so the BOOT is visible */
+  .par{display:grid;grid-template-columns:1fr 1fr;margin-top:4px}
+  .colh{font:700 12px Lato,Arial;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--brown);padding:6px 12px}
+  .colh:first-child{border-radius:8px 0 0 0}.colh:nth-child(2){border-radius:0 8px 0 0}
+  .cell{padding:10px 12px 12px;border:1px solid var(--faint);background:rgba(255,253,247,.92);position:relative;min-height:112px}
+  .cell .p{color:var(--muted);font-size:15px;margin-bottom:5px}.cell .p b{color:var(--ink);font-size:16.5px}
+  .cell .line{display:flex;gap:8px;align-items:center}
+  .cell.off{background:repeating-linear-gradient(45deg,#f7f1e3 0 8px,#f1e8d4 8px 16px);color:var(--muted);font-size:14px;font-style:italic}
+  /* the boot: yo, tú, él + ellos, shaded and outlined as one shape */
+  .cell.boot{background:rgba(201,151,62,.16)}
+  .cell.b-yo{border-top:4px solid var(--c);border-left:4px solid var(--c);border-right:4px solid var(--c)}
+  .cell.b-tu{border-left:4px solid var(--c);border-right:4px solid var(--c)}
+  .cell.b-el{border-left:4px solid var(--c);border-bottom:4px solid var(--c);border-right:0}
+  .cell.b-ellos{border-top:4px solid var(--c);border-right:4px solid var(--c);border-bottom:4px solid var(--c);border-left:0}
+  .bootlab{position:absolute;right:8px;top:6px;font:700 11px Lato,Arial;color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+  @media (max-width:560px){.cell input.f{font-size:19px}}
+  .bootlab{font:700 12px Lato,Arial;color:var(--c);letter-spacing:.05em;text-transform:uppercase}
+  input.f{width:100%;max-width:320px;font:600 22px Garamond,Georgia,serif;padding:6px 10px;border:1.5px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+  input.f:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+  input.ok{border-color:var(--ok);background:var(--ok-soft)}input.no{border-color:var(--no);background:var(--no-soft)}input.warn{border-color:var(--warn);background:var(--warn-soft)}
+  .ans{font:600 22px Garamond,Georgia,serif}.ans mark{background:#ffe08a;color:#7a2e1c;border-radius:3px;padding:0 1px}
+  .msg{font-size:14px;margin-top:3px}.msg.no{color:var(--no)}.msg.warn{color:var(--warn)}.msg.ok{color:var(--ok)}
+  .say{border:1px solid var(--line);background:#fff;border-radius:7px;min-width:40px;min-height:38px;font-size:15px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .btn{background:var(--brown);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700}
+  .btn.sec{background:#fff;color:var(--brown);border:1.5px solid var(--brown)}
+  .btn.go{font-size:19px;padding:11px 26px;box-shadow:0 0 0 4px #e2c27a;animation:go 1.3s ease-in-out infinite}
+  @keyframes go{50%{transform:scale(1.06);box-shadow:0 0 0 4px #e2c27a,0 0 18px 6px rgba(226,167,44,.5)}}
+  .score{margin-left:auto;font-weight:700}
+  .stamp{display:inline-block;color:var(--ok);border:3px solid var(--ok);border-radius:8px;padding:2px 12px;font:700 22px Garamond,Georgia,serif;transform:rotate(-6deg);animation:stamp .4s ease-out}
+  @keyframes stamp{0%{transform:scale(2) rotate(-6deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+  /* keys */
+  .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.keys button{min-width:42px;min-height:42px;font:600 20px Georgia,serif;border:1.5px dashed var(--brown);border-radius:8px;background:#fff;color:var(--brown)}
+  /* pattern cards */
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .pcard{text-align:left;background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:8px;padding:12px 14px}
+  .pcard:hover{box-shadow:0 3px 10px rgba(60,40,20,.15)}
+  .pcard .tn{font:700 12px Lato,Arial;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+  .pcard .lb{font:700 21px Garamond,Georgia,serif;color:var(--ink);margin:2px 0}
+  .pcard .vs{font-size:14px;color:var(--muted)}.pcard .st{float:right;color:var(--gold)}
+  /* quick item (pattern + mixed) */
+  .q{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:18px 20px;text-align:center}
+  .q .prog{font-size:14px;color:var(--muted)}.q .tn{font:700 13px Lato,Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+  .q .who{font:700 34px Garamond,Georgia,serif;color:var(--brown);margin:4px 0}.q .gl{color:var(--muted);font-style:italic}
+  .q input.f{max-width:360px;text-align:center;margin-top:12px}
+  .q .msg{margin-top:10px;font-size:16px}
+  .streak{margin-top:12px;color:var(--muted)}.streak b{font-size:24px;color:var(--gold)}
+  .hide{display:none!important}
+  /* which verbs: this module / the semester so far / the whole library (David 2026-12-10) */
+  .scope{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 4px;background:var(--paper)}
+  .scope .lab{font:700 12px Lato,Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .scope button{border:1.5px solid var(--brown);background:#fff;color:var(--brown);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px;text-align:left;line-height:1.25}
+  .scope button small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+  .scope button[aria-pressed="true"]{background:var(--brown);color:#fff}.scope button[aria-pressed="true"] small{color:#f3e6cc}
+  .scnote{padding:0 16px 6px;background:var(--paper);font-size:13.5px;color:var(--muted)}
+  .find{width:100%;font:inherit;font-size:15px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;margin:2px 0 8px;background:#fff}
+  .find:focus{outline:0;border-color:var(--brown)}
+  .hearall{border:1.5px solid var(--brown);background:#fff;color:var(--brown);border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}
+  .cell .say{margin-left:4px}
+  @media (prefers-reduced-motion:reduce){.btn.go,.stamp{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:20px">Loading the verbs…</p></div>
+<script>
+(function () {
+"use strict";
+var q = new URLSearchParams(location.search), SRC = q.get("data");
+if (q.get("embed") === "1") document.documentElement.classList.add("embed");
+var D, BASE, AB, S = { tense:null, mode:"tables", verb:0, vos:false, scope:"module", find:"", reg:{} };
+var SC = {};            // scope -> { verbs, patterns }   (module = the module list itself)
+var LIBD = null, LIBP = null;
+var COL = { present:"#2f6f73", preterite:"#a5482b", imperfect:"#9a6a12", future:"#3d5a9a", conditional:"#7a4f8a" };
+var TN = { present:"Present", preterite:"Preterite", imperfect:"Imperfect", future:"Future", conditional:"Conditional" };
+var PER = [["yo","I"],["tú","you"],["él / ella / usted","he, she, you (formal)"],["nosotros / nosotras","we"],["vosotros / vosotras","you all (Spain)"],["ellos / ellas / ustedes","they, you all"]];
+var BOOT = { e_ie:1, o_ue:1, u_ue:1, e_i:1, uy:1 };
+var KEYS = ["á","é","í","ó","ú","ñ","ü"];
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function norm(s){ return String(s || "").trim().toLowerCase().replace(/\s+/g," "); }
+function bare(s){ return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ñ/g,"n"); }
+function hl(s){ return esc(s).replace(/\[([^\]]*)\]/g, "<mark>$1</mark>"); }
+function live(){ return S.vos ? [0,1,2,3,4,5] : [0,1,2,3,5]; }
+function rnd(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+// stars (this computer only)
+var SK = "vs-stars:" + SRC;
+function stars(){ try { return JSON.parse(localStorage.getItem(SK)) || {}; } catch (e) { return {}; } }
+function star(id){ var s = stars(); var fresh = !s[id]; s[id] = 1; try { localStorage.setItem(SK, JSON.stringify(s)); } catch (e) {} return fresh; }
+function celebrate(){ try { (window.parent && window.parent.Martina ? window.parent.Martina : window.Martina).celebrate(); } catch (e) {} }
+var AU = null;
+function hear(v, t, i){ var a = v.audio && v.audio[t] && v.audio[t][i]; if (!a) return; try { if (AU) AU.pause(); AU = new Audio(new URL(a, AB).href); AU.play().catch(function(){}); } catch (e) {} }
+function sayBtn(v, t, i){ if (!(v.audio && v.audio[t] && v.audio[t][i])) return ""; return '<button class="say" type="button" data-say="' + D.verbs.indexOf(v) + '|' + t + '|' + i + '" aria-label="Listen">🔊</button>'; }
+document.addEventListener("click", function(e){ var b = e.target.closest("[data-say]"); if (!b) return; var p = b.dataset.say.split("|"); hear(D.verbs[+p[0]], p[1], +p[2]); });
+// typing helpers: the accent keys drop a letter into the last box used
+var lastIn = null;
+document.addEventListener("focusin", function(e){ if (e.target.matches("input.f")) lastIn = e.target; });
+function keysHTML(){ return '<div class="keys">' + KEYS.map(function(k){ return '<button type="button" data-k="' + k + '" aria-label="add ' + k + '">' + k + '</button>'; }).join("") + "</div>"; }
+document.addEventListener("mousedown", function(e){ if (e.target.closest("[data-k]")) e.preventDefault(); });
+document.addEventListener("click", function(e){ var b = e.target.closest("[data-k]"); if (!b) return; var inp = lastIn || $("input.f"); if (!inp) return;
+  var a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, z = inp.selectionEnd == null ? a : inp.selectionEnd;
+  inp.value = inp.value.slice(0, a) + b.dataset.k + inp.value.slice(z); inp.focus(); inp.setSelectionRange(a + 1, a + 1); });
+
+/* marking: strict accents; reflexive pronoun may be left out; name the mistake when we can */
+function judge(v, t, i, got){
+  var want = v.forms[t][i], g = norm(got);
+  if (!g) return { k:"empty" };
+  var REF = /^(me|te|se|nos|os) /, short = want.replace(REF, "");
+  if (g === norm(want) || (REF.test(want) && g === norm(short))) return { k:"ok" };
+  if (bare(g) === bare(want) || (REF.test(want) && bare(g) === bare(short))) return { k:"accent" };
+  var hit = null;
+  D.tenses.forEach(function(tt){ (v.forms[tt] || []).forEach(function(f, k){ if (!hit && (norm(f) === g || norm(f.replace(REF, "")) === g)) hit = { t:tt, i:k }; }); });
+  if (hit && hit.t === t) return { k:"person", at:hit };
+  if (hit && hit.i === i) return { k:"tense", at:hit };
+  if (hit) return { k:"other", at:hit };
+  if (bare(g) === bare(v.inf)) return { k:"inf" };
+  return { k:"no" };
+}
+function say(j, v, t, i){
+  switch (j.k) {
+    case "ok": return ["ok", "¡Perfecto!"];
+    case "accent": return ["warn", "Almost! The letters are right: check the accent. In Spanish it is part of the spelling."];
+    case "person": return ["no", "Right verb, right tense, wrong person: that is the <b>" + esc(PER[j.at.i][0]) + "</b> form."];
+    case "tense": return ["no", "Right person, wrong tense: that is the <b>" + TN[j.at.t].toLowerCase() + "</b>. This one is the <b>" + TN[t].toLowerCase() + "</b>."];
+    case "other": return ["no", "That is a real form of " + esc(v.inf) + " (" + esc(PER[j.at.i][0]) + ", " + TN[j.at.t].toLowerCase() + "), but not this one."];
+    case "inf": return ["no", "That is the infinitive. It needs the ending for <b>" + esc(PER[i][0]) + "</b>."];
+    case "empty": return ["warn", "Type the form first."];
+    default: var pp = patOf(v, t), code = (v.pat || {})[t];
+      return ["no", pp && code !== "reg" ? "Not yet: <b>" + esc(v.inf) + "</b> follows the pattern <b>" + esc(pp.label.toLowerCase()) + "</b> in the " + TN[t].toLowerCase() + ". Look at Lucas's rule." : "Not yet. Look at the rule and try again."];
+  }
+}
+function patOf(v, t){ var id = t + ":" + (v.pat && v.pat[t]); for (var k = 0; k < D.patterns.length; k++) if (D.patterns[k].id === id) return D.patterns[k]; return null; }
+function lucas(){ return new URL("../img/guides/lucas-cuenta.png", BASE).href; }
+
+
+/* ---------- which verbs (scope) ---------- */
+function absAudio(v, base){ if (!v.audio) return; Object.keys(v.audio).forEach(function(t){ v.audio[t] = (v.audio[t] || []).map(function(a){ return a ? new URL(a, base).href : ""; }); }); }
+function libURL(){ return new URL(D.library || "library/es/verbs.json", location.href).href; }
+function loadLib(){
+  if (LIBP) return LIBP;
+  var u = libURL();
+  LIBP = fetch(u).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(L){
+    var lb = new URL(L.audioBase || "", u).href;
+    L.verbs.forEach(function(v){ absAudio(v, lb); });
+    LIBD = L; return L;
+  });
+  return LIBP;
+}
+function groupPatterns(verbs){
+  // the same pattern cards as the module list, rebuilt for any set of verbs (labels and Lucas's rules come from the library)
+  var meta = (LIBD && LIBD.meta) || {}, order = (LIBD ? LIBD.patterns : []).map(function(p){ return p.id; }), by = {};
+  D.patterns.forEach(function(p){ if (!meta[p.id]) meta[p.id] = { label:p.label, rule:p.rule }; });
+  verbs.forEach(function(v){ D.tenses.forEach(function(t){ if (!v.forms[t]) return; var id = t + ":" + ((v.pat || {})[t] || "reg"); (by[id] = by[id] || []).push(v.inf); }); });
+  return Object.keys(by).filter(function(id){ return meta[id]; }).sort(function(a, b){
+    var ta = D.tenses.indexOf(a.split(":")[0]), tb = D.tenses.indexOf(b.split(":")[0]);
+    return ta - tb || order.indexOf(a) - order.indexOf(b); }).map(function(id){
+    return { id:id, tense:id.split(":")[0], label:meta[id].label, rule:meta[id].rule, verbs:by[id] }; });
+}
+function lib2verb(L, extraAudio){
+  // a library entry, cut to the tenses this module knows; this module's own regional clips first, the library voice otherwise
+  var v = { inf:L.inf, gloss:L.gloss, forms:{}, pat:{}, hi:{}, audio:{} };
+  D.tenses.forEach(function(t){
+    v.forms[t] = L.forms[t]; v.pat[t] = L.pat[t]; v.hi[t] = L.hi[t];
+    var own = extraAudio && extraAudio[t], lib = L.audio && L.audio[t];
+    v.audio[t] = [0,1,2,3,4,5].map(function(i){ return (own && own[i]) || (lib && lib[i]) || ""; });
+  });
+  return v;
+}
+function setScope(sc){
+  if (sc === "module") { apply("module"); return; }
+  $("#main").innerHTML = '<p style="padding:10px 0">Opening the verbs…</p>';
+  loadLib().then(function(L){
+    if (!SC[sc]) {
+      var idx = {}; L.verbs.forEach(function(v){ idx[v.inf] = v; });
+      var list;
+      if (sc === "semester") list = D.semester.map(function(s){ var mv = SC.module.verbs.find(function(x){ return x.inf === s.inf; });
+        if (mv) return mv; var a = {}; Object.keys(s.audio || {}).forEach(function(t){ a[t] = s.audio[t].map(function(x){ return x ? new URL(x, AB).href : ""; }); });
+        return idx[s.inf] ? lib2verb(idx[s.inf], a) : null; }).filter(Boolean);
+      else list = L.verbs.map(function(lv){ var mv = SC.module.verbs.find(function(x){ return x.inf === lv.inf; }); return mv || lib2verb(lv); });
+      SC[sc] = { verbs:list, patterns:groupPatterns(list) };
+    }
+    apply(sc);
+  }).catch(function(e){ $("#main").innerHTML = '<p style="color:#9a3324">The verb library did not load (' + esc(e.message) + "). Try again in a moment.</p>"; });
+}
+function apply(sc){
+  var cur = D.verbs[S.verb] && D.verbs[S.verb].inf;
+  S.scope = sc; D.verbs = SC[sc].verbs; D.patterns = SC[sc].patterns; S.find = "";
+  S.verb = Math.max(0, D.verbs.findIndex(function(v){ return v.inf === cur; }));
+  specialFirst(); draw();
+}
+/* library: picking a tense shows the verbs that are special in it; the regular ones wait behind one button (David 2026-12-11) */
+function libFold(){ return S.scope === "library"; }
+function isReg(v, t){ return ((v.pat || {})[t] || "reg") === "reg"; }
+function specialFirst(){
+  if (!libFold() || S.reg[S.tense]) return;
+  var v = D.verbs[S.verb]; if (v && !isReg(v, S.tense)) return;
+  var k = D.verbs.findIndex(function(x){ return x.forms[S.tense] && !isReg(x, S.tense); }); if (k > -1) S.verb = k;
+}
+/* ---------- shell ---------- */
+function shell(){
+  var st = stars();
+  var rib = D.tenses.map(function(t){
+    var n = D.verbs.filter(function(v){ return v.forms[t]; }).length, got = D.verbs.filter(function(v){ return st[v.inf + "|" + t]; }).length;
+    return '<button class="tz" style="--c:' + COL[t] + '" data-t="' + t + '" aria-pressed="' + (t === S.tense) + '">' + TN[t] + ' <small>★ ' + got + '/' + n + '</small></button>';
+  }).join("");
+  var m = [["tables","📖 Verb tables"],["patterns","🎯 Pattern practice"],["mixed","🎲 Mixed challenge"]].map(function(x){
+    return '<button data-m="' + x[0] + '" aria-pressed="' + (S.mode === x[0]) + '">' + x[1] + "</button>"; }).join("");
+  var scs = [["module", "This module", SC.module.verbs.length + " verbs"]];
+  if (D.semester && D.semester.length > SC.module.verbs.length) scs.push(["semester", "This semester so far", D.semester.length + " verbs"]);
+  scs.push(["library", "Verb library", LIBD ? LIBD.verbs.length + " verbs · all my Spanish" : "all my Spanish verbs"]);
+  var scope = '<div class="scope"><span class="lab">Which verbs?</span>' + scs.map(function(x){
+    return '<button data-sc="' + x[0] + '" aria-pressed="' + (S.scope === x[0]) + '">' + x[1] + "<small>" + x[2] + "</small></button>"; }).join("") + "</div>" +
+    (S.scope !== "module" ? '<div class="scnote">' + (S.scope === "library" ? "Every verb from Spanish 1 on. " : "Every verb from Módulo 1 to this one. ") +
+      "Only the tenses you know so far: " + D.tenses.map(function(t){ return TN[t].toLowerCase(); }).join(", ") + ".</div>" : "");
+  $("#app").innerHTML = scope + '<div class="ribbon">' + rib + '</div><div class="modes">' + m + '</div>' +
+    '<div class="opts"><label><input type="checkbox" id="vos"' + (S.vos ? " checked" : "") + '> Include <i>vosotros</i> (Spain)</label></div>' +
+    '<div class="wrap" id="main" style="--c:' + COL[S.tense] + '"></div>';
+  $("#app").querySelectorAll("[data-t]").forEach(function(b){ b.onclick = function(){ S.tense = b.dataset.t; if (!D.verbs[S.verb].forms[S.tense]) S.verb = 0; specialFirst(); draw(); }; });
+  $("#app").querySelectorAll("[data-m]").forEach(function(b){ b.onclick = function(){ S.mode = b.dataset.m; draw(); }; });
+  $("#app").querySelectorAll("[data-sc]").forEach(function(b){ b.onclick = function(){ setScope(b.dataset.sc); }; });
+  $("#vos").onchange = function(){ S.vos = this.checked; draw(); };
+  $(".ribbon").classList.toggle("hide", S.mode === "mixed");
+}
+function draw(){ shell(); if (S.mode === "tables") tables(); else if (S.mode === "patterns") patterns(); else mixed(); }
+
+/* ---------- 📖 verb tables ---------- */
+function tables(){
+  var t = S.tense, st = stars(), main = $("#main");
+  var groups = D.patterns.filter(function(p){ return p.tense === t; });
+  if (libFold()) groups = groups.filter(function(p){ return !/:reg$/.test(p.id); }).concat(groups.filter(function(p){ return /:reg$/.test(p.id); }));
+  var f = bare(S.find), shelf = '<input class="find" id="find" type="search" placeholder="Find a verb (Spanish or English)" value="' + esc(S.find) + '">' + groups.map(function(p){
+    var vs = p.verbs.filter(function(inf){ if (!f) return true; var vv = D.verbs.find(function(x){ return x.inf === inf; }); return bare(inf).indexOf(f) > -1 || bare(vv && vv.gloss).indexOf(f) > -1; });
+    if (!vs.length) return "";
+    var regG = /:reg$/.test(p.id);
+    if (regG && libFold() && !f && !S.reg[t]) return '<div class="grp"><button class="regbtn" id="regopen" type="button">Regular verbs (' + vs.length + ')<small>They follow the usual endings. Tap to show them.</small></button></div>';
+    return '<div class="grp"><h4>' + esc(p.label) + '</h4><div class="chips">' + vs.map(function(inf){
+      var vi = D.verbs.findIndex(function(v){ return v.inf === inf; });
+      return '<button class="chip' + (vi === S.verb ? " on" : "") + '" data-v="' + vi + '">' + esc(inf) + (st[inf + "|" + t] ? '<span class="st">★</span>' : "") + "</button>";
+    }).join("") + "</div></div>";
+  }).join("");
+  var v = D.verbs[S.verb], p = patOf(v, t), boot = t === "present" && p && BOOT[(v.pat || {})[t]];
+  var vstars = D.tenses.filter(function(x){ return v.forms[x]; }).map(function(x){ return '<span title="' + TN[x] + '">' + (st[v.inf + "|" + x] ? "★" : "☆") + "</span>"; }).join("");
+  var BC = { 0:"b-yo", 1:"b-tu", 2:"b-el", 5:"b-ellos" }, on = live();
+  var rows = '<div class="colh">Singular · one person</div><div class="colh">Plural · more than one</div>' + [0, 3, 1, 4, 2, 5].map(function(i){
+    var inBoot = boot && BC[i];
+    if (on.indexOf(i) < 0) return '<div class="cell off"><div class="p"><b>' + esc(PER[i][0]) + "</b> · " + esc(PER[i][1]) + "</div>Spain only. Tick <i>Include vosotros</i> above to practice it.</div>";
+    return '<div class="cell' + (inBoot ? " boot " + BC[i] : "") + '" data-i="' + i + '">' + (inBoot && i === 0 ? '<span class="bootlab">the boot</span>' : "") +
+      '<div class="p"><b>' + esc(PER[i][0]) + "</b> · " + esc(PER[i][1]) + '</div><div class="line"><input class="f" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="' +
+      esc(PER[i][0]) + ", " + esc(v.inf) + ", " + TN[t] + '"><span class="s"></span></div><div class="msg"></div></div>';
+  }).join("");
+  main.innerHTML = '<div class="layout"><div class="shelf" aria-label="Verbs by pattern">' + shelf + '</div><div class="page">' +
+    '<div class="vh"><span class="inf">' + esc(v.inf) + '</span><span class="gl">' + esc(v.gloss) + '</span>' + (p ? '<span class="badge">' + esc(p.label) + "</span>" : "") + '<span class="stars" title="A star for each tense you have filled in perfectly">' + vstars + "</span></div>" +
+    (p ? '<div class="rule"><img src="' + lucas() + '" alt="Lucas"><div><div class="who">Lucas · ' + TN[t].toLowerCase() + "</div>" + p.rule + (boot ? " The shaded, outlined forms make the shape of the <b>boot</b>; nosotros stays outside it." : "") + "</div></div>" : "") +
+    '<div class="par">' + rows + "</div>" + keysHTML() +
+    '<div class="bar"><button class="btn" id="chk">Check</button><button class="btn sec" id="show">Show me</button><button class="btn sec" id="clr">Clear</button>' +
+    (v.audio && v.audio[t] && v.audio[t].some(Boolean) ? '<button class="hearall" id="hearall" type="button">🔊 Hear all the forms</button>' : "") + '<span class="score" id="sc"></span></div></div></div>';
+  main.querySelectorAll("[data-v]").forEach(function(b){ b.onclick = function(){ S.verb = +b.dataset.v; tables(); }; });
+  var ro = $("#regopen"); if (ro) ro.onclick = function(){ S.reg[t] = 1; tables(); };
+  var fi = $("#find"); fi.oninput = function(){ S.find = fi.value; var pos = fi.selectionStart; tables(); var n2 = $("#find"); n2.focus(); try { n2.setSelectionRange(pos, pos); } catch (e) {} };
+  var ha = $("#hearall"); if (ha) ha.onclick = function(){ var seq = live(), k = 0; (function nx(){ if (k >= seq.length) return; hear(v, t, seq[k++]); if (AU) AU.onended = function(){ setTimeout(nx, 250); }; })(); };
+  main.querySelectorAll("input.f").forEach(function(inp){ inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); checkRow(inp.closest(".cell")); } }); });
+  $("#chk").onclick = function(){
+    var ok = 0, n = 0; main.querySelectorAll(".cell[data-i]").forEach(function(tr){ n++; if (checkRow(tr) === "ok") ok++; });
+    var sc = $("#sc"); sc.innerHTML = ok + " / " + n;
+    if (ok === n) {
+      sc.innerHTML = '<span class="stamp">¡Perfecto!</span>';
+      if (star(v.inf + "|" + t)) {
+        sc.innerHTML += ' <span style="color:var(--gold)">★ New star</span>';
+        var all = D.verbs.every(function(x){ return !x.forms[t] || stars()[x.inf + "|" + t]; });
+        if (all) celebrate();
+        setTimeout(function(){ shell(); tables(); var s2 = $("#sc"); if (s2) s2.innerHTML = '<span class="stamp">¡Perfecto!</span> <span style="color:var(--gold)">★ New star' + (all ? " · every verb in the " + TN[t].toLowerCase() + "!" : "") + "</span>"; reveal(false); }, 900);
+      }
+    }
+  };
+  $("#show").onclick = function(){ reveal(false); };
+  $("#clr").onclick = function(){ tables(); };
+  function reveal(keep){ main.querySelectorAll(".cell[data-i]").forEach(function(tr){ var i = +tr.dataset.i, inp = $("input", tr);
+    if (!keep) { inp.value = v.forms[t][i]; inp.className = "f ok"; }
+    $(".msg", tr).innerHTML = '<span class="ans">' + hl(v.hi && v.hi[t] ? v.hi[t][i] : v.forms[t][i]) + "</span>"; $(".msg", tr).className = "msg"; $(".s", tr).innerHTML = sayBtn(v, t, i); }); }
+  function checkRow(tr){
+    var i = +tr.dataset.i, inp = $("input", tr), j = judge(v, t, i, inp.value), m = say(j, v, t, i), box = $(".msg", tr);
+    inp.className = "f " + (j.k === "ok" ? "ok" : j.k === "accent" || j.k === "empty" ? "warn" : "no");
+    if (j.k === "ok") { box.className = "msg"; box.innerHTML = '<span class="ans">' + hl(v.hi && v.hi[t] ? v.hi[t][i] : v.forms[t][i]) + "</span>"; $(".s", tr).innerHTML = sayBtn(v, t, i); }
+    else { box.className = "msg " + m[0]; box.innerHTML = m[1]; tr._tries = (tr._tries || 0) + 1; if (tr._tries >= 2 && j.k !== "accent" && j.k !== "empty") box.innerHTML += " The answer is <b>" + esc(v.forms[t][i]) + "</b>."; }
+    return j.k;
+  }
+}
+
+/* ---------- 🎯 pattern practice ---------- */
+function patterns(){
+  var st = stars(), main = $("#main");
+  // only the patterns of the tense picked above (David 2026-12-11); regular last
+  var PL = D.patterns.filter(function(p){ return p.tense === S.tense; });
+  PL = PL.filter(function(p){ return !/:reg$/.test(p.id); }).concat(PL.filter(function(p){ return /:reg$/.test(p.id); }));
+  main.innerHTML = '<p style="margin:0 0 12px">Pick a pattern and practice just that: <b>10 quick forms</b>, the rule on screen, and the letters that change shown in yellow. ' +
+    'Get 9 or 10 right to earn a ★ for the pattern. Pick a tense above to see its patterns.</p><div class="pgrid">' + PL.map(function(p, k){
+      return '<button class="pcard" style="--c:' + COL[p.tense] + '" data-p="' + k + '"><span class="st">' + (st["pat:" + p.id] ? "★" : "") + '</span><div class="tn">' + TN[p.tense] + '</div><div class="lb">' + esc(p.label) + '</div><div class="vs">' + esc(p.verbs.slice(0, 6).join(", ")) + (p.verbs.length > 6 ? "…" : "") + "</div></button>";
+    }).join("") + "</div>";
+  var list = PL;
+  main.querySelectorAll("[data-p]").forEach(function(b){ b.onclick = function(){ runPattern(list[+b.dataset.p]); }; });
+}
+function persFor(code){
+  // weight the persons where the pattern actually shows; keep a few nosotros in boot patterns (the exception matters)
+  if (BOOT[code]) return [0,1,2,5,0,1,2,5,3];
+  if (code === "y" || code === "ir_sc") return [2,5,2,5,0];
+  if (code === "spell" || code.indexOf("yo_") === 0) return [0,0,0,1,2];
+  return live();
+}
+function runPattern(p){
+  var code = p.id.split(":")[1], t = p.tense, verbs = p.verbs.map(function(inf){ return D.verbs.find(function(v){ return v.inf === inf; }); });
+  var items = []; for (var k = 0; k < 10; k++) { var pr = persFor(code).filter(function(i){ return S.vos || i !== 4; }); items.push({ v:rnd(verbs), i:rnd(pr) }); }
+  var n = 0, right = 0, main = $("#main");
+  $("#main").style.setProperty("--c", COL[t]);
+  (function next(){
+    if (n >= items.length) {
+      var won = right >= 9 && star("pat:" + p.id);
+      main.innerHTML = '<div class="q"><div class="tn">' + TN[t] + " · " + esc(p.label) + '</div><div class="who">' + right + " / 10</div>" +
+        (right >= 9 ? '<span class="stamp">¡Excelente!</span>' + (won ? '<div style="color:var(--gold);margin-top:8px">★ New star for this pattern</div>' : "") : "<div>Get 9 or 10 to earn the star. Try it again!</div>") +
+        '<div class="bar" style="justify-content:center"><button class="btn" id="again">Again</button><button class="btn sec" id="back">All patterns</button></div></div>';
+      if (won) celebrate();
+      $("#again").onclick = function(){ runPattern(p); }; $("#back").onclick = function(){ draw(); };
+      return;
+    }
+    var it = items[n], v = it.v, tries = 0;
+    main.innerHTML = '<div class="rule" style="--c:' + COL[t] + '"><img src="' + lucas() + '" alt="Lucas"><div><div class="who">' + TN[t] + " · " + esc(p.label) + "</div>" + p.rule + "</div></div>" +
+      '<div class="q"><div class="prog">' + (n + 1) + " of 10 · " + right + ' right</div><div class="tn">' + TN[t] + '</div><div class="who">' + esc(PER[it.i][0]) + " · " + esc(v.inf) + '</div><div class="gl">' + esc(v.gloss) + "</div>" +
+      '<input class="f" type="text" id="qi" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="' + esc(PER[it.i][0]) + ", " + esc(v.inf) + '">' + keysHTML() +
+      '<div class="msg" id="qm"></div><div class="bar" style="justify-content:center"><button class="btn" id="qc">Check</button></div></div>';
+    var inp = $("#qi"), done = false;
+    function go(){
+      if (done) { n++; return next(); }
+      var j = judge(v, t, it.i, inp.value), m = say(j, v, t, it.i), qm = $("#qm");
+      if (j.k === "empty") { qm.className = "msg warn"; qm.innerHTML = m[1]; return; }
+      tries++;
+      if (j.k === "ok" || tries >= 2) {
+        if (j.k === "ok" && tries === 1) right++;
+        inp.className = "f " + (j.k === "ok" ? "ok" : "no"); inp.value = v.forms[t][it.i];
+        qm.className = "msg " + (j.k === "ok" ? "ok" : "no");
+        qm.innerHTML = (j.k === "ok" ? "¡Perfecto! " : m[1] + " The answer is: ") + '<span class="ans">' + hl(v.hi && v.hi[t] ? v.hi[t][it.i] : v.forms[t][it.i]) + "</span> " + sayBtn(v, t, it.i);
+        hear(v, t, it.i); done = true; var b = $("#qc"); b.textContent = n === 9 ? "See my score →" : "Next →"; b.className = "btn go";
+      } else { inp.className = "f " + (j.k === "accent" ? "warn" : "no"); qm.className = "msg " + m[0]; qm.innerHTML = m[1]; }
+    }
+    $("#qc").onclick = go; inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); go(); } });
+    try { inp.focus({ preventScroll:true }); } catch (e) {}
+  })();
+}
+
+/* ---------- 🎲 mixed challenge ---------- */
+var MX = { streak:0, best:0 };
+try { MX.best = +(localStorage.getItem("vs-best:" + SRC) || 0); } catch (e) {}
+function mixed(){
+  var v = rnd(D.verbs), ts = D.tenses.filter(function(t){ return v.forms[t]; }), t = rnd(ts), i = rnd(live()), main = $("#main"), tries = 0, done = false;
+  main.style.setProperty("--c", COL[t]);
+  main.innerHTML = '<div class="q"><div class="tn">' + TN[t] + '</div><div class="who">' + esc(PER[i][0]) + " · " + esc(v.inf) + '</div><div class="gl">' + esc(v.gloss) + " · every tense you know, a new one each time</div>" +
+    '<input class="f" type="text" id="qi" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="' + esc(PER[i][0]) + ", " + esc(v.inf) + ", " + TN[t] + '">' + keysHTML() +
+    '<div class="msg" id="qm"></div><div class="bar" style="justify-content:center"><button class="btn" id="qc">Check</button></div>' +
+    '<div class="streak">Streak <b id="sk">' + MX.streak + '</b> &nbsp; · &nbsp; Best ' + MX.best + "</div></div>";
+  var inp = $("#qi");
+  function go(){
+    if (done) return mixed();
+    var j = judge(v, t, i, inp.value), m = say(j, v, t, i), qm = $("#qm");
+    if (j.k === "empty") { qm.className = "msg warn"; qm.innerHTML = m[1]; return; }
+    tries++;
+    if (j.k === "ok" || tries >= 2) {
+      if (j.k === "ok" && tries === 1) { MX.streak++; if (MX.streak > MX.best) { MX.best = MX.streak; try { localStorage.setItem("vs-best:" + SRC, MX.best); } catch (e) {} } if (MX.streak % 10 === 0) celebrate(); }
+      else MX.streak = 0;
+      $("#sk").textContent = MX.streak;
+      inp.className = "f " + (j.k === "ok" ? "ok" : "no"); inp.value = v.forms[t][i];
+      var p = patOf(v, t);
+      qm.className = "msg " + (j.k === "ok" ? "ok" : "no");
+      qm.innerHTML = (j.k === "ok" ? (MX.streak && MX.streak % 10 === 0 ? "<b>" + MX.streak + " in a row!</b> " : "¡Perfecto! ") : m[1] + " The answer is: ") + '<span class="ans">' + hl(v.hi && v.hi[t] ? v.hi[t][i] : v.forms[t][i]) + "</span> " + sayBtn(v, t, i) +
+        (p && p.id.split(":")[1] !== "reg" ? '<div style="color:var(--muted);font-size:14px;margin-top:4px">Pattern: ' + esc(p.label) + "</div>" : "");
+      hear(v, t, i); done = true; var b = $("#qc"); b.textContent = "Next →"; b.className = "btn go";
+    } else { MX.streak = 0; $("#sk").textContent = 0; inp.className = "f " + (j.k === "accent" ? "warn" : "no"); qm.className = "msg " + m[0]; qm.innerHTML = m[1]; }
+  }
+  $("#qc").onclick = go; inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); go(); } });
+  try { inp.focus({ preventScroll:true }); } catch (e) {}
+}
+
+if (!SRC) { $("#app").innerHTML = '<p style="padding:20px;color:#9a3324">No module list given (?data=).</p>'; return; }
+fetch(SRC).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+  D = d; BASE = new URL(SRC, location.href); AB = new URL(d.audioBase || "", BASE).href;
+  D.tenses = d.tenses || ["present"]; D.patterns = d.patterns || [];
+  D.verbs.forEach(function(v){ absAudio(v, AB); });
+  SC.module = { verbs:D.verbs, patterns:D.patterns };
+  S.vos = d.vosotros === true; S.tense = D.tenses[D.tenses.length - 1];
+  document.title = "Taller de verbos · " + (d.title || "");
+  draw();
+}).catch(function(e){ $("#app").innerHTML = '<p style="padding:20px;color:#9a3324">The verbs did not load (' + esc(e.message) + ").</p>"; });
+})();
+</script>
+</body>
+</html>

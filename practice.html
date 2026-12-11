@@ -56,6 +56,16 @@
     body[data-lang="la"] .hero{padding-right:96px}
     body[data-lang="la"] .flair.wreath{width:72px;height:72px;right:12px}
   }
+  /* Cuaderno de viaje (Spanish 2 S2): sketchbook band with the module's painting; no papel picado */
+  body[data-theme="cuaderno"]{ --navy:#5a3a25; --ink:#3b2a1a; --muted:#6b5d4a; --line:#d9c9a6; --faint:#eadfc4;
+    --paper:#fffdf7; --wash:#f6eedb; --gold:#e2c27a; --cyan:#f3d48a; background:#efe6d2 }
+  body[data-theme="cuaderno"] .hero{padding:0;min-height:170px;background:#5a3a25 center/cover no-repeat}
+  body[data-theme="cuaderno"] .hero .txt{background:linear-gradient(90deg,rgba(43,28,16,.88),rgba(43,28,16,.55) 60%,rgba(43,28,16,0));padding:20px 24px 18px;min-height:170px}
+  body[data-theme="cuaderno"] .hero h1{font-family:Garamond,"Palatino Linotype",Georgia,serif;font-size:32px}
+  body[data-theme="cuaderno"] .flair.pp{display:none}
+  body[data-theme="cuaderno"] .motto{color:#f3d48a}
+  body[data-theme="cuaderno"] .how, body[data-theme="cuaderno"] .panel{box-shadow:2px 3px 0 rgba(107,81,55,.12)}
+  body[data-theme="cuaderno"] .cap{position:absolute;right:10px;bottom:6px;font:italic 11px Georgia,serif;color:#f3e6cc;background:rgba(40,30,20,.55);padding:1px 6px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -170,14 +180,38 @@ function flair(lang){
   hero.appendChild(m);
 }
 
+function theme(d){
+  // Spanish 2 S2: the module's painting in the band, the sketchbook look, and Martina (the course cat), who
+  // celebrates when a student stars every verb in a tense. All optional fields of the module list.
+  if (!d.theme) return;
+  document.body.setAttribute("data-theme", d.theme);
+  var base = new URL(src, location.href);
+  if (d.banner) {
+    $("hero").style.backgroundImage = "url('" + new URL(d.banner, base).href + "')";
+    if (d.bannerCredit) $("hero").insertAdjacentHTML("beforeend", '<span class="cap">' + esc(d.bannerCredit) + "</span>");
+  }
+  if (d.how) $("how").innerHTML = d.how;
+  if (d.martina) {
+    var sc = document.createElement("script");
+    sc.src = new URL(d.martina.src, base).href;
+    sc.setAttribute("data-img", new URL(d.martina.img, base).href);
+    if (d.martina.audio) sc.setAttribute("data-audio", new URL(d.martina.audio, base).href);
+    if (d.module) sc.setAttribute("data-mod", d.module);
+    document.body.appendChild(sc);
+  }
+}
+
 function build(d){
+  theme(d);
   flair(d.lang);
   $("course").textContent = d.course || "Practice Tools";
   $("title").textContent = d.title || "Practice Tools";
   document.title = (d.title || "Practice Tools");
   var tools = [];
   if (d.words && d.words.length) tools.push({ label:"Spelling", sub:d.words.length + " words", fr:tool("Spelling", "spelling.html") });
-  if (d.verbs && d.verbs.length) tools.push({ label:"Conjugation", sub:d.verbs.length + " verbs", fr:tool("Conjugation", "conjugation-drill.html", "&pick=1") });
+  if (d.verbs && d.verbs.length) tools.push(d.studio
+    ? { label:"Taller de verbos", sub:d.verbs.length + " verbs · " + (d.tenses || []).length + " tenses", fr:tool("Taller de verbos", "verb-studio.html") }   // Spanish 2 S2 verb workshop
+    : { label:"Conjugation", sub:d.verbs.length + " verbs" + (d.tenses ? " · " + d.tenses.length + " tenses" : ""), fr:tool("Conjugation", "conjugation-drill.html", "&pick=1") });
   tools.forEach(function(t, i){
     var b = document.createElement("button");
     b.setAttribute("role", "tab");
