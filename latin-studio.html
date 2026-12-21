@@ -106,6 +106,7 @@ var verbs=function(){return known("v").filter(function(w){return tables(w).lengt
 var prons=function(){var p=D.rules.pron||{};return Object.keys(PRON).filter(function(k){return on(p[k])})};
 /* every spelling we accept for a form */
 function alts(f,w,i,pl){var o=[f],m;if(!f)return o;
+ if(/ \/ /.test(f))return f.split(" / ");
  if(/ /.test(f)){m=f.split(" ");if(/us$/.test(m[0]))["a","um"].forEach(function(e){o.push(m[0].slice(0,-2)+e+" "+m[1])});if(/ī$/.test(m[0]))["ae","a"].forEach(function(e){o.push(m[0].slice(0,-1)+e+" "+m[1])});o.slice().forEach(function(x){var y=x.split(" ");if(y[0]!=="nōn")o.push(y[1]+" "+y[0])})}
  if(w&&w.k==="v"){if(/ris$/.test(f)&&w.t)o.push(f.slice(0,-2)+"e");if(/ērunt$/.test(f))o.push(f.slice(0,-5)+"ēre")}
  if(w&&w.k==="n"){if(/^(dea|fīlia)$/.test(w.h)&&pl&&(i==="dat"||i==="abl"))o.push(w.h.slice(0,-1)+"ābus");if(w.h==="deus"&&pl)o.push(i==="nom"?"dī":i==="dat"||i==="abl"?"dīs":f,i==="nom"?"diī":f);if(w.h==="locus"&&pl)o.push(i==="nom"||i==="acc"?"loca":f);
